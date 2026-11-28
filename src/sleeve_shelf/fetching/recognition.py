@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import ExifTags, Image, ImageOps
 
 from sleeve_shelf.domain import Album
 from sleeve_shelf.fetching.covers import ALBUM_DIR, COVER_DIR, cover_name
@@ -22,8 +22,17 @@ from sleeve_shelf.persistence import JsonStore
 
 # A photo from a phone is a few MB; a camera of 50 megapixels makes one of up to some 15.
 MAX_PHOTO_BYTES = 16 * 1024 * 1024
-# Larger than any phone's photo, and too large to decode safely.
+# Larger than any phone's photo. Only for a plain JPEG, which is read at a fraction of its size
+# without ever being whole in memory.
 MAX_PHOTO_PIXELS = 64_000_000
+# What a plain JPEG may come to at that fraction: a long, narrow one is hardly made smaller.
+MAX_READ_PIXELS = 20_000_000
+# Any other photo is in memory whole while it is read, however small its file: a PNG or a JPEG in
+# several scans at up to some 9 bytes a pixel, a WebP at some 17 (measured 2026-11-28).
+MAX_WHOLE_PIXELS = 12_500_000
+MAX_WEBP_PIXELS = 6_000_000
+# A photo has some ten scans; every one more is a pass over the whole photo.
+MAX_JPEG_SCANS = 100
 # Read smaller than taken: recognising looks at 900 px, so twice that is plenty.
 READ_PIXELS = 1800
 PHOTO_KINDS = frozenset({"jpg", "png", "webp"})
@@ -69,7 +78,8 @@ def read_photo(data: bytes) -> np.ndarray | None:
     """A photo in grey, upright and no larger than recognising needs.
 
     The photo comes from anyone, so it is checked before it is decoded: its kind by its first
-    bytes, its size, and its number of pixels.
+    bytes, its size, and the memory its pixels take for a file of its kind. One is read at a time,
+    so several at once take no more.
 
     Args:
         data: The bytes of the photo.
@@ -77,19 +87,57 @@ def read_photo(data: bytes) -> np.ndarray | None:
     Returns:
         The photo as an array of rows of grey pixels; None for anything that can't be read.
     """
-    if len(data) > MAX_PHOTO_BYTES or image_extension(data) not in PHOTO_KINDS:
+    kind = image_extension(data)
+    if len(data) > MAX_PHOTO_BYTES or kind not in PHOTO_KINDS:
         return None
+    plain = kind == "jpg" and _is_plain_jpeg(data)
+    if kind == "jpg" and not plain and data.count(b"\xff\xda") > MAX_JPEG_SCANS:
+        return None
+    most = MAX_PHOTO_PIXELS if plain else MAX_WEBP_PIXELS if kind == "webp" else MAX_WHOLE_PIXELS
     try:
-        with Image.open(io.BytesIO(data), formats=["JPEG", "PNG", "WEBP"]) as image:
-            if image.width * image.height > MAX_PHOTO_PIXELS:
+        with _reading, Image.open(io.BytesIO(data), formats=["JPEG", "PNG", "WEBP"]) as image:
+            if image.width * image.height > most:
                 return None
             # A JPEG is decoded at a fraction of its size straight away, which is much faster.
             image.draft("L", (READ_PIXELS, READ_PIXELS))
-            image = ImageOps.exif_transpose(image).convert("L")
-            image.thumbnail((READ_PIXELS, READ_PIXELS))
-            return np.asarray(image)
+            if image.width * image.height > MAX_READ_PIXELS:
+                return None
+            # Made small before it is turned upright, as turning makes a copy.
+            gray = image.convert("L")
+            gray.thumbnail((READ_PIXELS, READ_PIXELS))
+            return np.asarray(_upright(gray, image.getexif().get(ExifTags.Base.Orientation)))
     except Exception:  # noqa: BLE001 - whatever is wrong with the file, it is no usable photo
         return None
+
+
+# One photo is decoded at a time.
+_reading = threading.Lock()
+
+
+def _upright(gray: Image.Image, orientation: int | None) -> Image.Image:
+    """The photo turned as the camera was held."""
+    gray.getexif()[ExifTags.Base.Orientation] = orientation or 1
+    return ImageOps.exif_transpose(gray)
+
+
+def _is_plain_jpeg(data: bytes) -> bool:
+    """Whether a JPEG is baseline, in grey or colour, with everything in one scan, as a camera writes it.
+
+    Such a one is decoded row by row; of any other kind the decoder first keeps the whole photo.
+    Anything out of the ordinary before the first scan counts as not plain.
+    """
+    components, at = 0, 2
+    while at + 4 <= len(data) and data[at] == 0xFF:
+        marker, length = data[at + 1], int.from_bytes(data[at + 2 : at + 4])
+        body = data[at + 4 : at + 2 + length]
+        if marker == 0xDA:
+            return components in (1, 3) and body[:1] == bytes([components])
+        if marker == 0xC0 and not components and len(body) > 5:
+            components = body[5]
+        elif not (marker in (0xC4, 0xDB, 0xDD, 0xFE) or 0xE0 <= marker <= 0xEF) or length < 2:
+            return False
+        at += 2 + length
+    return False
 
 
 # Per data directory: the covers the index was made of, the index, and the lock for using it.
