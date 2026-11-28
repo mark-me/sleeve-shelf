@@ -9,6 +9,9 @@ from sleeve_shelf.web.app import create_app
 from sleeve_shelf.library.alias_groups import family_suggestions
 from sleeve_shelf.access import set_password
 from sleeve_shelf.config import load_settings
+from sleeve_shelf.fetching.enrichment import enrich_collection
+from sleeve_shelf.fetching.overview import fetch_overview
+from sleeve_shelf.ingestion.discogs_api import DiscogsError
 from sleeve_shelf.fetching.covers import ARTIST_DIR, COVER_DIR, cover_name
 from sleeve_shelf.domain import (
     Album,
@@ -19,6 +22,7 @@ from sleeve_shelf.domain import (
     Cabinet,
     Cluster,
     Credit,
+    MusicianEnrichment,
     Placement,
     ReleaseEnrichment,
     ReleaseLabel,
@@ -26,7 +30,7 @@ from sleeve_shelf.domain import (
     Track,
     UnrelatedArtists,
 )
-from sleeve_shelf.insights.connections import network, ties_of
+from sleeve_shelf.insights.connections import musicians_of, network, ties_of
 from sleeve_shelf.insights.network import (
     Link,
     Network,
@@ -851,3 +855,56 @@ def test_the_network_says_it_is_loading_only_once_the_script_runs(tmp_path):
     _collection(tmp_path / "data")
     page = create_app(tmp_path / "data").test_client().get("/connections/").get_data(as_text=True)
     assert re.search(r"<div [^>]*data-network-loading [^>]*hidden>", page) and "Loading the network…" in page
+
+
+class _Lookups:
+    """Discogs as the fetch run asks it: every artist's record, and which were asked for."""
+
+    def __init__(self, stop_after=None):
+        self.asked, self.stop_after = [], stop_after
+
+    def artist(self, artist_id):
+        if self.stop_after is not None and len(self.asked) >= self.stop_after:
+            raise DiscogsError("stopped")
+        self.asked.append(artist_id)
+        return ArtistEnrichment(artist_id, "https://i.discogs.com/x.jpg", "https://i.discogs.com/s.jpg", FETCHED, (), (103,), ())
+
+    def image(self, url):
+        return None
+
+
+def _with_a_quartet(tmp_path):
+    store = _session_collection(tmp_path)
+    store.save(Artist, [*store.load(Artist), Artist(3, "The Modern Jazz Quartet", discogs_artist_id=103)])
+    known = [ArtistEnrichment(d, None, None, FETCHED, (), (), ()) for d in (102, 103)]
+    store.save(ArtistEnrichment, [ArtistEnrichment(101, None, None, FETCHED, (500,), (), ()), *known])
+    return store
+
+
+def test_the_fetch_run_looks_up_the_musicians_whose_band_leaves_them_out(tmp_path):
+    store = _with_a_quartet(tmp_path)
+    assert not any((link.one, link.other) == (-900, 3) for link in network(store).links)
+    assert fetch_overview(store, musicians_of(store))["fetch_open"]
+    artists_before = store.load(ArtistEnrichment)
+    client, seen = _Lookups(), []
+
+    lookups = enrich_collection(store, client, lambda done, total: seen.append((done, total)), musicians=musicians_of)
+
+    assert client.asked == [900] and lookups == 1 and seen == [(1, 1)]
+    assert {(link.one, link.other): link.ties for link in network(store).links}[(-900, 3)] == (Tie.MEMBER,)
+    # Apart from the artists, so no family, cluster or picture goes by it; and only once.
+    assert store.load(ArtistEnrichment) == artists_before
+    overview = fetch_overview(store, musicians_of(store))
+    assert not overview["fetch_open"] and overview["pictures_progress"] == [4, 4]
+    again = _Lookups()
+    enrich_collection(store, again, musicians=musicians_of)
+    assert again.asked == []
+
+
+def test_musicians_looked_up_before_the_run_stopped_are_kept(tmp_path):
+    store = _with_a_quartet(tmp_path)
+
+    with pytest.raises(DiscogsError):
+        enrich_collection(store, _Lookups(stop_after=1), musicians=lambda store: {900, 901})
+
+    assert [record.discogs_artist_id for record in store.load(MusicianEnrichment)] == [900]

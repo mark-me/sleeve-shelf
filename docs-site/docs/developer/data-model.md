@@ -207,6 +207,15 @@ erDiagram
         list group_ids "Discogs ids of the bands a person is in; nullable"
         list alias_ids "Discogs ids of the artist's other names; nullable"
     }
+    MusicianEnrichment {
+        int discogs_artist_id PK
+        string image_url "picture at Discogs, nullable"
+        string thumb_url "150 px, nullable"
+        datetime fetched_at
+        list member_ids "Discogs ids of a band's members; nullable"
+        list group_ids "Discogs ids of the bands a person is in; nullable"
+        list alias_ids "Discogs ids of the artist's other names; nullable"
+    }
 ```
 
 The core of it:

@@ -23,7 +23,7 @@ from sleeve_shelf.domain import (
     plain_name,
     sort_name,
 )
-from sleeve_shelf.insights.connections import network
+from sleeve_shelf.insights.connections import musicians_of, network
 from sleeve_shelf.insights.network import Network, songs_elsewhere
 from sleeve_shelf.insights.ties import (
     LOOSE_TIES,
@@ -271,16 +271,6 @@ def _people(
     return sorted(people, key=lambda p: (-len(p.album_ids), sort_name(p.name)))
 
 
-def _musicians(
-    store: JsonStore, artists: list[Artist], albums: list[Album], releases: list[ReleaseEnrichment]
-) -> set[int]:
-    """Who has a point of their own in the network: asked for on every page of figures."""
-    return store.remembered(
-        "musicians",
-        lambda: musicians_as_points(side_players(artists, albums, store.load(ArtistEnrichment), releases), artists),
-    )
-
-
 def artist_figures(store: JsonStore, artist_id: int) -> ArtistFigures:
     """What the collection says about one artist.
 
@@ -326,7 +316,7 @@ def artist_figures(store: JsonStore, artist_id: int) -> ArtistFigures:
         for parts in [on_the_record(credit.role)]
         if parts
     ]
-    musicians = _musicians(store, artists, albums, releases)
+    musicians = musicians_of(store)
     companions = [p for p in _people(entries, by_did, musicians) if len(p.album_ids) >= COMPANION_ALBUMS][:COMPANIONS]
     return ArtistFigures(
         albums=mine,
@@ -441,7 +431,7 @@ def _people_on(
     names_here, roles = _credited_here(artist, release)
     on_albums = _albums_per_person(artists, albums, releases, on_release)
     by_did = artists_by_discogs_id(artists)
-    musicians = _musicians(store, artists, albums, releases) if names_here else set()
+    musicians = musicians_of(store) if names_here else set()
     return tuple(
         sorted(
             (

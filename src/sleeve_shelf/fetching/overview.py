@@ -2,18 +2,19 @@
 
 from math import ceil
 
-from sleeve_shelf.domain import Album, Artist, ArtistEnrichment, MatchProposal, ReleaseEnrichment
+from sleeve_shelf.domain import Album, Artist, ArtistEnrichment, MatchProposal, MusicianEnrichment, ReleaseEnrichment
 from sleeve_shelf.fetching.covers import image_paths, missing_images, stored_names
 from sleeve_shelf.fetching.enrichment import releases_to_fetch
 from sleeve_shelf.ingestion.discogs_api import SECONDS_BETWEEN_IMAGES, SECONDS_BETWEEN_REQUESTS
 from sleeve_shelf.persistence import JsonStore
 
 
-def fetch_overview(store: JsonStore) -> dict:
+def fetch_overview(store: JsonStore, musicians: frozenset[int] | set[int] = frozenset()) -> dict:
     """The counts and lists of the Discogs screen, with how far each part is as [done, total].
 
     Args:
         store: The store of the collection.
+        musicians: The musicians without an album to be looked up too, as Discogs ids.
 
     Returns:
         What the screen's template uses, by name.
@@ -45,23 +46,24 @@ def fetch_overview(store: JsonStore) -> dict:
             or pictures_by_id[a.discogs_artist_id].member_ids is None
         )
     )
+    musicians_missing = len(musicians - {record.discogs_artist_id for record in store.load(MusicianEnrichment)})
     return {
         "album_count": len(albums),
         "linked_count": sum(album.release_id is not None for album in albums),
         "fetched_count": len(linked - to_fetch),
         "to_fetch_count": len(to_fetch),
         # Whether anything is left to fetch, which a round would do.
-        "fetch_open": bool(to_fetch or to_fetch_pictures or images_missing),
-        "pictures_to_fetch_count": to_fetch_pictures,
+        "fetch_open": bool(to_fetch or to_fetch_pictures or musicians_missing or images_missing),
+        "pictures_to_fetch_count": to_fetch_pictures + musicians_missing,
         "albums_progress": [len(linked - to_fetch), len(linked)],
-        "pictures_progress": [len(named & pictured), len(named)],
+        "pictures_progress": [len(named & pictured) + len(musicians) - musicians_missing, len(named) + len(musicians)],
         "covers_to_fetch_count": images_missing,
         "covers_progress": [images_stored, len(images)],
         "covers_gone_count": len(images) - images_stored - images_missing,
         "unnamed_count": sum(artist.discogs_artist_id is None for artist in artist_list),
         "minutes": ceil(
             (
-                (2 * len(new_ids) + len(tracklist_ids) + len(named - pictured))
+                (2 * len(new_ids) + len(tracklist_ids) + len(named - pictured) + musicians_missing)
                 * SECONDS_BETWEEN_REQUESTS
                 # Covers and pictures that are still to be named come on top of these.
                 + images_missing * SECONDS_BETWEEN_IMAGES

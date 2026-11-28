@@ -32,6 +32,7 @@ from sleeve_shelf.domain import (
     find_by_id,
 )
 from sleeve_shelf.fetching.overview import fetch_overview
+from sleeve_shelf.insights.connections import musicians_of
 from sleeve_shelf.ingestion.discogs_api import (
     DiscogsClient,
 )
@@ -134,7 +135,7 @@ def index(error: str | None = None, token_error: str | None = None, status: int 
     if pending is not None:
         preview = import_discogs_collection(store, pending, settings.width_constants, dry_run=True)
     job = _job().status()
-    overview = fetch_overview(store)
+    overview = fetch_overview(store, musicians_of(store))
     # A running job knows how far each part is more precisely.
     for part in ("albums", "pictures", "covers"):
         overview[f"{part}_progress"] = job[part] or overview[f"{part}_progress"]

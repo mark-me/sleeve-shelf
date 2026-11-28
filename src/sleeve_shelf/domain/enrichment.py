@@ -131,6 +131,14 @@ class ArtistEnrichment:
 
 
 @dataclass(frozen=True, slots=True)
+class MusicianEnrichment(ArtistEnrichment):
+    """The same lookup for a musician without an album in the collection: only its bands are used.
+
+    Kept apart from those of the artists, so that it bears on no family, cluster or picture.
+    """
+
+
+@dataclass(frozen=True, slots=True)
 class MatchProposal:
     """An uncertain link between a loaded album and a Discogs release, awaiting confirmation.
 
