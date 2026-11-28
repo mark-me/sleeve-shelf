@@ -18,8 +18,6 @@ When something waits for a decision, a line at the bottom says how many things, 
 
 ## 🗺️ The sections
 
-![The Dashboard: the collection at a glance, and the albums waiting for a place](../images/screens/dashboard.png)
-
 Each section of the menu opens on its first screen; the other screens of a section are tabs at the top of the page.
 
 The menu has two blocks. The first is for looking things up and finding something to play; the second, under **Manage**, is for keeping the collection up to date. Visitors see only the first.
@@ -40,6 +38,19 @@ The menu has two blocks. The first is for looking things up and finding somethin
 A number next to a section or tab tells you how many things wait there for a decision — matches to confirm, suggested families, albums without a place, shelves that are too full.
 
 The **?** beside the tabs opens the part of this guide about the screen you are on; **Help** at the end of the menu opens the guide itself.
+
+## 🚥 The Dashboard
+
+![The Dashboard: the collection at a glance, and the albums waiting for a place](../images/screens/dashboard.png)
+
+**Dashboard** (under Worklist) is where you see how your collection stands and what is left for you to do. From top to bottom:
+
+- **The collection in figures**: how many albums stand on a shelf, and how many artists, clusters, cabinets and shelves there are. Each figure opens the screen it counts.
+- **A reorganisation is running**, while there is one: how far it is, with **Go on** to its next step.
+- **To place**: the first albums without a place, new purchases first, each with its [suggested spot](browsing.md#albums-without-a-place). **Put it there** places one; **Place all at once…** shows all of them.
+- **Waiting for you**: what only you can decide, such as matches to confirm, suggested families, artists to check, a box set to measure or a shelf that is too full. A line opens the screen where you decide. Nothing here changes by itself, and nothing has to be done today.
+- **Towards a new layout**: the steps from your collection to a sorted layout, in order, with what is left to do in each. None is compulsory.
+- **Last saved version**: when your layout was last kept, and whether it has changed since. It opens [Versions](shelves.md#versions).
 
 ## 🔁 A typical round
 

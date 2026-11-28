@@ -25,7 +25,7 @@ Press **Sync** on the [Discogs sync](discogs.md#syncing-your-collection) screen 
 
 ## 🫙 Shelves look too full
 
-A shelf in **grey** is over its *estimated* width, which usually comes out too narrow: [measure it](how-to.md#measure-my-shelves). A shelf in **red** is over a width you measured. Then check the [album widths](settings.md#album-widths), box sets first.
+A shelf in **grey** is over its *estimated* width, which usually comes out too narrow: [measure it](how-to.md#measure-my-shelves). A shelf in **red** is over a width you measured. Then check the [album widths](widths.md#album-widths), box sets first.
 
 ## 🪹 A proposal leaves albums out
 

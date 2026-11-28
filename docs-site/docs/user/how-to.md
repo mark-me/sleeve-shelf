@@ -25,7 +25,7 @@ Without a camera: type the artist or title in the search field on Home. The plac
 2. Type each shelf's **inside width** in cm and press Enter; the next shelf is ready. You can stop at any time.
 3. Measured what you wanted? **Make a new proposal** uses the new widths.
 
-[Measured or estimated widths](shelves.md#measured-or-estimated-widths) says why this matters.
+[Widths and measuring](widths.md) says why this matters.
 
 ## 🎻 Move an artist or a whole cluster
 
@@ -46,6 +46,8 @@ Without a camera: type the artist or title in the search field on Home. The plac
 2. **Browse the proposal** and, if you like, adjust it or generate it again.
 3. Press **Reorganise: carry it out step by step**. Each step says which albums to take out or put where; tap **Done** once you did.
 4. Stop after any round: your table is empty then, and the app knows how your shelves stand.
+
+[The proposal and reorganising](proposal.md) explains every step.
 
 Changed your mind? Until step 3, **Discard** leaves everything as it was. After it, **End the reorganisation** stops where you are. [Versions](shelves.md#versions) has the layout from before, but putting it back changes the app only: your records stay where you put them.
 
