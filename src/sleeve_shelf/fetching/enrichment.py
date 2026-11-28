@@ -6,7 +6,7 @@ artists.
 
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable
-from dataclasses import replace
+from dataclasses import fields, replace
 
 from sleeve_shelf.library.collection import ensure_cluster_order
 from sleeve_shelf.fetching.covers import download_images, image_urls, missing_images
@@ -15,6 +15,7 @@ from sleeve_shelf.domain import (
     Artist,
     ArtistClusterAssignment,
     ArtistEnrichment,
+    MusicianEnrichment,
     Cluster,
     MasterEnrichment,
     ReleaseEnrichment,
@@ -57,6 +58,7 @@ def enrich_collection(
     client: DiscogsClient,
     progress: Callable[[int, int], None] = lambda done, total: None,
     part: Callable[[str, int, int], None] = lambda name, done, total: None,
+    musicians: Callable[[JsonStore], set[int]] = lambda store: set(),
 ) -> int:
     """Fetch what the Discogs cache still lacks for the stored albums and artists, then apply it.
 
@@ -68,6 +70,8 @@ def enrich_collection(
         progress: Told the lookups of this run so far, and about how many there will be.
         part: Told what is being fetched ("albums", then "pictures") and how many of all of them are
             in, earlier runs included.
+        musicians: Says which musicians without an album to look up too, as Discogs ids, for the
+            bands they are in. Asked once the releases are in, whose credits name them.
 
     Returns:
         The number of lookups made.
@@ -140,6 +144,11 @@ def enrich_collection(
             if done - saved >= SAVE_CACHE_EVERY:
                 _save_cache(store, releases, masters, pictures)
                 saved = done
+        _save_cache(store, releases, masters, pictures)
+        done += _fetch_musicians(
+            store, client, musicians(store), lambda count, total_: progress(done + count, total + total_),
+            lambda count, total_: part("pictures", named_count + count, named_count + total_),
+        )
     finally:
         _save_cache(store, releases, masters, pictures)
     apply_enrichment(store)
@@ -155,6 +164,31 @@ def enrich_collection(
 
     download_images(store, client, urls, image_progress)
     return done + len(urls)
+
+
+def _fetch_musicians(
+    store: JsonStore,
+    client: DiscogsClient,
+    wanted: set[int],
+    progress: Callable[[int, int], None],
+    part: Callable[[int, int], None],
+) -> int:
+    """Look up the musicians not looked up before, keeping what came in should it be stopped."""
+    known = {record.discogs_artist_id: record for record in store.load(MusicianEnrichment)}
+    missing = sorted(wanted - known.keys())
+    try:
+        for count, musician_id in enumerate(missing, start=1):
+            known[musician_id] = _as_musician(client.artist(musician_id))
+            part(len(wanted) - len(missing) + count, len(wanted))
+            progress(count, len(missing))
+    finally:
+        if missing:
+            store.save(MusicianEnrichment, known.values())
+    return len(missing)
+
+
+def _as_musician(record: ArtistEnrichment) -> MusicianEnrichment:
+    return MusicianEnrichment(**{field.name: getattr(record, field.name) for field in fields(ArtistEnrichment)})
 
 
 def _save_cache(store: JsonStore, releases: dict, masters: dict, pictures: dict) -> None:

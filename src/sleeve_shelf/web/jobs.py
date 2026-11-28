@@ -12,6 +12,7 @@ from pathlib import Path
 from sleeve_shelf.config import load_settings
 from sleeve_shelf.fetching.discogs_import import import_discogs_collection
 from sleeve_shelf.fetching.enrichment import enrich_collection
+from sleeve_shelf.insights.connections import musicians_of
 from sleeve_shelf.ingestion.discogs_api import (
     SECONDS_BETWEEN_IMAGES,
     SECONDS_BETWEEN_REQUESTS,
@@ -113,7 +114,7 @@ class EnrichmentJob:
             if sync and not self._take_over_collection(store, client, data_dir):
                 self._state["outcome"] = "empty"
                 return
-            enrich_collection(store, client, self._progress, self._part)
+            enrich_collection(store, client, self._progress, self._part, musicians_of)
             self._state["outcome"] = "finished"
         except _Stopped:
             self._state["outcome"] = "stopped"

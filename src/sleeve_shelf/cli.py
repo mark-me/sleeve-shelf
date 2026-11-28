@@ -13,6 +13,7 @@ from sleeve_shelf.config import data_directory, load_settings
 from sleeve_shelf.fetching.discogs_import import import_discogs_collection
 from sleeve_shelf.domain import Artist
 from sleeve_shelf.fetching.enrichment import enrich_collection
+from sleeve_shelf.insights.connections import musicians_of
 from sleeve_shelf.ingestion.discogs_api import DiscogsClient, DiscogsError
 from sleeve_shelf.ingestion.discogs_csv import read_collection
 from sleeve_shelf.ingestion.initial_load import load_initial_layout
@@ -107,7 +108,7 @@ def _enrich(options, parser, data_dir, settings, store) -> None:
             print(f"{done} of about {total} lookups", flush=True)
 
     try:
-        lookups = enrich_collection(store, DiscogsClient(settings.discogs_token), show)
+        lookups = enrich_collection(store, DiscogsClient(settings.discogs_token), show, musicians=musicians_of)
     except DiscogsError as error:
         parser.exit(1, f"Stopped: {error} Run it again to continue.\n")
     print(f"Enrichment complete after {lookups} lookups.")

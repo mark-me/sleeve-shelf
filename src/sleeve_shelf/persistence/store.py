@@ -33,6 +33,7 @@ from sleeve_shelf.domain import (
     LocationRuleTarget,
     MasterEnrichment,
     MatchProposal,
+    MusicianEnrichment,
     Placement,
     PlacementSource,
     ProposedPlacement,
@@ -248,6 +249,19 @@ _TABLES: dict[type, _Table] = {
     ),
     ArtistEnrichment: _Table(
         "discogs_artists.json",
+        {
+            "discogs_artist_id": "INTEGER",
+            "image_url": "VARCHAR",
+            "thumb_url": "VARCHAR",
+            "fetched_at": "TIMESTAMP",
+            "member_ids": "INTEGER[]",
+            "group_ids": "INTEGER[]",
+            "alias_ids": "INTEGER[]",
+        },
+        {"member_ids": tuple, "group_ids": tuple, "alias_ids": tuple},
+    ),
+    MusicianEnrichment: _Table(
+        "discogs_musicians.json",
         {
             "discogs_artist_id": "INTEGER",
             "image_url": "VARCHAR",

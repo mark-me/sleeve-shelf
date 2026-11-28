@@ -81,3 +81,11 @@ def test_every_picture_the_guide_shows_is_there():
     ]
     assert not missing, missing
 
+
+def test_the_home_page_opens_with_the_banner_of_the_readme():
+    # The site cannot reach outside its own folder, so it has a copy: a new banner goes to both.
+    assert (DOCS / "images" / "banner.png").read_bytes() == (ROOT / "assets" / "banner@2x.png").read_bytes()
+    heading, first, *_ = [line for line in (DOCS / "index.md").read_text(encoding="utf-8").splitlines() if line.strip()]
+    # The heading is hidden, as the picture holds the title; the picture is what follows it at once.
+    assert re.fullmatch(r"# Sleeve & Shelf \{ [^}]*\.home-title\b[^}]*\}", heading), heading
+    assert re.fullmatch(r"!\[[^\]]+\]\(images/banner\.png\)\{ [^}]*\.home-banner\b[^}]*\}", first), first

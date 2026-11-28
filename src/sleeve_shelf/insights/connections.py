@@ -9,12 +9,13 @@ from sleeve_shelf.domain import (
     Artist,
     ArtistClusterAssignment,
     ArtistEnrichment,
+    MusicianEnrichment,
     Cluster,
     ReleaseEnrichment,
     UnrelatedArtists,
 )
 from sleeve_shelf.insights.network import Network, Tied, build, songs_elsewhere, tied_albums
-from sleeve_shelf.insights.ties import Tie
+from sleeve_shelf.insights.ties import Tie, musicians_as_points, side_players
 from sleeve_shelf.persistence import JsonStore
 
 
@@ -52,6 +53,26 @@ def album_songs_elsewhere(store: JsonStore, album_id: int) -> list[tuple[str, tu
     return songs_elsewhere(album_id, store.load(Artist), store.load(Album), store.load(ReleaseEnrichment))
 
 
+def musicians_of(store: JsonStore) -> set[int]:
+    """The musicians without an album who are a point of their own in the network.
+
+    Args:
+        store: The store of the collection.
+
+    Returns:
+        Their Discogs ids; a set of the caller's own.
+    """
+    if not store.exists(Artist):
+        return set()
+
+    def work() -> set[int]:
+        artists = store.load(Artist)
+        players = side_players(artists, store.load(Album), store.load(ArtistEnrichment), store.load(ReleaseEnrichment))
+        return musicians_as_points(players, artists)
+
+    return set(store.remembered("musicians", work))
+
+
 def network(store: JsonStore) -> Network:
     """The network of the collection as it stands.
 
@@ -68,7 +89,8 @@ def network(store: JsonStore) -> Network:
         return build(
             store.load(Artist),
             store.load(Album),
-            store.load(ArtistEnrichment),
+            # The musicians' first: should one have become an artist, the artist's own record holds.
+            [*store.load(MusicianEnrichment), *store.load(ArtistEnrichment)],
             store.load(ReleaseEnrichment),
             store.load(ArtistClusterAssignment),
             store.load(Cluster),
