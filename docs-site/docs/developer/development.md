@@ -43,9 +43,11 @@ uv run python -m pytest
 
 The tests live in `tests/`. They use real files in `tmp_path` rather than mocks, and drive the web layer through Flask's test client. Each service has its own test file next to the web tests: `test_placing.py`, `test_storage.py`, `test_widths.py`, `test_taking_part.py`, and so on. A feature comes with its tests.
 
+`.github/workflows/checks.yml` runs ruff, the tests and the documentation build on every pull request, and on pushes to branches other than `main` and `test`. [CONTRIBUTING.md](https://github.com/mark-me/sleeve-shelf/blob/main/CONTRIBUTING.md) says how a change is proposed.
+
 ## 🌐 Translations
 
-All UI copy goes through Flask-Babel: `_()` and `ngettext()` in templates and views. After changing copy, extract the template again, update the catalogues, and fill in the Dutch for every new message in `translations/nl/LC_MESSAGES/messages.po` — a test fails otherwise, also when a placeholder such as `%(num)d` is lost:
+All UI copy goes through Flask-Babel: `_()` and `ngettext()` in templates and views. After changing copy, extract the template again, update the catalogues, and fill in the Dutch for every new message in `src/sleeve_shelf/translations/nl/LC_MESSAGES/messages.po` — a test fails otherwise, also when a placeholder such as `%(num)d` is lost:
 
 ```sh
 uv run python -m babel.messages.frontend extract -F babel.cfg --project "Sleeve & Shelf" \
@@ -59,11 +61,11 @@ There are two languages: English, the copy in the code, and Dutch. `web/language
 
 ## 🧹 Code style
 
-Imports are sorted and unused names removed as ruff's `I` and `F` rules expect:
-
 ```sh
-uv run --with ruff ruff check --select I,F src tests
+uv run python -m ruff check src tests
 ```
+
+It checks for unused and undefined names, docstrings in the Google style, and functions that grow too complex.
 
 Write code that reads like the code around it: plain names, short docstrings that say what something is for, comments only where the *why* is not obvious.
 
@@ -76,10 +78,11 @@ cd docs-site
 uv run python -m zensical serve
 ```
 
-and build it with `uv run python -m zensical build --strict`. Two conventions, checked by `tests/test_docs.py`:
+and build it with `uv run python -m zensical build --strict`. `tests/test_docs.py` checks, among other things, that:
 
 - every level-2 heading starts with an emoji, and no emoji is used twice across the site;
-- the data-model diagram is the same as the one in `docs/requirements.md`.
+- the data-model diagram is the same as the one in `docs/requirements.md`;
+- every tab of the menu, environment variable, data file and service module is named in the guides.
 
 Diagrams are written as Mermaid in a fenced block marked `mermaid`.
 

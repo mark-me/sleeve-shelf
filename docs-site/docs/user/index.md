@@ -32,7 +32,7 @@ The menu has two blocks. The first is for looking things up and finding somethin
 | **Statistics** | Statistics | See who and what keeps coming back |
 | *Manage* | | |
 | **Worklist** | Dashboard · Unplaced | See what is waiting for you and the steps towards a new layout; place the albums without a spot |
-| **Shelves** | Layout · Move · Proposal · Showcase · Versions · Cabinets | Rearrange the shelves, move an album, artist, family or cluster at once, let the app propose a layout, manage top-loaders, go back to an earlier layout, describe your cabinets |
+| **Shelves** | Layout · Move · Proposal · Reorganise · Showcase · Versions · Cabinets | Rearrange the shelves, move an album, artist, family or cluster at once, let the app propose a layout, carry it out step by step, manage top-loaders, go back to an earlier layout, describe your cabinets |
 | **Organise** | Artists · Families · Clusters · Rules | Decide what belongs together and where: an artist's cluster and start year, which artists stand together, the order of the clusters, and fixed places |
 | **Discogs** | Discogs sync | Bring the collection in from Discogs, and fetch styles, years and covers |
 | **Settings** | Settings | Width estimates, the Discogs token, light or dark |
@@ -52,7 +52,7 @@ flowchart LR
     D -- no --> F[Put it at its<br/>suggested spot]
     E --> F
     F --> G[Browse your shelves]
-    G -. now and then .-> H[Generate a proposal<br/>and accept it]
+    G -. now and then .-> H[Generate a proposal<br/>and carry it out]
 ```
 
 Most days you only browse. After buying records you sync, and each new album gets a suggested spot among the albums already on your shelves. Once in a while — after many purchases, or a new cabinet — you let the app propose a whole new layout and compare it with what you have.
@@ -75,4 +75,4 @@ Showcase
 :   A top-loader shelf that holds a sample of an artist's albums, facing front.
 
 Proposal
-:   A sorted layout the app worked out. It stands next to your real layout until you accept or discard it.
+:   A sorted layout the app worked out. It stands next to your real layout until you carry it out, accept it at once, or discard it.

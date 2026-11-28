@@ -5,9 +5,8 @@ The app follows the way a collection is sorted on real shelves: related music to
 ```mermaid
 flowchart TD
     A[Cluster<br/><small>in the order you set</small>] --> B[Era band<br/><small>the decade the artist started</small>]
-    B --> C[Artist or family<br/><small>alphabetically</small>]
-    C --> D[Original release year]
-    D --> E[Title]
+    B --> C[Artist or family<br/><small>in your order; a new one by name</small>]
+    C --> D[Album<br/><small>in your order; a new one by year, then title</small>]
 ```
 
 ## 🧩 Clusters
@@ -42,7 +41,7 @@ Within a cluster, artists stand by era band, oldest first. **Within a band, the 
 
 ## 📐 Filling the shelves
 
-The sorted albums are stood on the shelves as one continuous row, in the order of your cabinets: a shelf is filled until the next album no longer fits, then the row runs on to the next shelf. A shelf without a width, a showcase, and a cabinet kept outside the sorting are skipped. What doesn't fit is not forced in: it is left without a place, and the proposal says how many.
+The sorted albums are stood on the shelves as one continuous row, in the order of your cabinets: where one shelf ends, the row runs on to the next. A shelf without a width, a showcase, and a cabinet kept outside the sorting are skipped. What doesn't fit is not forced in: it is left without a place, and the proposal says how many.
 
 Where one shelf ends and the next begins is chosen so that **as many albums as possible stay on the shelf they stand on now**. The order is exactly the same as filling every shelf to the brim; the shelves are just filled less evenly, so that carrying out a proposal takes far fewer records out of the cabinets. And every shelf keeps **10% of its width free** (a setting), so a few new purchases later don't set a whole cabinet moving. The proposal says how many albums go to another shelf and about how many **rounds of a table full** that is — how many records fit on your table is a setting too. With widths that are still estimates, the shelves are usually too full to leave much choice: measuring them is what lets this keep albums in place.
 

@@ -13,3 +13,5 @@ The sorting engine: pure functions on domain objects. [Sorting engine](../sortin
 ::: sleeve_shelf.sorting.placement
 
 ::: sleeve_shelf.sorting.spots
+
+::: sleeve_shelf.sorting.reorganising

@@ -6,11 +6,11 @@
 flowchart TB
     web["<b>web/</b><br/>blueprints, templates, static"]
     insights["<b>insights/</b><br/>ties, network, statistics"]
-    shelving["<b>shelving/</b><br/>storage, placing, moving,<br/>proposal, spots, rules, showcase"]
-    fetching["<b>fetching/</b><br/>Discogs sync and fetch,<br/>covers, listening"]
+    shelving["<b>shelving/</b><br/>storage, placing, moving, proposal,<br/>reorganising, spots, rules, showcase"]
+    fetching["<b>fetching/</b><br/>Discogs sync and fetch,<br/>covers, recognition, listening"]
     library["<b>library/</b><br/>collection, artists, clusters,<br/>families, widths, versions"]
-    sorting["<b>sorting/</b><br/>pure functions: eras, families,<br/>order, placement, spots"]
-    ingestion["<b>ingestion/</b><br/>workbook, Discogs CSV, Discogs API"]
+    sorting["<b>sorting/</b><br/>pure functions: eras, families,<br/>order, placement, spots, reorganising"]
+    ingestion["<b>ingestion/</b><br/>workbook, Discogs, Deezer,<br/>sleeves on a photo"]
     persistence["<b>persistence/</b><br/>JsonStore, Browse queries (DuckDB)"]
     domain["<b>domain/</b><br/>plain dataclasses"]
 
@@ -31,12 +31,12 @@ flowchart TB
 | Path | What it holds |
 | --- | --- |
 | `src/sleeve_shelf/domain/` | Plain dataclasses, standard library only. No storage or web knowledge. |
-| `src/sleeve_shelf/ingestion/` | Reading the outside world: the layout workbook, the Discogs CSV export, the Discogs API, the format-string parser. |
-| `src/sleeve_shelf/sorting/` | The sorting engine: pure functions on domain objects. |
+| `src/sleeve_shelf/ingestion/` | Reading the outside world: the layout workbook (`initial_load`), the Discogs CSV export (`discogs_csv`) and API (`discogs_api`), the format-string parser (`formats`), Deezer (`deezer`), and recognising a sleeve on a photo with OpenCV (`cover_matching`). |
+| `src/sleeve_shelf/sorting/` | The sorting engine: pure functions on domain objects, and the steps that carry a new layout out (`reorganising`). See [Sorting engine](sorting-engine.md). |
 | `src/sleeve_shelf/persistence/` | `JsonStore` (one JSON file per entity) and the read queries for Browse. |
-| `src/sleeve_shelf/library/` | The collection itself: loading a layout, artists, clusters, families, widths, saved versions, and `taking_part` (which albums are sorted). |
-| `src/sleeve_shelf/shelving/` | Where albums stand: `storage` (cabinets and shelves), `placing` (moving albums by hand, location rules), `moving`, `proposal`, `spots`, `rule_suggestions`, `shifts`, `showcase`. |
-| `src/sleeve_shelf/fetching/` | What comes from outside: `discogs_import`, `enrichment`, `covers`, `listening`. |
+| `src/sleeve_shelf/library/` | The collection itself: `collection` (loading a layout, or starting empty), `artists`, `albums`, `clusters`, `alias_groups` (families), `widths`, `images` (pictures the user adds), `versions`, and `taking_part` (which albums are sorted). |
+| `src/sleeve_shelf/shelving/` | Where albums stand: `storage` (cabinets and shelves), `placing` (moving by hand, location rules), `moving` (the Move screen), `proposal`, `reorganising` (carrying a proposal out step by step), `at_a_glance` (all cabinets on Layout), `spots`, `rule_suggestions`, `shifts`, `showcase`; and what screens show: `curation` (artists), `overview` (the Dashboard), `waiting` (what waits for the owner), `places` (shelves, rules and spots described). |
+| `src/sleeve_shelf/fetching/` | What comes from outside: `discogs_import`, `enrichment`, `covers`, `recognition` (which album a photo shows), `listening`, and `overview` (the Discogs screen). |
 | `src/sleeve_shelf/insights/` | What the collection tells: `ties` and `network` (no storage), `connections` (both from the collection as it stands), `collection_stats`. |
 | `src/sleeve_shelf/*.py` | `config`, `access` and `cli` (the command line). |
 | `src/sleeve_shelf/web/` | Flask blueprints, templates, static files; `web/app.py` builds the app. One blueprint per screen. |
@@ -73,9 +73,16 @@ sequenceDiagram
     end
 ```
 
+## 🔗 Changes that belong together
+
+The files have no transactions, and the app serves several requests at once. Two things guard against half a change:
+
+- **`store.together(EntityA, EntityB)`**: changes to several entities that stand or fall together go inside it. Should anything in the block fail, every file named is put back as it was. The Move screen saves a move and the cluster it confirms this way.
+- **The proposal is changed one request at a time.** Making, accepting or discarding a proposal, and starting a reorganisation from it, hold one lock (`placing.proposal_changes`). Adjusting it holds the same lock through `placing.proposal_edit`, which refuses with `ProposalGone` once the proposal is gone. New code that changes `ProposedPlacement` holds it too, from loading to saving. It is a lock in memory: the app runs as one process with several threads.
+
 ## 🍔 The menu and its counts
 
-The five menu sections and their tabs are declared once, in `web/navigation.py`; a new screen gets its tab there. Each section also has an icon, named after the section's key, in the sprite `web/static/vendor/menu-icons.svg`, which also holds those of Help, logging in and out, and the language at the end of the menu.
+The sections of the menu, in two blocks — looking things up, and managing the collection — and their tabs are declared once, in `web/navigation.py`; a new screen gets its tab there. Each section also has an icon, named after the section's key, in the sprite `web/static/vendor/menu-icons.svg`, which also holds those of Help, logging in and out, and the language at the end of the menu.
 
 What waits for a decision — matches, family suggestions, albums without a place, shelves over a measured width — is counted in one place, `shelving/waiting.py`. The counts feed both the Dashboard and the numbers in the menu. Working them out takes a while (family suggestions compare every artist with every other), so they are kept until a data file or `config.yaml` changes.
 
@@ -85,9 +92,9 @@ Screens that need a collection are listed in `NEEDS_COLLECTION` in `src/sleeve_s
 
 ## 🛡️ Visitors and the owner
 
-With a password set (`access.py`, kept hashed in `config.yaml`), `web/login.py` runs before every request. The owner — logged in, or anyone while there is no password — may do everything. A visitor may open only the endpoints in `VISITOR_PAGES`, and only with GET; the one thing a visitor may send is the password itself. Any other page redirects to the login, any other POST gets a 403. A screen added later is therefore the owner's by default.
+With a password set (`access.py`, kept hashed in `config.yaml`), `web/login.py` runs before every request. The owner — logged in, or anyone while there is no password — may do everything. A visitor may open only the endpoints in `VISITOR_PAGES`, and only with GET; what a visitor may send is the password, the language for the device, and a photo of a sleeve to recognise, which is never kept (`guard`). Any other page redirects to the login, any other POST gets a 403. A screen added later is therefore the owner's by default.
 
-The pages a visitor may open hide their actions behind `{% if is_owner %}`, and the menu shows a visitor only Browse and Help (`navigation.visible_sections`). The session cookie is HTTPS-only (`SLEEVE_SHELF_HTTP_LOGIN=1` allows plain HTTP for a local try-out), signed with a key made once per installation (`data/session_key`), and holds the owner's login key (`owner_login_key` in `config.yaml`): random, made anew with every password and cleared with it, so changing the password logs out the other devices, and nothing in the cookie comes from the password. A password set before keys were kept gets one at the next login. Failed logins wait longer per address, and a visitor's listening, which asks Deezer on the app's behalf, is limited per address. The address is `request.remote_addr`: only with `SLEEVE_SHELF_PROXIES` set — the number of proxies before the app, 1 behind Tailscale Funnel — does Werkzeug's `ProxyFix` take it from `X-Forwarded-For`, from the entry the trusted proxy added. Without it a forwarded address is ignored, as a client could write a new one with every request. A login gets the key read together with the hash that was verified (`access.verified_key`), compared in constant time, and the session key is written whole or not at all. Going back to a page after logging in or choosing the language goes through `login.redirect_within`, which only follows a path of this app. A saved layout version is only ever a plain file name in `placements/` (`JsonStore._snapshot_path`).
+The pages a visitor may open hide their actions behind `{% if is_owner %}`, and the menu shows a visitor only Home, Browse / Search, Connections, Statistics (`navigation.visible_sections`) and Help. The session cookie is HTTPS-only (`SLEEVE_SHELF_HTTP_LOGIN=1` allows plain HTTP for a local try-out), signed with a key made once per installation (`data/session_key`), and holds the owner's login key (`owner_login_key` in `config.yaml`): random, made anew with every password and cleared with it, so changing the password logs out the other devices, and nothing in the cookie comes from the password. A password set before keys were kept gets one at the next login. Failed logins wait longer per address, and a visitor's listening, which asks Deezer on the app's behalf, is limited per address, as are the pages a visitor opens and the photos a visitor sends (20 a minute). The address is `request.remote_addr`: only with `SLEEVE_SHELF_PROXIES` set — the number of proxies before the app, 1 behind Tailscale Funnel — does Werkzeug's `ProxyFix` take it from `X-Forwarded-For`, from the entry the trusted proxy added. Without it a forwarded address is ignored, as a client could write a new one with every request. A login gets the key read together with the hash that was verified (`access.verified_key`), compared in constant time, and the session key is written whole or not at all. Going back to a page after logging in or choosing the language goes through `login.redirect_within`, which only follows a path of this app. A saved layout version is only ever a plain file name in `placements/` (`JsonStore._snapshot_path`).
 
 ## 🪜 Headers and other sites' forms
 

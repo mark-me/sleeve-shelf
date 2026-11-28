@@ -16,7 +16,7 @@ flowchart LR
 
 1. **`build_units`** turns artists into *units*: an artist on its own, or a family taken as one. Each unit gets a cluster (confirmed, or proposed — see below), an era band from its start year (`eras.band_of`), and a sort name.
 2. **`order_albums`** puts every album in its place in one long row: by the clusters' order and era band; within a band the units, and within a unit the albums, keep the order they stand in now (`standing`, each album's place along the walked shelves, from `proposal._standing`). Only what stands nowhere yet goes by unit name, or by original year and title, before the first standing one the rule puts after it (`_keep_order`). `sort_collection(store, unplaced)` treats albums being moved as standing nowhere.
-3. **`place`** fills the shelves with that row, in walking order. A shelf takes albums until the next one no longer fits; a shelf once passed is not gone back to. Location rules restrict albums to a cabinet, and a cabinet a rule points to takes only its bound albums. What doesn't fit is returned, not forced in.
+3. **`place`** fills the shelves with that row, in walking order. What fits is what filling every shelf would place, with some room left on each, but the boundaries between the shelves are chosen so that as many albums as possible stay on the shelf they stand on (`fill_shelves_keeping`); a shelf once passed is not gone back to. Location rules restrict albums to a cabinet, and a cabinet a rule points to takes only its bound albums. What doesn't fit is returned, not forced in.
 
 `shelving/proposal.py` runs these steps and saves the result as a `ProposedPlacement`; `library/taking_part.py` decides which albums take part (LPs, and whatever already stands on a shelf) and which shelves are filled (not a showcase, not a cabinet kept outside the sorting, not a shelf without a width).
 
@@ -36,3 +36,7 @@ A style is mapped to the cluster most of the artists carrying it were curated in
 ## 🎯 A spot for a new purchase
 
 **`sorting/spots.py`** finds a spot for an album that stands on no shelf, in the layout *as it stands* rather than in a fresh sorting: next to the artist's other albums, else among the artists of the same era band in its cluster, else in its cluster, else where its cluster comes in the order. Only the cabinet holding most of those albums counts, so a few albums kept elsewhere are no place to add to. Room on the shelf is reported, not enforced.
+
+## 🪑 From proposal to steps
+
+**`sorting/reorganising.py`** works out how to get from the shelves as they stand to a new layout, without more records out of the cabinets than fit on the table. `plan` takes a `Situation` (the shelves, the target, what lies on the table and what is set aside) and returns rounds of `Step`s, each round ending with an empty table. Albums that already stand on their shelf in the right order stay. `carry_out` does one step. Nothing of the plan is kept: `shelving/reorganising.py` works it out anew for every page, so a change by hand meanwhile is simply part of the situation.

@@ -5,6 +5,12 @@ import tomllib
 import unicodedata
 from pathlib import Path
 
+import pytest
+
+from sleeve_shelf.persistence import store
+from sleeve_shelf.web import navigation
+from sleeve_shelf.web.app import create_app
+
 ROOT = Path(__file__).parent.parent
 DOCS = ROOT / "docs-site" / "docs"
 
@@ -89,3 +95,70 @@ def test_the_home_page_opens_with_the_banner_of_the_readme():
     # The heading is hidden, as the picture holds the title; the picture is what follows it at once.
     assert re.fullmatch(r"# Sleeve & Shelf \{ [^}]*\.home-title\b[^}]*\}", heading), heading
     assert re.fullmatch(r"!\[[^\]]+\]\(images/banner\.png\)\{ [^}]*\.home-banner\b[^}]*\}", first), first
+
+
+# What is added to the app is described: these are what fell behind before (2026-11-28).
+
+
+def test_the_guide_lists_every_section_of_the_menu_with_its_tabs(tmp_path):
+    text = (DOCS / "user" / "index.md").read_text(encoding="utf-8")
+    listed = {
+        name: screens.split(" · ")
+        for name, screens in re.findall(r"^\| \*\*([^*|]+)\*\* \| ([^|]+?) \|", text, re.M)
+    }
+
+    with create_app(tmp_path).test_request_context(headers={"Accept-Language": "en"}):
+        menu = {str(section.label): [str(tab.label) for tab in section.tabs] for section in navigation.SECTIONS}
+
+    assert listed == menu
+
+
+def _variables(path: Path) -> set[str]:
+    return set(re.findall(r"SLEEVE_SHELF_[A-Z_]+", path.read_text(encoding="utf-8")))
+
+
+def test_every_environment_variable_is_described():
+    used = set()
+    for path in [*(ROOT / "src").rglob("*.py"), *(ROOT / "docker").glob("*.yml"), ROOT / "docker" / "Dockerfile"]:
+        used |= _variables(path)
+    # What the image sets for itself is for who builds it, not for who runs the app.
+    image = {"SLEEVE_SHELF_VERSION", "SLEEVE_SHELF_HELP_DIR"}
+
+    assert used > image
+    for page in (DOCS / "user" / "getting-started.md", ROOT / "README.md"):
+        assert used - image - _variables(page) == set(), page
+    assert image - _variables(DOCS / "developer" / "deployment.md") == set()
+
+
+def test_the_data_model_page_lists_every_file_the_store_keeps():
+    text = (DOCS / "developer" / "data-model.md").read_text(encoding="utf-8")
+    table = text.split("## 💾 Files on disk")[1].split("\n## ")[0]
+    files = [t.filename for t in store._TABLES.values()]
+    assert files
+    assert [name for name in files if f"`{name}`" not in table] == []
+
+
+def _modules(package: str) -> set[str]:
+    return {m.stem for m in (ROOT / "src" / "sleeve_shelf" / package).glob("*.py")} - {"__init__"}
+
+
+@pytest.mark.parametrize("package", ["ingestion", "library", "shelving", "fetching", "insights"])
+def test_the_architecture_names_every_module(package):
+    text = (DOCS / "developer" / "architecture.md").read_text(encoding="utf-8")
+    row = next(line for line in text.splitlines() if line.startswith(f"| `src/sleeve_shelf/{package}/`"))
+    assert sorted(m for m in _modules(package) if f"`{m}`" not in row) == []
+
+
+@pytest.mark.parametrize("package", ["domain", "sorting", "persistence"])
+def test_the_reference_holds_every_module(package):
+    text = (DOCS / "developer" / "reference" / f"{package}.md").read_text(encoding="utf-8")
+    shown = set(re.findall(rf"^::: sleeve_shelf\.{package}\.(\w+)$", text, re.M))
+    assert sorted(_modules(package) - shown) == []
+
+
+def test_docker_commands_keep_the_app_to_the_machine():
+    # Docker opens a published port past the firewall, and without a password anyone may do all.
+    pages = [*DOCS.rglob("*.md"), ROOT / "README.md"]
+    commands = [c for p in pages for c in re.findall(r"^docker run (?:.*\\\n)*.*", p.read_text(encoding="utf-8"), re.M)]
+    assert commands
+    assert [c for c in commands if re.search(r"-p (?!127\.0\.0\.1:)", c)] == []
