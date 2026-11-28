@@ -97,7 +97,7 @@ services:
       tsdproxy.funnel: "true"
 ```
 
-Set the password before turning funnel on: `docker exec -it sleeve-shelf python -m sleeve_shelf set-password`. Without `SLEEVE_SHELF_PROXIES`, every visitor arrives from tsdproxy's address, and one visitor guessing passwords or playing many previews holds up everyone. Keep `/data/sleeve-shelf` in your backups: it is the whole collection, the pictures you added included.
+Set the password before turning funnel on: `docker exec -it sleeve-shelf python -m sleeve_shelf set-password`. Without `SLEEVE_SHELF_PROXIES`, every visitor arrives from tsdproxy's address, and one visitor guessing passwords or playing many previews holds up everyone. Keep `/data/sleeve-shelf` in your backups: it is the whole collection, the pictures you added included ([Backup and updating](../user/backup.md) has the commands).
 
 ## 🔐 Configuration and secrets
 

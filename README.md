@@ -14,7 +14,7 @@ It's built for collectors who track their collection on [Discogs](https://www.di
 
 The documentation lives at **<https://mark-me.github.io/sleeve-shelf/>**:
 
-- [User guide](https://mark-me.github.io/sleeve-shelf/user/) — getting started, browsing your shelves, Discogs, and how the sorting works
+- [User guide](https://mark-me.github.io/sleeve-shelf/user/) — getting started, the shortest ways through the app, browsing your shelves, Discogs, how the sorting works, [backup and updating](https://mark-me.github.io/sleeve-shelf/user/backup/), and troubleshooting
 - [Developer guide](https://mark-me.github.io/sleeve-shelf/developer/) — architecture, data model, the sorting engine, development and deployment
 
 ## Status

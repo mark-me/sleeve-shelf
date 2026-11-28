@@ -33,7 +33,7 @@ docker run -d --name sleeve-shelf -p 127.0.0.1:5000:5000 \
 
 Then open <http://127.0.0.1:5000>. The `127.0.0.1:` keeps the app to this machine: Docker opens a published port past the firewall, so `-p 5000:5000` would put it before your whole network. To reach it from your phone, put a proxy with HTTPS on the same machine before it, and [set a password](settings.md#visitors-and-your-password) first. In the container that is `docker exec -it sleeve-shelf python -m sleeve_shelf set-password`.
 
-Your collection lives in the `/data` volume, so it survives updates of the container. Compose examples are in the `docker/` folder of the repository.
+Your collection lives in the `/data` volume, so it survives updates of the container. Compose examples are in the `docker/` folder of the repository. [Backup and updating](backup.md) says how to keep it safe.
 
 ## 🌱 First start
 

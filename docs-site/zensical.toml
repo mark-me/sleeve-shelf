@@ -17,6 +17,7 @@ nav = [
   { "User guide" = [
     "user/index.md",
     "user/getting-started.md",
+    "user/how-to.md",
     "user/browsing.md",
     "user/albums-and-artists.md",
     "user/connections.md",
@@ -24,6 +25,8 @@ nav = [
     "user/shelves.md",
     "user/sorting.md",
     "user/settings.md",
+    "user/backup.md",
+    "user/troubleshooting.md",
   ] },
   { "Developer guide" = [
     "developer/index.md",
