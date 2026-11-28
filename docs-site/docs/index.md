@@ -1,4 +1,6 @@
-# Sleeve & Shelf
+# Sleeve & Shelf { .home-title }
+
+![Sleeve & Shelf: organize your vinyl collection, shelf by shelf](images/banner.png){ .home-banner .off-glb width="2400" height="600" }
 
 *Digital housekeeping for an analog obsession.*
 
