@@ -71,6 +71,27 @@ def test_every_screen_points_to_a_part_of_the_user_guide_that_exists():
             assert anchor in anchors, f"{target}: no heading with that anchor"
 
 
+def _anchors(page: Path) -> set[str]:
+    text = re.sub(r"^ *```.*?^ *```", "", page.read_text(encoding="utf-8"), flags=re.S | re.M)
+    return {_slug(line.lstrip("#")) for line in text.splitlines() if line.startswith("#")}
+
+
+def test_every_link_between_the_pages_leads_to_a_heading_that_exists():
+    # The build does not check the part behind the #: a heading that moves would leave its links behind.
+    broken, checked = [], 0
+    for page in DOCS.rglob("*.md"):
+        for target in re.findall(r"\]\(([^)\s:]+)\)", page.read_text(encoding="utf-8")):
+            path, _, anchor = target.partition("#")
+            to = (page.parent / path).resolve() if path else page
+            if to.suffix != ".md":
+                continue
+            checked += 1
+            if not to.is_file() or (anchor and anchor not in _anchors(to)):
+                broken.append(f"{page.relative_to(DOCS)}: {target}")
+    assert checked
+    assert broken == []
+
+
 def test_every_screen_links_to_its_part_of_the_guide(tmp_path, monkeypatch, site):
     from openpyxl import Workbook
 
@@ -89,4 +110,6 @@ def test_every_screen_links_to_its_part_of_the_guide(tmp_path, monkeypatch, site
     assert 'class="ss-help-link" href="/help/user/shelves/#layout"' in client.get("/layout/").text
     assert 'href="/help/user/albums-and-artists/#an-artists-page"' in client.get("/artists/1").text
     assert 'href="/help/user/settings/#settings"' in client.get("/settings/").text
+    assert 'class="ss-help-link" href="/help/user/#the-dashboard"' in client.get("/dashboard/").text
+    assert 'class="ss-help-link" href="/help/user/widths/#measure-your-shelves"' in client.get("/storage/measure").text
     assert 'href="/help/user/" class="ss-nav-help" target="sleeve-shelf-help"' in client.get("/dashboard/").text

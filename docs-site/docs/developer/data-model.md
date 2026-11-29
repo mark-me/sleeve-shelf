@@ -223,7 +223,7 @@ The core of it:
 - An **Artist** has **Albums**, belongs to one **Cluster** through an **ArtistClusterAssignment** (confirmed, or proposed by the app), and optionally to an **AliasGroup** — a family.
 - A **Cabinet** has **Shelves**. A **Placement** stands an album on a shelf at a position; a **ProposedPlacement** does the same for a proposal waiting for a decision. While a proposal is carried out step by step, a **Reorganisation** keeps the table, the progress and what lies out, and its **TargetPlacements** the layout it goes to; the steps themselves are worked out each time (`sorting/reorganising.py`).
 - A **LocationRule** binds a cluster, family, artist or album to a cabinet.
-- **ReleaseEnrichment**, **MasterEnrichment** and **ArtistEnrichment** cache what the Discogs API returned, so it is never fetched twice. A release's **tracklist** is kept in its ReleaseEnrichment and searched from there (`BrowseQueries.search` unnests it); null marks a record from before tracklists were kept, which the fetch run asks for again for its tracklist alone. Each track carries its **writers** (Discogs artist ids; null for a track from before they were kept, which brings its release back into the fetch run the same way); Connections uses them to tell songs of the same title apart (`network.collection_songs`). A release's **credits** keep everyone it credits, whatever the role (null for a record from before, fetched again the same way); `network.on_the_record` chooses who counts as on the record for Connections. Its **labels** are those of this pressing, fetched the same way.
+- **ReleaseEnrichment**, **MasterEnrichment**, **ArtistEnrichment** and **MusicianEnrichment** (a musician without an album of their own, looked up for the bands they are in) cache what the Discogs API returned, so it is never fetched twice. A release's **tracklist** is kept in its ReleaseEnrichment and searched from there (`BrowseQueries.search` unnests it); null marks a record from before tracklists were kept, which the fetch run asks for again for its tracklist alone. Each track carries its **writers** (Discogs artist ids; null for a track from before they were kept, which brings its release back into the fetch run the same way); Connections uses them to tell songs of the same title apart (`network.collection_songs`). A release's **credits** keep everyone it credits, whatever the role (null for a record from before, fetched again the same way); `network.on_the_record` chooses who counts as on the record for Connections. Its **labels** are those of this pressing, fetched the same way.
 
 ## 💾 Files on disk
 
@@ -231,16 +231,21 @@ Everything lives in the data directory (`SLEEVE_SHELF_DATA_DIR`, default `data`)
 
 | File or folder | Holds |
 | --- | --- |
-| `artists.json`, `albums.json`, `clusters.json`, … | One file per entity, a JSON array with one object per line — readable and diffable by hand |
+| `artists.json`, `albums.json`, `clusters.json`, `cluster_assignments.json`, `alias_groups.json`, `era_bands.json`, `styles.json`, `cabinets.json`, `shelves.json`, `location_rules.json` | One file per entity, a JSON array with one object per line — readable and diffable by hand |
 | `placement_current.json` | Where every album stands now |
 | `placement_proposal.json` | A proposal waiting for a decision; removed when accepted or discarded |
+| `reorganisation.json`, `placement_target.json` | A reorganisation that runs, and the layout it goes to; removed when it ends |
+| `match_proposals.json` | Links to Discogs releases waiting to be confirmed |
+| `family_dismissals.json`, `rule_suggestion_dismissals.json`, `unrelated_artists.json` | Suggestions turned down, and artists said not to be related |
 | `placements/` | Saved versions of the layout, one full snapshot per file |
 | `listening.json` | Where an album can be listened to: its album at Deezer, its release's videos on Discogs |
-| `discogs_releases.json`, `discogs_masters.json`, `discogs_artists.json` | The Discogs cache — hours of fetching at Discogs' rate limit; never delete it |
+| `discogs_releases.json`, `discogs_masters.json`, `discogs_artists.json`, `discogs_musicians.json` | The Discogs cache — hours of fetching at Discogs' rate limit; never delete it |
 | `covers/albums/`, `covers/artists/` | Images stored by the fetch run |
-| `artist_pictures/` | Pictures the user added; never touched by a sync |
+| `covers/recognition.npz` | What sleeves are recognised by; worked out again when removed |
+| `artist_pictures/`, `album_covers/` | Pictures and covers the user added; never touched by a sync |
 | `id_marks.json` | The highest id ever handed out per entity |
-| `config.yaml` | Settings and the Discogs token; never committed |
+| `config.yaml` | Settings, the Discogs token, the hash of the owner's password and the login key; never committed |
+| `session_key` | Signs the owner's login; made once |
 
 ## 🦆 DuckDB as the read/write layer
 

@@ -4,6 +4,7 @@ import json
 import os
 import re
 import shutil
+import threading
 import time
 from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
@@ -356,6 +357,16 @@ def _swap_in(temporary: Path, target: Path) -> None:
 _remembered: dict[Path, dict[str, tuple[tuple, Any]]] = {}
 
 
+# One writer at a time per data directory, whichever store it writes through: see
+# JsonStore.together. The app runs as one process with several threads, so a lock in memory is
+# enough. Re-entrant, as what is saved together is saved one by one within it.
+_writing: dict[Path, threading.RLock] = {}
+
+
+def _write_lock(data_dir: Path) -> threading.RLock:
+    return _writing.setdefault(data_dir.resolve(), threading.RLock())
+
+
 class JsonStore:
     """Reads and writes each entity's JSON file in a data directory.
 
@@ -365,6 +376,7 @@ class JsonStore:
 
     def __init__(self, data_dir: str | Path) -> None:
         self.data_dir = Path(data_dir)
+        self._write_lock = _write_lock(self.data_dir)
         self._connection = duckdb.connect()
         self._id_marks: dict[str, int] | None = None
 
@@ -375,6 +387,11 @@ class JsonStore:
             entity: The kind of item.
             items: All items of that kind.
         """
+        with self._write_lock:
+            self._save(entity, items)
+
+    def _save(self, entity: type, items: Iterable) -> None:
+        """Write the file; only while holding the lock."""
         table = _TABLES[entity]
         rows = [{name: _encode(getattr(item, name)) for name in table.columns} for item in items]
         if "id" in table.columns:
@@ -490,6 +507,10 @@ class JsonStore:
         anything in the block fail, put back exactly so — or removed again, if it was not there —
         before the error goes on.
 
+        No other request writes or removes a file meanwhile, so putting the files back never undoes
+        what another saved. Reading is not held up. Hold the proposal before this, never within
+        (see shelving.placing), or two requests could wait for each other for good.
+
         Args:
             entities: The kinds of item the block changes.
 
@@ -499,19 +520,20 @@ class JsonStore:
         Raises:
             BaseException: Whatever the block raised, once the files are put back.
         """
-        paths = [self.data_dir / _TABLES[entity].filename for entity in dict.fromkeys(entities)]
-        before = {path: path.read_bytes() if path.exists() else None for path in paths}
-        try:
-            yield
-        except BaseException:
-            for path, data in before.items():
-                if data is None:
-                    path.unlink(missing_ok=True)
-                else:
-                    partial = path.with_name(path.name + ".part")
-                    partial.write_bytes(data)
-                    partial.replace(path)
-            raise
+        with self._write_lock:
+            paths = [self.data_dir / _TABLES[entity].filename for entity in dict.fromkeys(entities)]
+            before = {path: path.read_bytes() if path.exists() else None for path in paths}
+            try:
+                yield
+            except BaseException:
+                for path, data in before.items():
+                    if data is None:
+                        path.unlink(missing_ok=True)
+                    else:
+                        partial = path.with_name(path.name + ".part")
+                        partial.write_bytes(data)
+                        partial.replace(path)
+                raise
 
     def remove(self, entity: type) -> None:
         """Delete the entity's file, if it was written.
@@ -519,7 +541,8 @@ class JsonStore:
         Args:
             entity: The kind of item.
         """
-        (self.data_dir / _TABLES[entity].filename).unlink(missing_ok=True)
+        with self._write_lock:
+            (self.data_dir / _TABLES[entity].filename).unlink(missing_ok=True)
 
     def relation(self, entity: type) -> str:
         """The SQL table expression that reads the entity's file, for use in queries.
@@ -593,7 +616,8 @@ class JsonStore:
         """
         target = self._snapshot_path(name)
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(self.data_dir / _TABLES[Placement].filename, target)
+        with self._write_lock:
+            shutil.copyfile(self.data_dir / _TABLES[Placement].filename, target)
         return target
 
     def snapshots(self) -> list[str]:

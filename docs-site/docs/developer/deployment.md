@@ -13,13 +13,15 @@ docker run -d --name sleeve-shelf -p 127.0.0.1:5000:5000 \
 
 The image is built on `python:3.13-slim-trixie` (Debian 13) since 2026-10-24: on Debian 12 the scan listed 255 known vulnerabilities without a fix in the system packages, on Debian 13 164, none of them critical.
 
-Both shield the container: `read_only: true` with `/tmp` in memory, so only `/data` can be written; `no-new-privileges` and `cap_drop: [ALL]`, so the app can gain no rights; and limits of 512 MB of memory and 200 processes. The app needs about 135 MB. With `docker run` the same is:
+Both shield the container: `read_only: true` with `/tmp` in memory, so only `/data` can be written; `no-new-privileges` and `cap_drop: [ALL]`, so the app can gain no rights; and limits of 512 MB of memory and 200 processes. The app needs about 190 MB while browsing, and up to about 370 MB while it recognises a sleeve on a phone photo (JPEG). With `docker run` the same is:
 
 ```sh
 docker run -d --name sleeve-shelf -p 127.0.0.1:5000:5000 -v sleeve-shelf-data:/data \
   --read-only --tmpfs /tmp --security-opt no-new-privileges:true --cap-drop ALL \
   --memory 512m --pids-limit 200 ghcr.io/mark-me/sleeve-shelf:latest
 ```
+
+The image sets two variables of its own: `SLEEVE_SHELF_VERSION`, the version shown under Settings, and `SLEEVE_SHELF_HELP_DIR`, where the built documentation stands that the app serves as its help.
 
 ## 🏷️ Versions and tags
 
@@ -63,7 +65,7 @@ trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-cod
 
 Dependabot (`.github/dependabot.yml`) opens pull requests every Monday for the Python packages in `uv.lock`, the GitHub Actions, and the base images in `docker/Dockerfile`. Minor and patch updates of the packages and of the actions come grouped in one pull request each; a new major version comes on its own. Every action in the workflows is pinned to a commit, with its version noted beside it; Dependabot moves both together. Trivy's version in `security.yml` is set by hand.
 
-Every stage of the Dockerfile runs on the same Python image, and uv comes from its own image at a fixed version: the virtual environment made in the build stage only works with the Python it was made for. Dependabot does not propose a new Python version (3.13 to 3.14); that goes together with `.python-version`, on which the tests run, and is done by hand in both places. Should the stages still differ, the build stops at `import sleeve_shelf, waitress` instead of the container failing at its start.
+Every stage of the Dockerfile runs on the same Python image, and uv comes from its own image at a fixed version: the virtual environment made in the build stage only works with the Python it was made for. Dependabot does not propose a new Python version (3.13 to 3.14); that goes together with `.python-version`, on which the tests run, and is done by hand in both places. Should the stages still differ, the build stops at `import sleeve_shelf.web.app, waitress` instead of the container failing at its start.
 
 ## 🌍 Public through tsdproxy
 
@@ -72,7 +74,7 @@ The app is meant to be reachable from the internet (decided 2026-10-16, confirme
 ```yaml
 services:
   sleeve-shelf:
-    image: ghcr.io/mark-me/sleeve-shelf:0.6.1
+    image: ghcr.io/mark-me/sleeve-shelf:0.10.0
     restart: unless-stopped
     environment:
       - TZ=Europe/Amsterdam
@@ -95,7 +97,7 @@ services:
       tsdproxy.funnel: "true"
 ```
 
-Set the password before turning funnel on: `docker exec -it sleeve-shelf python -m sleeve_shelf set-password`. Without `SLEEVE_SHELF_PROXIES`, every visitor arrives from tsdproxy's address, and one visitor guessing passwords or playing many previews holds up everyone. Keep `/data/sleeve-shelf` in your backups: it is the whole collection, the pictures you added included.
+Set the password before turning funnel on: `docker exec -it sleeve-shelf python -m sleeve_shelf set-password`. Without `SLEEVE_SHELF_PROXIES`, every visitor arrives from tsdproxy's address, and one visitor guessing passwords or playing many previews holds up everyone. Keep `/data/sleeve-shelf` in your backups: it is the whole collection, the pictures you added included ([Backup and updating](../user/backup.md) has the commands).
 
 ## 🔐 Configuration and secrets
 

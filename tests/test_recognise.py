@@ -5,7 +5,7 @@ import io
 import cv2
 import numpy as np
 import pytest
-from PIL import Image
+from PIL import Image, ImageOps
 
 from sleeve_shelf.access import set_password
 from sleeve_shelf.domain import Album, Artist, ArtistClusterAssignment, Cabinet, Cluster, Placement, Shelf
@@ -205,3 +205,89 @@ def test_a_visitor_may_recognise_a_sleeve_but_not_without_end(store, client, mon
     assert visitor.get("/recognise/3").status_code == 200
     # An album without a place leads a visitor to its page, not to Manage.
     assert "tab=manage" not in visitor.get("/recognise/6").text
+
+
+# Read in little memory: a photo comes from anyone, and a tiny file can hold a huge one.
+
+
+def _saved(size, kind="JPEG", mode="RGB", **how) -> bytes:
+    out = io.BytesIO()
+    Image.new(mode, size).save(out, kind, **how)
+    return out.getvalue()
+
+
+def _in_separate_scans(jpeg: bytes) -> bytes:
+    """The JPEG with its scan naming one component: the decoder would then keep the whole photo."""
+    start = jpeg.index(b"\xff\xda")
+    end = start + 2 + int.from_bytes(jpeg[start + 2 : start + 4])
+    one = b"\xff\xda\x00\x08\x01" + jpeg[start + 5 : start + 7] + b"\x00\x3f\x00"
+    return jpeg[:start] + one + jpeg[end:]
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        pytest.param(lambda: _saved((4000, 4000), "PNG", "RGBA"), id="png"),
+        pytest.param(lambda: _saved((3000, 2500), "WEBP", lossless=True), id="webp"),
+        pytest.param(lambda: _saved((4000, 4000), progressive=True), id="progressive"),
+        pytest.param(lambda: _in_separate_scans(_saved((4000, 4000))), id="separate scans"),
+        pytest.param(lambda: _saved((4000, 4000), mode="CMYK"), id="cmyk"),
+        pytest.param(lambda: _saved((60000, 1000)), id="long and narrow"),
+        pytest.param(lambda: _saved((9000, 8000)), id="too many pixels"),
+    ],
+)
+def test_a_photo_that_takes_much_memory_is_refused_before_it_is_decoded(data, monkeypatch):
+    from PIL import ImageFile
+
+    def decoded(self):
+        raise AssertionError("decoded")
+
+    photo = data()
+    loaded = []
+    monkeypatch.setattr(ImageFile.ImageFile, "load", lambda self: loaded.append(self) or decoded(self))
+
+    assert read_photo(photo) is None
+    assert loaded == []
+
+
+def test_a_jpeg_of_very_many_scans_is_refused(monkeypatch):
+    photo = _saved((640, 480), progressive=True)
+    scans = photo.count(b"\xff\xda")
+    assert 1 < scans <= recognition.MAX_JPEG_SCANS == 100
+
+    monkeypatch.setattr(recognition, "MAX_JPEG_SCANS", scans)
+    assert read_photo(photo) is not None
+    monkeypatch.setattr(recognition, "MAX_JPEG_SCANS", scans - 1)
+    assert read_photo(photo) is None
+
+
+def test_the_photos_phones_make_are_read():
+    assert read_photo(_saved((8000, 6000))).shape == (1350, 1800)
+    assert read_photo(_saved((3456, 4608))).shape == (1800, 1350)
+    assert read_photo(_saved((4032, 3024), progressive=True)).shape == (1350, 1800)
+    assert read_photo(_saved((1440, 3200), "PNG")) is not None
+    assert read_photo(_saved((2000, 1500), "WEBP")) is not None
+
+
+@pytest.mark.parametrize("kind", ["JPEG", "PNG", "WEBP"])
+@pytest.mark.parametrize("orientation", range(1, 9))
+def test_a_photo_is_read_upright(kind, orientation):
+    exif = Image.Exif()
+    exif[0x0112] = orientation
+    picture = Image.fromarray(cv2.cvtColor(_cover(5)[:400], cv2.COLOR_BGR2GRAY))
+    out = io.BytesIO()
+    picture.save(out, kind, exif=exif)
+
+    with Image.open(io.BytesIO(out.getvalue())) as image:
+        upright = np.asarray(ImageOps.exif_transpose(image).convert("L"))
+    assert np.array_equal(read_photo(out.getvalue()), upright)
+
+
+def test_one_photo_is_read_at_a_time(monkeypatch):
+    held = []
+    real = Image.Image.convert
+    monkeypatch.setattr(Image.Image, "convert", lambda *a, **k: held.append(recognition._reading.locked()) or real(*a, **k))
+
+    assert read_photo(_saved((640, 480))) is not None
+    assert held == [True]
+    assert not recognition._reading.locked()

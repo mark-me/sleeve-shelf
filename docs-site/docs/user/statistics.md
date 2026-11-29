@@ -1,0 +1,15 @@
+# Statistics
+
+Who and what recurs across your collection.
+
+## 📊 Statistics
+
+**Statistics** shows who and what keeps coming back in your collection. Open a line to see its albums and where each stands. Visitors may open it too. Something to pull from the shelf is on [Home](index.md#home).
+
+- **Who holds your collection together**: the artists with the most ties by band, name, family or credit, and the longest way between two of them.
+- **Most on your records**: musicians and singers credited on the most albums of others — also those without an album of their own, the bassist on ten of your records. Producers don't count, nor does anyone named on the record itself, nor a member of the band on that band's albums.
+- **Most recorded songs**: the songs on albums of the most artists, told apart by who wrote them where Discogs says so.
+- **Record labels**: the labels with the most albums. These are the labels of your own pressings, so a reissue counts for the label of the reissue.
+- **Per decade** and **per cluster**: how your collection is spread out.
+
+Credits and labels come with the fetch run; until it has run, those parts say so.

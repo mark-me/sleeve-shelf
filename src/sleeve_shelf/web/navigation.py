@@ -68,12 +68,12 @@ SECTIONS = (
         _("Connections"),
         (Tab("connections.index", _("Connections"), ("connections",), help="user/connections/#connections"),),
     ),
-    Section("stats", _("Statistics"), (Tab("stats.index", _("Statistics"), ("stats",), help="user/connections/#statistics"),)),
+    Section("stats", _("Statistics"), (Tab("stats.index", _("Statistics"), ("stats",), help="user/statistics/#statistics"),)),
     Section(
         "worklist",
         _("Worklist"),
         (
-            Tab("dashboard.index", _("Dashboard"), ("dashboard",), help="user/#a-typical-round"),
+            Tab("dashboard.index", _("Dashboard"), ("dashboard",), help="user/#the-dashboard"),
             Tab(
                 "browse.unplaced",
                 _("Unplaced"),
@@ -90,8 +90,8 @@ SECTIONS = (
         (
             Tab("layout.index", _("Layout"), ("layout",), help="user/shelves/#layout"),
             Tab("moving.index", _("Move"), ("moving",), help="user/shelves/#move"),
-            Tab("proposal.index", _("Proposal"), ("proposal",), help="user/sorting/#the-sorting-proposal"),
-            Tab("reorganising.index", _("Reorganise"), ("reorganising",), help="user/sorting/#reorganising"),
+            Tab("proposal.index", _("Proposal"), ("proposal",), help="user/proposal/#the-sorting-proposal"),
+            Tab("reorganising.index", _("Reorganise"), ("reorganising",), help="user/proposal/#reorganising"),
             Tab("showcase.index", _("Showcase"), ("showcase",), help="user/shelves/#showcase"),
             Tab("versions.index", _("Versions"), ("versions",), help="user/shelves/#versions"),
             Tab("storage.index", _("Cabinets"), ("storage", "albums.widths"), "storage", "user/shelves/#cabinets-and-shelves"),
@@ -163,7 +163,8 @@ def section_count(section: Section, counts: dict[str, int]) -> int:
 # Pages that share a tab with others but have their own part of the user guide.
 PAGE_HELP = {
     "artists.edit": "user/albums-and-artists/#an-artists-page",
-    "albums.widths": "user/settings/#album-widths",
+    "albums.widths": "user/widths/#album-widths",
+    "storage.measure": "user/widths/#measure-your-shelves",
     "setup.upload_form": "user/getting-started/#first-start",
     "setup.upload": "user/getting-started/#first-start",
 }

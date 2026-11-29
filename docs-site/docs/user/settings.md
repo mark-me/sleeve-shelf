@@ -18,17 +18,13 @@ The **Settings** screen edits `config.yaml` in your data folder:
 
 **Labels that tie no artists** lists, one per line, the record labels that don't count for *Same label* under [Connections](connections.md#connections): labels that reissue others' records, or are a large company's name on them. It starts with a first list for you to check. Statistics still counts them.
 
-Saving the width figures estimates every album's width again. Shelf widths are not touched — those are yours.
+The width figures are explained under [Widths and measuring](widths.md). Saving them estimates every album's width again. Shelf widths are not touched — those are yours.
 
 At the top the screen shows how many centimetres your albums need, how many your shelves offer, and the difference: the quickest way to see whether the estimates add up.
 
-## 🧮 Album widths
-
-Under **Cabinets → Album widths** you enter the real width of the albums the app can't estimate: box sets and bundles, which otherwise count as loose discs. An album you measured keeps that width; clearing it goes back to the estimate.
-
 ## 🔒 Visitors and your password
 
-Without a password the app is open: anyone who can reach it can change everything — fine on your own network. Set a password under **Settings → Owner's password**, and everyone else becomes a **visitor**: they can search and browse your collection, look at its connections, open an album's or artist's page, listen to previews, and read this guide. Everything else asks for your password.
+Without a password the app is open: anyone who can reach it can change everything — fine on your own network. Set a password under **Settings → Owner's password**, and everyone else becomes a **visitor**: they see Home, can search and browse your collection, look at its connections and statistics, have a sleeve recognised from a photo (at most 20 a minute), choose the language, open an album's or artist's page, listen to previews, and read this guide. Everything else asks for your password.
 
 - **Log in** at the bottom of the menu. A device stays logged in until you **Log out** there.
 - The password has at least 12 characters; make it a strong one, as the app can be reached from the internet.

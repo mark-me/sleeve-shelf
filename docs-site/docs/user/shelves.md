@@ -18,7 +18,7 @@ Drag a block to another spot on the same shelf, or to another shelf. Every move 
 
 On a phone, **hold a block for a moment** until it lifts, then drag it. A quick swipe that starts on a block scrolls the page instead, so you don't move albums by accident.
 
-For a shelf far away, use the ⋮ on a block (or right-click it) and pick the shelf from the list: the block goes to the end of that shelf, and the page jumps there so you can drag it to its exact spot.
+For a shelf far away, use the ⋮ on a block (or right-click it) and pick the shelf from the list: the block goes to the end of that shelf, and the page jumps there so you can drag it to its exact spot. **More ways to move…** in the same list opens the [Move](#move) screen.
 
 ## 🚚 Move
 
@@ -29,7 +29,7 @@ For a shelf far away, use the ⋮ on a block (or right-click it) and pick the sh
     - **Where it belongs**: next to what each album goes with, on your shelves as they stand — the artist's other albums, the artists of its era in its cluster, or its cluster. A location rule is kept to. Handy to put back something you moved before, without a whole proposal. An album whose artist has no cluster stays where it is.
     - **At the front of a shelf**: it runs on over the next shelves of that cabinet, and what stood there moves up behind it. A shelf counts as at least as wide as what stands on it now, so an estimated width that is too narrow doesn't push albums on. What no longer fits stays at the end of the cabinet's last shelf.
     - **At the end of a shelf**: after what stands there; nothing else moves. Choose *Not on a shelf* to take it off the shelves.
-    - **Right before or after an album**: search an artist or album on a shelf — *Cream*, say — and pick **Before** or **After** one of the albums found. Nothing else moves on that shelf. If the album's artist has no cluster of its own yet, **Also put … in …** (ticked) gives it the cluster of the album it now stands next to, so a later proposal keeps it there.
+    - **Right before or after an album**: search an artist or album on a shelf — *Cream*, say — and pick **Before** or **After** one of the albums found. Nothing else moves on that shelf. If the album's artist has no cluster of its own yet, **Also put … in …** gives it the cluster of the album it now stands next to, so a later proposal keeps it there. On your shelves it is ticked; in a proposal it is not, as the cluster lasts beyond that proposal.
 3. **What changes** — every shelf that changes, with its albums now and after and how full it gets; a shelf that ends up over its width is marked. Only **Move** changes anything, and the layout from before is kept as a version.
 
 To put albums in their exact spot on a shelf, drag them in Layout afterwards.
@@ -44,15 +44,7 @@ A cabinet can be **kept outside the sorting** — for records set aside, storage
 
 A shelf can only be removed once it is empty, and a cabinet once it has no shelves, so nothing ever loses its place by tidying up.
 
-## 📏 Measured or estimated widths
-
-How many records fit on a shelf depends on its width. Widths taken from a workbook are **estimates**, shown as ≈ — they tend to come out too narrow, so a proposal leaves albums out that would fit.
-
-**Measure shelves** (a button on *Cabinets & shelves*) is made for standing at the cabinets with your phone and a tape measure. Every shelf is listed in the order you walk past them, top-loaders too: type its **inside width** in cm and press Enter. The row shows the room there is now, and the next shelf's field is ready. When you are done, **Make a new proposal** uses the measured widths. You can also enter a width on a shelf's own page and tick **I measured this width**.
-
-Only a measured shelf that is too full is marked in red and counted as waiting on the Dashboard. A shelf over its estimated width is shown in grey: it mostly says the shelf needs measuring.
-
-Album widths are estimated from their format (see [Settings](settings.md)). Box sets and bundles vary too much for that; measure them under **Cabinets → Album widths**.
+How wide your shelves and albums are, and how to measure them, is in [Widths and measuring](widths.md).
 
 ## 🪟 Showcase
 
@@ -62,4 +54,4 @@ A proposal leaves a showcase exactly as it is.
 
 ## ⏪ Versions
 
-Every layout you had can be brought back. A version is saved when you load a workbook, when you accept a proposal, before you move albums by hand (at most once an hour), and whenever you choose to. **Put back** restores where your albums stood — nothing else — after saving the layout you have now, so you can always return.
+Every layout you had can be brought back. A version is saved when you load a workbook, when you accept a proposal (before and after), before a reorganisation starts, before a move on the Move screen, before you remove an album that left Discogs, before you drag, place or exchange albums by hand (at most once an hour), and whenever you choose to. **Put back** restores where your albums stood — nothing else — after saving the layout you have now, so you can always return.

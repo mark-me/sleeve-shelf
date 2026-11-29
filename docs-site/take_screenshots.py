@@ -8,7 +8,7 @@ Run from the repository, after installing the browser once:
 The data directory is copied first, so nothing in it changes; while the app changes it during the
 copy, as a sync does, the copy is made again. The pictures land in
 docs-site/docs/images/screens/, in English and in the light theme; only when every one of them
-was taken, so a run that fails leaves the pictures there as they were.
+was taken, so a run that fails leaves the pictures there as they were. With --phone only the pictures of a phone are taken anew.
 """
 
 import argparse
@@ -19,15 +19,21 @@ import tempfile
 import threading
 from pathlib import Path
 
-from playwright.sync_api import Page, sync_playwright
+from playwright.sync_api import Browser, Page, sync_playwright
 from werkzeug.serving import make_server
 
+from sleeve_shelf.access import remove_password
+from sleeve_shelf.config import load_settings
 from sleeve_shelf.domain import Album, Artist
 from sleeve_shelf.persistence import JsonStore
+from sleeve_shelf.shelving.proposal import generate_proposal
+from sleeve_shelf.shelving.reorganising import start
 from sleeve_shelf.web.app import create_app
 
 OUT = Path(__file__).parent / "docs" / "images" / "screens"
 WIDTH, HEIGHT = 1280, 820
+# A phone, for the screens that are used standing at the cabinets.
+PHONE = {"width": 390, "height": 780}
 # The album and artist the pages show: ones every collection of jazz has, or the first there is.
 ALBUM_TITLE = "Kind Of Blue"
 ARTIST_NAME = "Miles Davis"
@@ -55,6 +61,24 @@ def _shoot(
     else:
         page.screenshot(path=into / f"{name}.png")
     print(f"{name}.png  {address}")
+
+
+def _shoot_phone(browser: Browser, port: int, into: Path, copy: Path, artist: Artist) -> None:
+    """The screens used at the cabinets, on a phone: the proposal and its reorganisation are made on the copy."""
+    context = browser.new_context(
+        base_url=f"http://127.0.0.1:{port}", locale="en-GB", color_scheme="light",
+        viewport=PHONE, is_mobile=True, has_touch=True, device_scale_factor=2,
+    )
+    page = context.new_page()
+    store, settings = JsonStore(copy), load_settings(copy)
+    _shoot(page, into, "/storage/measure", "phone-measure")
+    _shoot(page, into, f"/move/?kind=artist&id={artist.id}", "phone-move")
+    generate_proposal(store, settings.width_constants, settings.shelf_room_percent)
+    _shoot(page, into, "/proposal/", "phone-proposal")
+    if not start(store, settings.width_constants):
+        sys.exit("The reorganisation could not be started, so its picture cannot be taken.")
+    _shoot(page, into, "/reorganise/", "phone-reorganise")
+    context.close()
 
 
 # How often the copy is tried again when the app changed the data while it was being made.
@@ -88,7 +112,9 @@ def main() -> None:
     """Copy the data, run the app on the copy, and take each screenshot."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("data", type=Path, help="the data directory to copy")
-    data = parser.parse_args().data
+    parser.add_argument("--phone", action="store_true", help="only the pictures of a phone")
+    options = parser.parse_args()
+    data = options.data
     if not (data / "albums.json").exists():
         sys.exit(f"No collection in {data}")
     OUT.mkdir(parents=True, exist_ok=True)
@@ -98,6 +124,8 @@ def main() -> None:
         taken = Path(temporary) / "screens"
         taken.mkdir()
         _copy_at_rest(data, copy)
+        # The owner's screens are shown, without logging in.
+        remove_password(copy)
         store = JsonStore(copy)
         albums, artists = store.load(Album), store.load(Artist)
         album = _first(albums, lambda a: a.title == ALBUM_TITLE, albums[0])
@@ -122,17 +150,20 @@ def main() -> None:
                     "try { localStorage.setItem('sleeve-shelf-layout-saved-notice', '1');"
                     " localStorage.setItem('sleeve-shelf-browse-view', 'grid'); } catch (e) {}"
                 )
-                page = context.new_page()
-                _shoot(page, taken, "/", "home")
-                _shoot(page, taken, "/dashboard/", "dashboard")
-                _shoot(page, taken, "/browse", "browse")
-                _shoot(page, taken, f"/albums/{album.id}", "album")
-                _shoot(
-                    page, taken, f"/connections/?artist={artist.id}", "connections",
-                    ready="#ss-network[data-placed]", only="#ss-network-frame",
-                )
-                _shoot(page, taken, "/layout/", "layout")
-                _shoot(page, taken, "/unplaced/place", "place-all")
+                if not options.phone:
+                    page = context.new_page()
+                    _shoot(page, taken, "/", "home")
+                    _shoot(page, taken, "/dashboard/", "dashboard")
+                    _shoot(page, taken, "/browse", "browse")
+                    _shoot(page, taken, f"/albums/{album.id}", "album")
+                    _shoot(
+                        page, taken, f"/connections/?artist={artist.id}", "connections",
+                        ready="#ss-network[data-placed]", only="#ss-network-frame",
+                    )
+                    _shoot(page, taken, "/layout/", "layout")
+                    _shoot(page, taken, "/unplaced/place", "place-all")
+                # Last, as a proposal and a reorganisation show on the other screens too.
+                _shoot_phone(browser, server.port, taken, copy, artist)
                 browser.close()
         finally:
             server.shutdown()
