@@ -77,8 +77,10 @@ sequenceDiagram
 
 The files have no transactions, and the app serves several requests at once. Two things guard against half a change:
 
-- **`store.together(EntityA, EntityB)`**: changes to several entities that stand or fall together go inside it. Should anything in the block fail, every file named is put back as it was. The Move screen saves a move and the cluster it confirms this way.
-- **The proposal is changed one request at a time.** Making, accepting or discarding a proposal, and starting a reorganisation from it, hold one lock (`placing.proposal_changes`). Adjusting it holds the same lock through `placing.proposal_edit`, which refuses with `ProposalGone` once the proposal is gone. New code that changes `ProposedPlacement` holds it too, from loading to saving. It is a lock in memory: the app runs as one process with several threads.
+- **`store.together(EntityA, EntityB)`**: changes to several entities that stand or fall together go inside it. Should anything in the block fail, every file named is put back as it was. Other requests wait with writing until the block ends, so putting the files back never undoes what another saved. Only writing is held up: what a request loaded before a block and saves after it still overwrites what the block changed. The Move screen saves a move and the cluster it confirms this way.
+- **The proposal is changed one request at a time.** Making, accepting or discarding a proposal, and starting a reorganisation from it, hold one lock (`placing.proposal_changes`). Adjusting it holds the same lock through `placing.proposal_edit`, which refuses with `ProposalGone` once the proposal is gone. New code that changes `ProposedPlacement` holds it too, from loading to saving. Hold the proposal **before** `together`, never within it, or two requests could wait for each other for good.
+
+Both are locks in memory: the app runs as one process with several threads. A command run in a terminal beside the app does not wait for them.
 
 ## 🍔 The menu and its counts
 

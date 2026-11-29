@@ -30,19 +30,27 @@ Stop the app first: one change can touch several files, and a copy made halfway 
     Stop the app with Ctrl+C, then:
 
     ```sh
-    (umask 077; tar czf ~/sleeve-shelf-backup.tar.gz -C data .)
+    new=$(mktemp ~/sleeve-shelf-unfinished.XXXXXX) &&
+      tar czf "$new" -C data . &&
+      mv -f "$new" ~/sleeve-shelf-backup.tar.gz &&
+      echo "Backup made"
     ```
 
 === "With Docker"
 
     ```sh
     docker stop sleeve-shelf
-    (umask 077; docker run --rm --volumes-from sleeve-shelf \
-      ghcr.io/mark-me/sleeve-shelf:latest tar czf - -C /data . > ~/sleeve-shelf-backup.tar.gz)
+    new=$(mktemp ~/sleeve-shelf-unfinished.XXXXXX) &&
+      docker run --rm --volumes-from sleeve-shelf ghcr.io/mark-me/sleeve-shelf:latest \
+      tar czf - --exclude=./.before --exclude=./.restore -C /data . > "$new" &&
+      mv -f "$new" ~/sleeve-shelf-backup.tar.gz &&
+      echo "Backup made"
     docker start sleeve-shelf
     ```
 
     `--volumes-from` finds the data whatever the volume is called, so this works for Compose too.
+
+The backup takes the place of the one before only when it is complete, and only you can read it. Without **Backup made** the one before is still there; remove what was not finished, the file whose name starts with `~/sleeve-shelf-unfinished`.
 
 Check that the backup can be read, and keep a copy on another device:
 
@@ -58,24 +66,53 @@ This **replaces everything** in the data folder. Make a backup of what is there 
 
 === "With uv"
 
-    Stop the app, and set the folder aside rather than removing it:
+    Stop the app. The backup is unpacked beside your data first, and only then takes its place; your data is set aside in `~/sleeve-shelf-before`.
 
     ```sh
-    mv data ~/sleeve-shelf-before
-    mkdir data
-    tar xzf ~/sleeve-shelf-backup.tar.gz -C data
+    test ! -e ~/sleeve-shelf-before &&
+      mkdir ~/sleeve-shelf-restored &&
+      tar xzf ~/sleeve-shelf-backup.tar.gz -C ~/sleeve-shelf-restored &&
+      mv data ~/sleeve-shelf-before &&
+      mv ~/sleeve-shelf-restored data &&
+      echo "Backup put back"
     ```
+
+    Without **Backup put back**: is there no `~/sleeve-shelf-before`, your data is as it was. If there is, move it back to `data`. Remove `~/sleeve-shelf-restored`, or a `~/sleeve-shelf-before` of an earlier time that you no longer need, before trying again.
 
 === "With Docker"
 
-    The data is only emptied when the backup can be read:
+    The backup is unpacked in the volume beside your data first, and only then takes its place; your data is set aside in `/data/.before`. There has to be room for both.
 
     ```sh
     docker stop sleeve-shelf
-    tar tzf ~/sleeve-shelf-backup.tar.gz > /dev/null &&
-      docker run --rm -i --volumes-from sleeve-shelf ghcr.io/mark-me/sleeve-shelf:latest \
-      sh -c 'find /data -mindepth 1 -delete && tar xzf - -C /data' < ~/sleeve-shelf-backup.tar.gz
-    docker start sleeve-shelf
+    docker run --rm -i --volumes-from sleeve-shelf ghcr.io/mark-me/sleeve-shelf:latest sh -c '
+      set -e
+      cd /data
+      test ! -e .before
+      rm -rf .restore
+      mkdir .restore
+      tar xzf - -C .restore
+      mkdir .before
+      find . -mindepth 1 -maxdepth 1 ! -name .before ! -name .restore -exec mv {} .before/ \;
+      find .restore -mindepth 1 -maxdepth 1 -exec mv {} . \;
+      rmdir .restore
+    ' < ~/sleeve-shelf-backup.tar.gz &&
+      docker start sleeve-shelf &&
+      echo "Backup put back"
+    ```
+
+    Without **Backup put back** the app stays stopped. Look whether your data was set aside:
+
+    ```sh
+    docker run --rm --volumes-from sleeve-shelf ghcr.io/mark-me/sleeve-shelf:latest ls -A /data
+    ```
+
+    Without `.before` in that list your data is as it was: `docker start sleeve-shelf`. With `.before` and `.restore` it stopped while changing places: don't start the app, as your data is in `.before` and what was unpacked in `.restore`. With `.before` from an earlier time, remove that first, as below.
+
+    Once you have seen that all is well, remove the data that was set aside:
+
+    ```sh
+    docker run --rm --volumes-from sleeve-shelf ghcr.io/mark-me/sleeve-shelf:latest rm -rf /data/.before
     ```
 
 Start the app and look at a shelf you know. To move to another machine, put the backup back there.

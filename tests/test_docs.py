@@ -156,9 +156,34 @@ def test_the_reference_holds_every_module(package):
     assert sorted(_modules(package) - shown) == []
 
 
+def _docker_runs(text: str) -> list[str]:
+    """Every docker run command in a text, its continued lines joined, however far it is indented."""
+    lines = re.sub(r"\\\n\s*", " ", text).splitlines()
+    return [line[line.index("docker run") :] for line in lines if "docker run" in line]
+
+
+def _open_to_the_network(command: str) -> list[str]:
+    ports = re.findall(r"(?<=\s)(?:-p|--publish)(?:\s+|=)?[\"']?([\w.:\[\]/-]+)", command)
+    return [port for port in ports if not port.startswith("127.0.0.1:")]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "docker run -p 5000:5000 image",
+        "    docker run -d \\\n      -p 5000:5000 image",
+        "   (umask 077; docker run --publish=0.0.0.0:5000:5000 image)",
+        "docker run -p5000:5000 image",
+        "docker run -p 127.0.0.1:5000:5000 -p 8080:5000 image",
+    ],
+)
+def test_an_unsafe_docker_command_is_found(text):
+    assert [c for c in _docker_runs(text) if _open_to_the_network(c)]
+
+
 def test_docker_commands_keep_the_app_to_the_machine():
     # Docker opens a published port past the firewall, and without a password anyone may do all.
     pages = [*DOCS.rglob("*.md"), ROOT / "README.md"]
-    commands = [c for p in pages for c in re.findall(r"^docker run (?:.*\\\n)*.*", p.read_text(encoding="utf-8"), re.M)]
-    assert commands
-    assert [c for c in commands if re.search(r"-p (?!127\.0\.0\.1:)", c)] == []
+    commands = [c for p in pages for c in _docker_runs(p.read_text(encoding="utf-8"))]
+    assert any("5077" in c for c in commands), "a command in an indented block"
+    assert [c for c in commands if _open_to_the_network(c)] == []

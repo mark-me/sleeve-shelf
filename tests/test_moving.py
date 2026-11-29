@@ -1,5 +1,9 @@
 """Tests for the Move screen: what moves, where it goes, and what is shown before it does."""
 
+import threading
+from contextlib import contextmanager
+from types import SimpleNamespace
+
 import pytest
 
 from sleeve_shelf.web.app import create_app
@@ -12,9 +16,11 @@ from sleeve_shelf.domain import (
     Cabinet,
     Cluster,
     Placement,
+    ProposedPlacement,
     Shelf,
     ShelfType,
 )
+from sleeve_shelf.shelving import moving
 from sleeve_shelf.shelving.moving import OFF_SHELF, How, Kind, carry_out, find, plan, selection
 from sleeve_shelf.persistence import JsonStore
 from sleeve_shelf.shelving.placing import ShelvesChanged
@@ -458,3 +464,53 @@ def test_a_move_in_the_proposal_and_its_cluster_stand_or_fall_together(tmp_path,
 
     assert (tmp_path / "placement_proposal.json").read_bytes() == proposal
     assert (tmp_path / "cluster_assignments.json").read_bytes() == assignments
+
+
+@pytest.mark.parametrize("write", ["save", "remove", "together"])
+def test_what_another_request_writes_meanwhile_is_not_undone(tmp_path, write):
+    store = JsonStore(tmp_path)
+    store.save(Cluster, [Cluster(1, "Before", 0)])
+    started, done = threading.Event(), threading.Event()
+
+    def another():
+        # Another request has a store of its own, on the same directory.
+        other = JsonStore(tmp_path / "." / "")
+        started.set()
+        if write == "save":
+            other.save(Cluster, [Cluster(1, "Other", 0)])
+        elif write == "remove":
+            other.remove(Cluster)
+        else:
+            with other.together(Cluster):
+                other.save(Cluster, [Cluster(1, "Other", 0)])
+        done.set()
+
+    thread = threading.Thread(target=another, daemon=True)
+    with pytest.raises(RuntimeError), store.together(Cluster):
+        store.save(Cluster, [Cluster(1, "Half", 0)])
+        thread.start()
+        assert started.wait(5)
+        assert not done.wait(0.3), "written while the block was not done"
+        raise RuntimeError
+    thread.join(5)
+
+    assert done.is_set()
+    assert [c.name for c in store.load(Cluster)] == ([] if write == "remove" else ["Other"])
+
+
+def test_a_move_in_the_proposal_holds_the_proposal_before_the_files(tmp_path, monkeypatch):
+    # The other way round, it and a request that saves while holding the proposal wait for good.
+    order = []
+
+    @contextmanager
+    def entered(name):
+        order.append(name)
+        yield
+
+    monkeypatch.setattr(moving, "proposal_edit", lambda store: entered("proposal"))
+    monkeypatch.setattr(JsonStore, "together", lambda self, *entities: entered("files"))
+    chosen = SimpleNamespace(changes=[1], placements=[])
+
+    moving.carry_out(JsonStore(tmp_path), chosen, ProposedPlacement)
+
+    assert order == ["proposal", "files"]

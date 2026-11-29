@@ -5,6 +5,7 @@ To a shelf or to where it belongs, worked out as a plan to look at before it is 
 
 from collections import Counter
 from collections.abc import Callable, Iterable
+from contextlib import nullcontext
 from dataclasses import dataclass, replace
 from enum import StrEnum
 
@@ -568,14 +569,11 @@ def carry_out(
     """
     if chosen.changes and layout is Placement:
         save_if_unsaved(store, "before moving")
-    with store.together(layout, ArtistClusterAssignment, Cluster):
+    # The proposal may have been accepted or discarded meanwhile: then it is not brought back.
+    # Held before the files are, as everything else that changes the proposal does.
+    held = proposal_edit(store) if chosen.changes and layout is not Placement else nullcontext()
+    with held, store.together(layout, ArtistClusterAssignment, Cluster):
         if chosen.changes:
-            if layout is Placement:
-                store.save(layout, list(chosen.placements))
-            else:
-                # The proposal may have been accepted or discarded meanwhile: then it is not
-                # brought back.
-                with proposal_edit(store):
-                    store.save(layout, list(chosen.placements))
+            store.save(layout, list(chosen.placements))
         if confirm is not None:
             set_cluster(store, *confirm)
