@@ -16,9 +16,14 @@ DOCS = ROOT / "docs-site" / "docs"
 
 
 def _headings() -> list[tuple[str, str]]:
-    """Every level-2 heading of the site, with the page it is on; code blocks left out."""
+    """Every level-2 heading of the guides, with the page it is on; code blocks left out.
+
+    The project pages (roadmap, designs, decisions) follow the playbook's headings, without emoji.
+    """
     found = []
     for page in sorted(DOCS.rglob("*.md")):
+        if page.relative_to(DOCS).parts[0] == "project":
+            continue
         text = re.sub(r"```.*?```", "", page.read_text(encoding="utf-8"), flags=re.S)
         found += [(page.relative_to(DOCS).as_posix(), line[3:]) for line in text.splitlines() if line.startswith("## ")]
     return found

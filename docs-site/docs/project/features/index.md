@@ -2,7 +2,7 @@
 
 What each planned feature does, as the user meets it, before it is built. The [roadmap](../roadmap.md) says when; the issue holds the work.
 
-## 🔖 Reading a feature
+## Reading a feature
 
 Each page has a table with the release, the status, the issue and related pages, then:
 
@@ -15,7 +15,7 @@ Each page has a table with the release, the status, the issue and related pages,
 
 Statuses: **Planned**, **In progress**, **In review**, **Done** (on the main branch), **Released** (with the release; the page then describes what was released).
 
-## 🗓️ Features by release
+## Features by release
 
 | Release | Feature | Status | Issue |
 | ------- | ------- | ------ | ----- |

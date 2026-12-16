@@ -2,7 +2,7 @@
 
 Ideas not planned in a release yet.
 
-## 💭 Ideas
+## Ideas
 
 | Idea | What is still to decide |
 | ---- | ----------------------- |
