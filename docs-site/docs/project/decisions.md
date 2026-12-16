@@ -4,7 +4,7 @@ The choices that shape Sleeve & Shelf, and why. Each says what it rules out: a c
 
 A decision that a test checks names the test. The others are checked when a change is reviewed.
 
-## 🪪 What the app is
+## What the app is
 
 ### D1 · One owner, visitors look it up {#d1}
 
@@ -32,7 +32,7 @@ A decision that a test checks names the test. The others are checked when a chan
 
 **Rules out:** translating Discogs data, or rewriting it to fit the app.
 
-## 🪵 How it treats the collection
+## How it treats the collection
 
 ### D4 · Nothing is moved or lost silently {#d4}
 
@@ -42,7 +42,7 @@ A decision that a test checks names the test. The others are checked when a chan
 
 **Rules out:** a proposal that replaces the layout by itself; a change to the layout without a version to go back to; removing a shelf that holds records; applying a suggestion without asking; removing an album because Discogs no longer lists it.
 
-## 🔩 How it is built
+## How it is built
 
 ### D5 · Files, not a database {#d5}
 

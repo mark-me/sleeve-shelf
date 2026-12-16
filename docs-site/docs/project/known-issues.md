@@ -2,7 +2,7 @@
 
 Problems found and not fixed yet. **Decision** in the Issue column marks one that waits for the owner's choice. A choice made without asking stays here until the owner has looked at it. A fixed issue leaves this page.
 
-## 🐞 Screens
+## Screens
 
 | Issue | Risk | Impact | More |
 | ----- | ---- | ------ | ---- |
@@ -11,7 +11,7 @@ Problems found and not fixed yet. **Decision** in the Issue column marks one tha
 | **Decision** · The proposal in three steps: the details were chosen without asking. Three numbered cards at the top, the table per shelf and the albums that don't fit below them rather than inside step 1; Reorganise without a running reorganisation only leads to the proposal | Low | How the proposal screen reads | [#88](https://github.com/mark-me/sleeve-shelf/issues/88) |
 | **Decision** · Measure shelves: the details were chosen without asking. A page of its own under Cabinets; a measured shelf shows its width in the field, an estimate leaves it empty; a saved width stays measured, with no way back to an estimate on this page; a new proposal only on the button | Low | Measuring at the cabinet | [#89](https://github.com/mark-me/sleeve-shelf/issues/89) |
 
-## 🔀 Sorting and moving
+## Sorting and moving
 
 | Issue | Risk | Impact | More |
 | ----- | ---- | ------ | ---- |
@@ -19,7 +19,7 @@ Problems found and not fixed yet. **Decision** in the Issue column marks one tha
 | **Decision** · Moving in the proposal: the details were chosen without asking. The switch between shelves and proposal and its names are as in Layout; the choice is carried in the address of every link and form | Low | Moving in a proposal | [#90](https://github.com/mark-me/sleeve-shelf/issues/90) |
 | The families suggested from Discogs have not been checked against the real collection; that waits for the artist records to be fetched again | Low | A family may be suggested wrongly or missed; nothing changes until the owner accepts a suggestion | [#85](https://github.com/mark-me/sleeve-shelf/issues/85) |
 
-## 🛰️ Discogs
+## Discogs
 
 | Issue | Risk | Impact | More |
 | ----- | ---- | ------ | ---- |

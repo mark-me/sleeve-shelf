@@ -2,11 +2,11 @@
 
 What changed for the user, per release. What is on the main branch but not released yet is under **Unreleased**.
 
-## 📝 Unreleased
+## Unreleased
 
 Nothing yet.
 
-## 🗞️ Released
+## Released
 
 ### v0.11.0 · 2026-11-29
 
