@@ -73,7 +73,13 @@ def test_every_screen_points_to_a_part_of_the_user_guide_that_exists():
 
 def _anchors(page: Path) -> set[str]:
     text = re.sub(r"^ *```.*?^ *```", "", page.read_text(encoding="utf-8"), flags=re.S | re.M)
-    return {_slug(line.lstrip("#")) for line in text.splitlines() if line.startswith("#")}
+    anchors = set()
+    for line in text.splitlines():
+        if line.startswith("#"):
+            # A heading with an id of its own ({#d4}) is reached by that id, not by its words.
+            own = re.search(r"\{#([\w-]+)\}\s*$", line)
+            anchors.add(own.group(1) if own else _slug(line.lstrip("#")))
+    return anchors
 
 
 def test_every_link_between_the_pages_leads_to_a_heading_that_exists():
