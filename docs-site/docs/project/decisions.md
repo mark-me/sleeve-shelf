@@ -1,0 +1,72 @@
+# Decisions
+
+The choices that shape Sleeve & Shelf, and why. Each says what it rules out: a change that does one of those things clashes with the decision. Such a change is not made quietly. Either it is dropped, or the decision is reconsidered first, here, with the reason it changed.
+
+A decision that a test checks names the test. The others are checked when a change is reviewed.
+
+## 🪪 What the app is
+
+### D1 · One owner, visitors look it up {#d1}
+
+**Decided:** The app has one owner, who can change everything, and who logs in with one password. A visitor may look the collection up and nothing more: search and browse, read an album's and an artist's page, listen, and read the help. The app may be reached from the internet, so the login has to hold against strangers.
+
+**Why:** It is one person's collection. Others may look at it, as they would at the cabinet itself.
+
+**Rules out:** user accounts or roles; a visitor changing anything; a new screen open to visitors without being added to the list of what a visitor may open; relying on a private network to keep strangers out.
+
+**Checked by:** `tests/test_access.py`, `test_a_visitor_may_look_the_collection_up_and_nothing_more`.
+
+### D2 · Sorting follows the real shelves {#d2}
+
+**Decided:** The sorting logic follows the layout the collection is actually sorted by: the owner's workbook. A cluster is a group of artists the owner put together by sound, not a Discogs style. When a rule is unclear, it is tested against the workbook and the loaded collection.
+
+**Why:** The rules were rewritten to match the workbook and checked against it. Reasoning from first principles gave a rule (the workbook's own 20-year rule) that its layout contradicts.
+
+**Rules out:** clusters made from Discogs styles; a sorting rule that is not checked against the real layout.
+
+### D3 · Discogs data stays as Discogs has it {#d3}
+
+**Decided:** Styles, genres, titles and names from Discogs are shown as Discogs has them, in either language.
+
+**Why:** They are source data from outside, not the app's own words.
+
+**Rules out:** translating Discogs data, or rewriting it to fit the app.
+
+## 🪵 How it treats the collection
+
+### D4 · Nothing is moved or lost silently {#d4}
+
+**Decided:** The app changes where a record stands only when the owner says so. A proposal sits next to the current layout until it is accepted. A later workbook upload changes only the layout. A shelf can only be removed when it is empty. Changing the layout by hand keeps a version to go back to. A cluster shift, a suggested location rule and an album gone from Discogs wait for the owner's decision.
+
+**Why:** The app mirrors the real cabinets. A record only moves when someone moves it by hand, so the owner has to know about every move. A move they don't know about leaves the app and the shelves out of step, and a record is then looked for where it isn't.
+
+**Rules out:** a proposal that replaces the layout by itself; a change to the layout without a version to go back to; removing a shelf that holds records; applying a suggestion without asking; removing an album because Discogs no longer lists it.
+
+## 🔩 How it is built
+
+### D5 · Files, not a database {#d5}
+
+**Decided:** The collection is kept in plain JSON files in the data directory, one per kind of entity, read and written through DuckDB. There is no database file.
+
+**Why:** The data stays readable and comparable by hand. At this scale (one owner, one collection, a handful of saved layouts) a database or a columnar format gains nothing.
+
+**Rules out:** a database server or a `.duckdb` file; Parquet and Delta Lake; binary files for the collection.
+
+### D6 · The app carries what it needs {#d6}
+
+**Decided:** Bootstrap, SortableJS, Cytoscape.js and the menu icons are part of the app, and the help carries its own scripts and uses the system fonts. Covers and pictures are stored in the data directory once fetched.
+
+**Why:** The app and its help work without an internet connection, and without depending on Discogs keeping its image addresses alive.
+
+**Rules out:** scripts, styles, fonts or icons from a CDN; a page that does not work without its covers.
+
+**Checked by:** `tests/test_docs.py`, `test_the_help_fetches_nothing_from_outside`.
+
+### D7 · Every page comes from the server {#d7}
+
+**Decided:** The app can be installed on a phone's home screen, but has no service worker: every page comes from the server.
+
+**Why:** The app shows the shelves as they stand now. A page kept on the phone could show a record on a shelf it has left since (see [D4](#d4)). At the cabinet the home network is there, so working offline adds nothing.
+
+**Rules out:** a service worker; using the app offline on a phone.
+

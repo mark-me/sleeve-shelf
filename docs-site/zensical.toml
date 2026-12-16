@@ -45,6 +45,12 @@ nav = [
       "developer/reference/insights.md",
     ] },
   ] },
+  { "Project" = [
+    "project/decisions.md",
+    "project/known-issues.md",
+    "project/ideas.md",
+    "project/changelog.md",
+  ] },
 ]
 
 # The app serves this site as its help, also offline: what the theme would fetch from unpkg when a
