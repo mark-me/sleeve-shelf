@@ -11,7 +11,7 @@ docker run -d --name sleeve-shelf -p 127.0.0.1:5000:5000 \
 
 `docker/docker-compose.yml` runs a pinned release on port 5000; `docker/docker-compose.test.yml` runs the latest build of the `test` branch on port 5001 with its own volume, so the two can run side by side. Both publish their port on `127.0.0.1` only: Docker opens a published port past the host's own firewall (on NixOS too), so `5000:5000` would put the app, without HTTPS, before the whole local network. A proxy on the same machine passes visitors on.
 
-The image is built on `python:3.13-slim-trixie` (Debian 13) since 2026-10-24: on Debian 12 the scan listed 255 known vulnerabilities without a fix in the system packages, on Debian 13 164, none of them critical.
+The image is built on `python:3.13-slim-trixie` (Debian 13): on Debian 12 the scan listed 255 known vulnerabilities without a fix in the system packages, on Debian 13 164, none of them critical.
 
 Both shield the container: `read_only: true` with `/tmp` in memory, so only `/data` can be written; `no-new-privileges` and `cap_drop: [ALL]`, so the app can gain no rights; and limits of 512 MB of memory and 200 processes. The app needs about 190 MB while browsing, and up to about 370 MB while it recognises a sleeve on a phone photo (JPEG). With `docker run` the same is:
 
@@ -69,7 +69,7 @@ Every stage of the Dockerfile runs on the same Python image, and uv comes from i
 
 ## 🌍 Public through tsdproxy
 
-The app is meant to be reachable from the internet (decided 2026-10-16, confirmed 2026-10-24); visitors can only look the collection up once the owner's password is set. [tsdproxy](https://almeidapaulopt.github.io/tsdproxy/) gives a container a name of its own on the tailnet, with HTTPS, and *funnel* opens it to the internet. It reaches the container over the Docker network, so no port has to be published:
+The app is meant to be reachable from the internet; visitors can only look the collection up once the owner's password is set. [tsdproxy](https://almeidapaulopt.github.io/tsdproxy/) gives a container a name of its own on the tailnet, with HTTPS, and *funnel* opens it to the internet. It reaches the container over the Docker network, so no port has to be published:
 
 ```yaml
 services:
@@ -108,6 +108,20 @@ docker cp layout.xlsx sleeve-shelf:/data/layout.xlsx
 docker exec sleeve-shelf python -m sleeve_shelf load /data/layout.xlsx
 docker exec sleeve-shelf rm /data/layout.xlsx
 ```
+
+The settings in `config.yaml`, read and written with PyYAML rather than through DuckDB, as they are settings, not collection data:
+
+- **Read as their kind**: the file can be edited by hand, so a number or a yes/no written as text — `"0.5"` in quotes, `0,5` with a comma, `"no"` — is read as a number or a yes/no; a value that cannot be read keeps its default, and the log says which setting and what it held
+- Holds:
+  - The width-estimation constants (base width, 180-gram surcharge, gatefold surcharge — see [the sorting](../project/features/sorting.md#placement)); the base width also turns the workbook's LP-unit capacity into an estimated shelf width
+  - The Discogs personal access token
+  - `shelf_room_percent` (default `10`) — the part of each shelf's width a proposal leaves free 
+  - `table_records` (default `50`) — how many records may be out of the cabinets at once while reorganising; the proposal turns the albums it moves into rounds of a table full 
+  - `showcase_fill_percent` (default `60`) — the part of a showcase shelf's width albums may take, leaving room to flip through them
+  - `labels_left_out` (a first list of eighteen, changed under Settings) — the record labels that tie no artists on the Connections screen, one per line: those that reissue others' records, or are a large company's name on them. Statistics still counts them
+  - `sideman_bands` (default `4`) — the most bands of the collection a person can be in before counting as a sideman, whose bands are not suggested as their family and connect to them only loosely 
+  - `count_bonus_discs_as_vinyl` (bool, default `true`) — whether a "bonus disc" bundle such as `"CD + LP"` is treated as vinyl during import; defaults to the current any-segment-matches behavior, but is a setting rather than a hardcoded rule, since it's genuinely a judgment call
+- Editable from the **Settings** screen in the web app. The token can also be set on the Discogs screen, where it is first needed
 
 ## 🧾 The log
 

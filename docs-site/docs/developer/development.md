@@ -80,8 +80,8 @@ uv run python -m zensical serve
 
 and build it with `uv run python -m zensical build --strict`. `tests/test_docs.py` checks, among other things, that:
 
-- every level-2 heading starts with an emoji, and no emoji is used twice across the site;
-- the data-model diagram is the same as the one in `docs/requirements.md`;
+- every level-2 heading of the guides starts with an emoji, and no emoji is used twice across the site;
+- the navigation names every page;
 - every tab of the menu, environment variable, data file and service module is named in the guides.
 
 Diagrams are written as Mermaid in a fenced block marked `mermaid`.

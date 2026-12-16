@@ -7,7 +7,7 @@ Sleeve & Shelf is a single-user Flask app, written in Python, that keeps its dat
 - **Python with [uv](https://docs.astral.sh/uv/).** Always use the module form — `uv run python -m sleeve_shelf`, `uv run python -m pytest` — not the generated console scripts; some managed machines refuse those.
 - **Flask, server-rendered.** One blueprint per screen, Jinja templates, a little vanilla JavaScript. Bootstrap, SortableJS and Cytoscape.js are vendored, so the app works offline.
 - **No database server.** Every entity is one JSON file in the data directory; DuckDB reads and writes them with SQL.
-- **English in the code and the requirements; the UI in English and Dutch.** UI copy goes through Flask-Babel.
+- **English in the code and the docs; the UI in English and Dutch.** UI copy goes through Flask-Babel.
 
 ## 📜 Principles
 
@@ -29,6 +29,6 @@ Tests accompany every feature
 
 The [Reference](reference/domain.md) pages are generated from the docstrings of the domain, the sorting engine, the store and the network; the pages around them explain how it fits together. Docstrings follow the Google style, and `uv run python -m ruff check src tests` and `tests/test_architecture.py` check them.
 
-## 🗂️ The requirements document
+## 🗂️ The functional design
 
-`docs/requirements.md` in the repository is the source of truth for scope, sorting logic, data model, and every screen. It moves with the code: a change in behaviour is reflected there in the same piece of work, and its last section, *Open questions*, lists what is undecided.
+What the app does, screen by screen, is the [functional design](../project/features/index.md): one page per feature, with its rules. It moves with the code: a change in behaviour is reflected on its page in the same piece of work. The [decisions](../project/decisions.md) are the choices that shape the app, and the [known issues](../project/known-issues.md) what is undecided or not fixed yet.
