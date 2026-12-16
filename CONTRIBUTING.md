@@ -5,7 +5,7 @@ Thanks for your interest in Sleeve & Shelf. It is a personal, self-hosted app fo
 ## Before you start
 
 - **Found a bug?** Open an issue with what you did, what you expected and what happened instead. A screenshot and the browser you used help.
-- **Want a feature or a larger change?** Open an issue first to talk it through. What the app does — and deliberately does not do — is written down in [`docs/requirements.md`](docs/requirements.md), and decisions on scope rest with the maintainer, so agreeing on the idea first saves you work.
+- **Want a feature or a larger change?** Open an issue first to talk it through. What the app does — and deliberately does not do — is written down in the [functional design](https://mark-me.github.io/sleeve-shelf/project/features/) and the [decisions](https://mark-me.github.io/sleeve-shelf/project/decisions/), and decisions on scope rest with the maintainer, so agreeing on the idea first saves you work.
 - **Small fixes** (typos, an obvious bug, documentation) can go straight to a pull request.
 - **Security issues**: please do not open a public issue. See [SECURITY.md](SECURITY.md) for how to report one privately.
 
@@ -60,8 +60,8 @@ A few things that are easy to get wrong:
 ## Tests and documentation
 
 - **Every change comes with tests.** They live in `tests/`, use real files in `tmp_path`, and drive the web layer through Flask's test client.
-- **The requirements move with the code.** A change in behaviour is reflected in [`docs/requirements.md`](docs/requirements.md) in the same pull request.
-- **The user guide** (`docs-site/docs/user/`) describes what a user sees; update it when a screen changes. Every level-2 heading starts with an emoji that is unique across the site.
+- **The docs move with the code.** A change in behaviour is reflected in the same pull request: the feature's page under `docs-site/docs/project/features/`, and the changelog under Unreleased.
+- **The user guide** (`docs-site/docs/user/`) describes what a user sees; update it when a screen changes. Every level-2 heading of the guides starts with an emoji that is unique across the site.
 
 ## Commits and pull requests
 

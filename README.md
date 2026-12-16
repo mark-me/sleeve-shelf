@@ -32,7 +32,7 @@ Phases 1 to 3 are built, and Phase 4 (measuring and fine-tuning) has started.
 - **On your phone**: the app can be installed to the home screen (over HTTPS) and opens on Home.
 - **Visitors**: with an owner's password set, anyone else can search, browse, look at the connections and statistics, listen, and have a sleeve recognised, but only the owner, logged in, can change anything (`uv run python -m sleeve_shelf set-password`).
 
-See [`docs/requirements.md`](docs/requirements.md) for the full requirements and phased roadmap.
+What each screen does is in the [functional design](https://mark-me.github.io/sleeve-shelf/project/features/), and what comes next on the [roadmap](https://mark-me.github.io/sleeve-shelf/project/roadmap/).
 
 ## Running it
 
@@ -99,11 +99,9 @@ Run the tests with `uv run python -m pytest`.
 - **Phase 1 — MVP** (built): load an existing layout, browse and search it, link the collection to Discogs, configure cabinets and shelves, generate a sorting proposal (curated clusters, era bands by the decade an artist started, artist families), and adjust it by hand
 - **Phase 2 — Ongoing use** (built): syncing with Discogs, album covers and artist pictures, a suggested spot for new purchases, a notice when a purchase would shift an artist's cluster, suggested families and location rules, and the showcase
 - **Phase 3 — Refinement** (built): song search, a Dutch translation, one screen for moving, the network of connections, statistics, and a calmer proposal carried out a table full at a time
-- **Phase 4 — Measuring and fine-tuning** (started): measuring the shelves and tuning the estimates and settings to them
+- **v0.12.0 — Measuring and fine-tuning** (next): measuring the shelves and tuning the estimates to them, and dragging families and clusters in a proposal
 
-Deeper musical-kinship logic and other media formats are not started.
-
-Full details, data model, and UI design are in [`docs/requirements.md`](docs/requirements.md).
+The [roadmap](https://mark-me.github.io/sleeve-shelf/project/roadmap/) has what comes next, the [changelog](https://mark-me.github.io/sleeve-shelf/project/changelog/) what each release brought, and the [ideas](https://mark-me.github.io/sleeve-shelf/project/ideas/) what is not planned yet.
 
 ## AI Transparency
 

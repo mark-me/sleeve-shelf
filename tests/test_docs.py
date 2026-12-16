@@ -1,4 +1,4 @@
-"""Tests for the documentation site: its conventions, and that it agrees with the requirements."""
+"""Tests for the documentation site and its conventions."""
 
 import re
 import tomllib
@@ -66,11 +66,6 @@ def test_the_navigation_names_every_page_and_only_pages_that_exist():
     assert sorted(named) == on_disk
 
 
-def test_the_data_model_diagram_is_the_one_in_the_requirements():
-    def diagram(path: Path) -> str:
-        return re.search(r"```mermaid\nerDiagram\n.*?\n```", path.read_text(encoding="utf-8"), re.S).group(0)
-
-    assert diagram(DOCS / "developer" / "data-model.md") == diagram(ROOT / "docs" / "requirements.md")
 
 
 def test_the_help_fetches_nothing_from_outside():
