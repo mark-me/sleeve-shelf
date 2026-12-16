@@ -23,6 +23,7 @@ Planned features first, then those released, in the order a user meets them.
 | ------- | ------- | ------ | ----- |
 | [v0.12.0](../roadmap.md#v0120) | [Dragging families and clusters](drag-families-clusters.md) | Planned | [#83](https://github.com/mark-me/sleeve-shelf/issues/83) |
 | [v0.12.0](../roadmap.md#v0120) | [Widths tuned to the real shelves](widths-tuned.md) | Planned | [#84](https://github.com/mark-me/sleeve-shelf/issues/84) |
+| [v0.12.0](../roadmap.md#v0120) | [Musicians with their picture](musician-pictures.md) | Planned | [#91](https://github.com/mark-me/sleeve-shelf/issues/91) |
 | [v0.1.0](../changelog.md) | [Starting: a workbook or an empty collection](getting-started.md) | Released | — |
 | [v0.1.0](../changelog.md) | [The menu, help and notices](navigation.md) | Released | — |
 | [v0.10.0](../changelog.md) | [Home](home.md) | Released | — |
