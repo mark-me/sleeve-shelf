@@ -46,6 +46,12 @@ nav = [
     ] },
   ] },
   { "Project" = [
+    "project/roadmap.md",
+    { "Functional design" = [
+      "project/features/index.md",
+      "project/features/drag-families-clusters.md",
+      "project/features/widths-tuned.md",
+    ] },
     "project/decisions.md",
     "project/known-issues.md",
     "project/ideas.md",
