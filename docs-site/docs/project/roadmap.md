@@ -2,19 +2,34 @@
 
 What comes next, per release. Each line links to its design and its issue; ✅ marks a line on the main branch. What has been released is in the [changelog](changelog.md), ideas not planned yet are under [ideas](ideas.md).
 
-## v0.12.0 · Measuring and fine-tuning {#v0120}
+## v0.12.0 · Seeing the whole {#v0120}
 
-What the layout needs to work well on the real shelves.
+Working on a proposal with the whole collection in view. Nothing in it waits for measuring.
 
 - Drag a whole family or cluster in the proposal, with what stands behind moving on through all cabinets · [Design](features/drag-families-clusters.md) · [#83](https://github.com/mark-me/sleeve-shelf/issues/83)
-- Measure the shelves and tune the width estimates to them · [Design](features/widths-tuned.md) · [#84](https://github.com/mark-me/sleeve-shelf/issues/84)
 - Musicians in Connections with their picture · [Design](features/musician-pictures.md) · [#91](https://github.com/mark-me/sleeve-shelf/issues/91)
 
 Known issues to settle in this release:
 
 - The upload and preview pages of the workbook looked at · [#81](https://github.com/mark-me/sleeve-shelf/issues/81)
-- The families from Discogs checked against the collection · [#85](https://github.com/mark-me/sleeve-shelf/issues/85)
-- Decision: the order a proposal gives, once the shelves are measured · [#86](https://github.com/mark-me/sleeve-shelf/issues/86)
+
+## v0.13.0 · Measured shelves {#v0130}
+
+What the layout needs to work well on the real shelves. It starts once the shelves are measured.
+
+- Measure the shelves and tune the width estimates to them · [Design](features/widths-tuned.md) · [#84](https://github.com/mark-me/sleeve-shelf/issues/84)
+
+Known issues to settle in this release:
+
+- Decision: the order a proposal gives, once the shelves are measured, and building what is chosen · [#86](https://github.com/mark-me/sleeve-shelf/issues/86)
+- The families from Discogs checked against the collection, after a new Discogs round · [#85](https://github.com/mark-me/sleeve-shelf/issues/85)
+
+## v1.0.0 · Stable {#v100}
+
+A release to rely on: updating keeps everything, the guides say what the app does, and no known issue is left other than those kept on purpose.
+
+- A test that opens the data of every release from v0.11.0 on with the current code · [Design](features/upgrade-test.md) · [#96](https://github.com/mark-me/sleeve-shelf/issues/96)
+- The user guide checked against the app · [Design](features/guides-checked.md) · [#97](https://github.com/mark-me/sleeve-shelf/issues/97)
 
 ## Ruled out
 

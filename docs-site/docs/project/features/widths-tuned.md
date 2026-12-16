@@ -2,7 +2,7 @@
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.12.0](../roadmap.md#v0120) | Planned | [#84](https://github.com/mark-me/sleeve-shelf/issues/84) | [Widths and measuring](../../user/widths.md), [Filling the shelves](../../user/sorting.md#filling-the-shelves) |
+| [v0.13.0](../roadmap.md#v0130) | Planned | [#84](https://github.com/mark-me/sleeve-shelf/issues/84) | [Widths and measuring](../../user/widths.md), [Filling the shelves](../../user/sorting.md#filling-the-shelves) |
 
 ## Why
 
