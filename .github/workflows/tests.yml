@@ -1,0 +1,69 @@
+name: Tests
+
+# Runs ruff and the tests on every pull request; not also on each push to its branch, which
+# would run them twice on the same commit. A pull request that changes only documentation skips
+# the tests (see changes below); ruff always runs. The Docker workflow calls this one on test
+# and for a release too, which always runs everything, and builds no image when one fails.
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A newer push to a pull request stops the run of the older one. A run the Docker workflow
+# calls has a group of its own and runs to the end.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Whether this pull request changes more than documentation (.github/actions/changed-paths).
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.paths.outputs.code }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Changed paths
+        id: paths
+        uses: ./.github/actions/changed-paths
+
+  tests:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Run tests
+        run: uv run --locked python -m pytest
+
+  # Unused and undefined names, docstrings and complexity; the rules are in pyproject.toml.
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Run ruff
+        run: uv run --locked python -m ruff check --output-format github src tests

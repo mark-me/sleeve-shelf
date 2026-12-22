@@ -1,0 +1,53 @@
+name: CodeQL
+
+# Follows untrusted input through the Python code, the JavaScript in the templates and the
+# workflows to where it could do harm, such as a request parameter written into a page
+# unescaped. Findings appear under the repository's Security tab, and on the pull request that
+# brings them in. It runs on every pull request, documentation only included, so its checks can
+# be required: a matrix job skipped by a condition would not report the names they have.
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # To report findings to code scanning.
+      security-events: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [ python, javascript-typescript, actions ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Nothing is built: CodeQL reads the source as it is.
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          # The generated documentation site and the scripts vendored into it are not ours to fix.
+          config: |
+            paths-ignore:
+              - docs-site/site
+              - docs-site/docs/javascripts/vendor
+
+      - name: Analyze
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}

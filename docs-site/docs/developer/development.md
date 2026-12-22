@@ -47,7 +47,17 @@ uv run python -m pytest
 
 The tests live in `tests/`. They use real files in `tmp_path` rather than mocks, and drive the web layer through Flask's test client. Each service has its own test file next to the web tests: `test_placing.py`, `test_storage.py`, `test_widths.py`, `test_taking_part.py`, and so on. A feature comes with its tests.
 
-`.github/workflows/checks.yml` runs ruff, the tests and the documentation build on every pull request, and on pushes to branches other than `main` and `test`. [CONTRIBUTING.md](https://github.com/mark-me/sleeve-shelf/blob/main/CONTRIBUTING.md) says how a change is proposed.
+Every pull request runs these workflows; their checks are required to merge:
+
+| Workflow | Checks |
+| --- | --- |
+| `tests.yml` | `lint` (ruff) and `tests` (pytest) |
+| `docs.yml` | `docs`: `tests/test_docs.py` and the strict build of the site |
+| `image-scan.yml` | `image-scan`: builds the image for amd64 and scans it with Trivy, publishing nothing |
+| `security.yml` | `packages`, `workflows` (zizmor) and `secrets` (gitleaks); see [the vulnerability scan](deployment.md#vulnerability-scan) |
+| `codeql.yml` | `analyze`: CodeQL for the Python code, the JavaScript in the templates and the workflows |
+
+A pull request that changes only documentation (`docs-site/docs/`, `docs-site/zensical.toml`, the Markdown files at the top) skips `tests` and `image-scan`: the action `.github/actions/changed-paths` says so, and a skipped check counts as passed. `lint`, `docs` and the rest always run. [CONTRIBUTING.md](https://github.com/mark-me/sleeve-shelf/blob/main/CONTRIBUTING.md) says how a change is proposed.
 
 ## 🌐 Translations
 

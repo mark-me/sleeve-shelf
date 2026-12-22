@@ -40,13 +40,13 @@ A GitHub Actions workflow (`.github/workflows/docker.yml`) runs the tests, then 
 
 Every Monday at 04:00 the workflow builds the newest release again, with Debian's security fixes of that day, and moves `:X.Y`, `:X` and `:latest` to it; `:X.Y.Z` stays the image it was released as. The weekly run is on `main`, so it also writes the build cache that a release and the pull requests read: GitHub lets them read the cache of `main` only. The build stamps the image with a version that the app shows under Settings: `X.Y.Z` for a release, `X.Y.Z+test.<sha>` on `test`.
 
-`.github/workflows/docker-build.yml` builds the image for amd64 on a pull request that changes `docker/`, `.dockerignore`, `pyproject.toml` or `uv.lock`, and publishes nothing, so a broken build shows before `test` or a release.
+A release tag is built only when its commit is on `main`, so it went through a pull request. On a pull request, `.github/workflows/image-scan.yml` builds the image for amd64 and scans it as below, and publishes nothing, so a broken build or a fixable vulnerability shows before `test` or a release.
 
 ## 🔍 Vulnerability scan
 
 `.github/workflows/security.yml` checks the Python packages the app runs on for known vulnerabilities, with [Trivy](https://trivy.dev/). Only what goes into the image counts: `uv export --no-dev` lists the packages `uv.lock` pins for the app, without the development tools such as pytest and Zensical. Every run lists all it finds, of every severity; a **HIGH** or **CRITICAL** vulnerability for which a fixed version exists fails the run. One without a fix is listed but does not fail it, as updating cannot resolve it.
 
-It runs on pull requests, on pushes to other branches than `main` and `test`, every Monday, and by hand. The Docker workflow calls the same scan, and builds and publishes no image when it fails.
+It runs on pull requests, every Monday, and by hand. The Docker workflow calls the same scan, and builds and publishes no image when it fails.
 
 Trivy runs in an empty folder holding only that list. It reads a `.trivyignore` or `trivy.yaml` from the folder it runs in, and a pull request could add one to hide a finding; in the empty folder there is none to read. Trivy itself is a fixed release, checked against its published checksum.
 
@@ -60,7 +60,9 @@ cd /tmp/scan && trivy fs --scanners vuln --severity HIGH,CRITICAL --ignore-unfix
 
 A finding is resolved by moving the package to its fixed version: `uv lock --upgrade-package <name>`.
 
-The Docker workflow also scans **the image itself**, after building it for amd64 and before publishing anything: the Debian packages of the base image and the Python installation, which the package scan does not see. The same rule applies; Debian lists many vulnerabilities without a fix, which are shown but cannot fail it. The published `:latest` is scanned again every Monday, as the image gets new vulnerabilities while it stays the same. pip is removed from the image: the app does not need it once installed, and the packages it carries along were the only fixable findings. Trivy is installed by `.github/actions/install-trivy`, for both workflows.
+The same workflow checks **the workflows** with [zizmor](https://docs.zizmor.sh/), and **the whole git history** for committed secrets, such as keys and tokens, with [gitleaks](https://github.com/gitleaks/gitleaks). gitleaks uses its own rules from a folder of its own, so a `.gitleaks.toml`, a `.gitleaksignore` or a `gitleaks:allow` comment in a pull request cannot hide a finding; the log says where a secret is, never the secret itself. A secret found there has to be revoked: removing it from the history does not make it secret again.
+
+The Docker workflow also scans **the image itself**, after building it for each platform it publishes and before publishing anything: the Debian packages of the base image and the Python installation, which the package scan does not see. The same rule applies; Debian lists many vulnerabilities without a fix, which are shown but cannot fail it. The published `:latest` is scanned again every Monday, as the image gets new vulnerabilities while it stays the same. pip is removed from the image: the app does not need it once installed, and the packages it carries along were the only fixable findings. Trivy is installed by `.github/actions/install-trivy`, for both workflows.
 
 ```sh
 docker build -f docker/Dockerfile -t sleeve-shelf:scan .

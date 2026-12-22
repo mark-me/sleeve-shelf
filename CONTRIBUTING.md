@@ -33,7 +33,7 @@ The [developer guide](https://mark-me.github.io/sleeve-shelf/developer/) explain
 
 ## Checks every change passes
 
-Run these before you open a pull request. They also run on every pull request (`.github/workflows/checks.yml`), and the dependencies are scanned for known vulnerabilities:
+Run these before you open a pull request. They also run on every pull request (`.github/workflows/tests.yml`), with the documentation build, the image scan, CodeQL, and the scans of the dependencies, the workflows and the history:
 
 ```sh
 uv run python -m pytest                            # the tests
