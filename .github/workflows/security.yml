@@ -10,6 +10,9 @@ name: Security scan
 # .trivyignore or trivy.yaml from the checkout — which a pull request could add to hide a
 # finding — is ever read.
 #
+# The workflows themselves are checked with zizmor: permissions, credentials, injection through
+# expressions.
+#
 # The weekly run also scans the published image, :latest: its Debian packages get new
 # vulnerabilities while the image stays the same. The Docker workflow scans each image it
 # builds before publishing it.
@@ -29,6 +32,7 @@ permissions:
 env:
   # Also in docker.yml.
   TRIVY_VERSION: "0.76.0"
+  ZIZMOR_VERSION: "1.33.1"
 
 jobs:
   packages:
@@ -37,6 +41,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -61,6 +67,23 @@ jobs:
         # One without a fix cannot be resolved by updating; it is listed above.
         run: trivy fs --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --format table --exit-code 1 .
 
+  # The workflows themselves: permissions, credentials, injection through expressions. Rules
+  # that are switched off are in .github/zizmor.yml, with the reason.
+  workflows:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Check the workflows with zizmor
+        run: uvx zizmor==${{ env.ZIZMOR_VERSION }} --offline --min-severity low .github/workflows
+
   image:
     # Weekly and by hand only; when the Docker workflow calls this one, it scans the new image
     # itself. github.workflow is the caller's name then, also when the call is from its weekly run.
@@ -75,6 +98,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install Trivy
         uses: ./.github/actions/install-trivy

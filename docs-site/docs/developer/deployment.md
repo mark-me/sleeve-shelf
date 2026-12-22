@@ -70,7 +70,9 @@ trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-cod
 
 ## 🆙 Keeping dependencies current
 
-Dependabot (`.github/dependabot.yml`) opens pull requests every Monday for the Python packages in `uv.lock`, the GitHub Actions, and the base images in `docker/Dockerfile`. Minor and patch updates of the packages and of the actions come grouped in one pull request each; a new major version comes on its own. Every action in the workflows is pinned to a commit, with its version noted beside it; Dependabot moves both together. Trivy's version in `security.yml` is set by hand.
+Dependabot (`.github/dependabot.yml`) opens pull requests every Monday for the Python packages in `uv.lock`, the GitHub Actions, and the base images in `docker/Dockerfile`. Minor and patch updates of the packages and of the actions come grouped in one pull request each; a new major version comes on its own. Every action in the workflows is pinned to a commit, with its version noted beside it; Dependabot moves both together. The versions of Trivy and zizmor in `security.yml` are set by hand.
+
+`security.yml` also checks the workflows themselves with [zizmor](https://docs.zizmor.sh/): what a job may do with its token, a checkout that keeps the token, and an expression that could put text from outside into a script. Any finding fails it. A rule that is switched off is in `.github/zizmor.yml`, with the reason: only `self-repository`, which asks for another spelling of `./.github/...` and is style, not a risk.
 
 Every stage of the Dockerfile runs on the same Python image, and uv comes from its own image at a fixed version: the virtual environment made in the build stage only works with the Python it was made for. Dependabot does not propose a new Python version (3.13 to 3.14); that goes together with `.python-version`, on which the tests run, and is done by hand in both places. Should the stages still differ, the build stops at `import sleeve_shelf.web.app, waitress` instead of the container failing at its start.
 
