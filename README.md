@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Sleeve & Shelf" width="100%">
+  <img src="assets/banner.png" alt="Sleeve & Shelf: organize your vinyl collection, shelf by shelf" width="100%">
 </p>
-
-# Sleeve & Shelf
 
 *Digital housekeeping for an analog obsession.*
 
