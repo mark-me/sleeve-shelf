@@ -247,6 +247,32 @@ def test_workbook_can_be_loaded_from_the_command_line(tmp_path, monkeypatch, cap
     assert "Kind Of Blue" in create_app().test_client().get("/browse?shelf=2").text
 
 
+def test_the_load_command_names_what_loading_over_a_collection_changed(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("SLEEVE_SHELF_DATA_DIR", str(tmp_path / "data"))
+    first, again, changed = (tmp_path / f"{name}.xlsx" for name in ("first", "again", "changed"))
+    first.write_bytes(_workbook(LAYOUT).getvalue())
+    again.write_bytes(_workbook(LAYOUT).getvalue())
+    # Curtains left out, Kind Of Blue moved to the sheet of albums without a place, and one new.
+    layout = [LAYOUT[0], ["Kast", "b", "Jazz", "voor 1960", "Miles Davis", "Sketches Of Spain", 1960]]
+    changed.write_bytes(_workbook(layout, [["Jazz", "Miles Davis", "Kind Of Blue"]]).getvalue())
+
+    main(["load", str(first)])
+    # The first load has nothing to compare with.
+    assert "place" not in capsys.readouterr().out
+    main(["load", str(again)])
+    assert "Every album on a shelf kept a place, and no album was added." in capsys.readouterr().out
+    main(["load", str(changed)])
+
+    out = capsys.readouterr().out
+    assert (
+        "2 albums lost their place; they stay in the collection, under Unplaced:\n"
+        "  Tindersticks — Curtains (was on Kast · a)\n"
+        "  Miles Davis — Kind Of Blue (was on Kast · b)\n"
+        "1 album was added:\n"
+        "  Miles Davis — Sketches Of Spain\n"
+    ) in out
+
+
 def test_the_command_line_says_why_it_cannot_read_a_file_without_a_traceback(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("SLEEVE_SHELF_DATA_DIR", str(tmp_path / "data"))
     no_cluster = Workbook()

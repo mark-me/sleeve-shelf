@@ -18,6 +18,7 @@ What changed for the user, per release. What is on the main branch but not relea
 
 #### 🩹 Fixed
 
+- The `load` command, loading a workbook over a collection, names the albums that lost their place, with where each stood, and those that were added.
 - Loading a workbook over a collection: the preview names the albums that would lose their place, with where each stands now, and those that would be added, before anything is loaded.
 - Before there is a collection, the menu offers the help, opening at the first start, and the choice of language; on a phone its button opened nothing.
 - A workbook missing its sheet or a column, and a Discogs export missing a column, is now reported in the language of the app, with the sheet and columns it lacks.

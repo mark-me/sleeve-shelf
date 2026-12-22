@@ -56,6 +56,8 @@ Loading a workbook again later — **Import workbook** on the Discogs screen —
     uv run python -m sleeve_shelf load path/to/layout.xlsx
     ```
 
+    Loaded over a collection, it names afterwards what the preview would have: the albums that lost their place, with where each stood, and the albums that were added.
+
 ## 📱 On your phone
 
 The app is made to be used in front of your cabinet. On a phone the menu folds away behind the ☰ button, and Browse / Search shows one shelf at a time with *Previous shelf* and *Next shelf* at the bottom.

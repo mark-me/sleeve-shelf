@@ -6,12 +6,6 @@ icon: lucide/bug
 
 Problems found and not fixed yet. **Decision** in the Issue column marks one that waits for the owner's choice. A choice made without asking stays here until the owner has looked at it. A fixed issue leaves this page.
 
-## Command line
-
-| Issue | Risk | Impact | More |
-| ----- | ---- | ------ | ---- |
-| The `load` command loads a workbook over a collection at once, saying only how many albums and shelves it holds, not which albums lost their place or were added, as the preview in the browser does | Low | The owner loads by the command line on the work laptop; albums can leave the shelves unnamed there. They stay in the collection, and the layout before is kept as a version | [#112](https://github.com/mark-me/sleeve-shelf/issues/112) |
-
 ## Discogs
 
 | Issue | Risk | Impact | More |
