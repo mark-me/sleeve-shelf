@@ -6,7 +6,7 @@ icon: lucide/move
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.12.0](../roadmap.md#v0120) | Planned | [#83](https://github.com/mark-me/sleeve-shelf/issues/83) | [Dragging in Layout](../../user/shelves.md#dragging-in-layout), [The sorting proposal](../../user/proposal.md#the-sorting-proposal), [D4](../decisions.md#d4) |
+| [v0.12.0](../roadmap.md#v0120) | Done | [#83](https://github.com/mark-me/sleeve-shelf/issues/83) | [Dragging in Layout](../../user/shelves.md#dragging-in-layout), [Dragging in the proposal](../../user/proposal.md#dragging-in-the-proposal), [D4](../decisions.md#d4) |
 
 ## Why
 
@@ -25,6 +25,9 @@ A switch above Layout sets the level to drag at: albums, artists, families or cl
 - **Undo** after every drag puts everything back: the block, what moved on behind it, and a rule that moved along.
 - Making the order of the clusters so for good is a choice after the drag, never done by itself.
 - The Move screen stays for what is better found than dragged: searching, next to an album, where it belongs.
+- **Moving on keeps as much as it can**: the row is filled out as a proposal fills it, with the room the settings leave on each shelf, and with as many albums as possible staying on their shelf. A showcase and a cabinet kept outside the sorting take a block just where it is dropped, without anything moving on.
+- **A rule that moves along** binds the family or cluster to the new cabinet, which then holds only what rules bind to it, as in every proposal: what stood there before moves on.
+- **On no shelf** the albums stay in blocks per artist at the family and cluster levels: they are not a run of anything yet.
 
 ## Not included
 
@@ -37,12 +40,12 @@ None left: the level switch, moving on at every level, what runs off the last sh
 
 ## Done when
 
-- [ ] A switch above Layout sets the level: album and artist on the shelves; album, artist, family and cluster in the proposal
-- [ ] A family or cluster dragged in the proposal moves whole
-- [ ] In the proposal, what stands behind moves on through all cabinets by width, at every level; what runs off the last shelf is left without a place, and Layout says how many
-- [ ] Dragging a family or cluster out of the cabinet its rule binds it to asks whether the rule moves along
-- [ ] Undo puts back the block, what moved on and a rule that moved along
-- [ ] After dragging a cluster, the order of the clusters can be made so for good
-- [ ] All cabinets at a glance shows the proposal after every drag
-- [ ] It works on a phone, holding a block before dragging it
-- [ ] The user guide describes it, with its Dutch in the translations
+- [x] A switch above Layout sets the level: album and artist on the shelves; album, artist, family and cluster in the proposal
+- [x] A family or cluster dragged in the proposal moves whole
+- [x] In the proposal, what stands behind moves on through all cabinets by width, at every level; what runs off the last shelf is left without a place, and Layout says how many
+- [x] Dragging a family or cluster out of the cabinet its rule binds it to asks whether the rule moves along
+- [x] Undo puts back the block, what moved on and a rule that moved along
+- [x] After dragging a cluster, the order of the clusters can be made so for good
+- [x] All cabinets at a glance shows the proposal after every drag
+- [x] It works on a phone, holding a block before dragging it
+- [x] The user guide describes it, with its Dutch in the translations

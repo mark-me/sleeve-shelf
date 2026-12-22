@@ -10,7 +10,7 @@ What comes next, per release. Each line links to its design and its issue; ✅ m
 
 Working on a proposal with the whole collection in view. Nothing in it waits for measuring.
 
-- Drag a whole family or cluster in the proposal, with what stands behind moving on through all cabinets · [Design](features/drag-families-clusters.md) · [#83](https://github.com/mark-me/sleeve-shelf/issues/83)
+- ✅ Drag a whole family or cluster in the proposal, with what stands behind moving on through all cabinets · [Design](features/drag-families-clusters.md) · [#83](https://github.com/mark-me/sleeve-shelf/issues/83)
 - ✅ Musicians in Connections with their picture · [Design](features/musician-pictures.md) · [#91](https://github.com/mark-me/sleeve-shelf/issues/91)
 
 Known issues to settle in this release:
@@ -21,6 +21,7 @@ Known issues to settle in this release:
 - ✅ The workbook's preview counting the albums that become unplaced and are added · [#104](https://github.com/mark-me/sleeve-shelf/issues/104)
 - ✅ The `load` command naming the albums that lost their place or were added · [#112](https://github.com/mark-me/sleeve-shelf/issues/112)
 - ✅ The command line saying why it cannot read a file, without a traceback · [#105](https://github.com/mark-me/sleeve-shelf/issues/105)
+- The choices made for dragging families and clusters in the proposal · [#115](https://github.com/mark-me/sleeve-shelf/issues/115)
 
 ## v0.13.0 · Measured shelves {#v0130}
 

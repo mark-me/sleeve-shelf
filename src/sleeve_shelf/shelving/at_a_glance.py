@@ -29,7 +29,7 @@ def at_a_glance(store: JsonStore, constants: WidthConstants, layout: type[Placem
     names = {cluster.id: cluster.name for cluster in clusters}
     # The cluster each artist is sorted in, proposed or confirmed, as a proposal stands it; an
     # artist the sorting leaves out keeps the cluster it was recorded in, if any.
-    sorted_in = _cluster_of_each_artist(store)
+    sorted_in = cluster_of_each_artist(store)
     on_shelf = BrowseQueries(store, layout).by_shelf()
     shelves = store.load(Shelf)
     cabinets = []
@@ -73,8 +73,17 @@ def at_a_glance(store: JsonStore, constants: WidthConstants, layout: type[Placem
     }
 
 
-def _cluster_of_each_artist(store: JsonStore) -> dict[int, int]:
-    """Per artist the cluster the sorting puts it in, kept until a data file changes (shared)."""
+def cluster_of_each_artist(store: JsonStore) -> dict[int, int]:
+    """Per artist the cluster the sorting puts it in, proposed or confirmed.
+
+    Kept until a data file changes, and shared: never change the answer.
+
+    Args:
+        store: The store of the collection.
+
+    Returns:
+        The cluster by artist id, for the artists the sorting places in one.
+    """
 
     def work() -> dict[int, int]:
         return {

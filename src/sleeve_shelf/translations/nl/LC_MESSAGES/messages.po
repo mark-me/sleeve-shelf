@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 13:08+0100\n"
+"POT-Creation-Date: 2026-12-22 13:46+0100\n"
 "PO-Revision-Date: 2026-10-18 19:20+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -191,11 +191,13 @@ msgstr "Ordenen"
 #: src/sleeve_shelf/web/templates/artists/edit.html
 #: src/sleeve_shelf/web/templates/artists/index.html
 #: src/sleeve_shelf/web/templates/clusters/index.html
+#: src/sleeve_shelf/web/templates/layout/index.html
 msgid "Artists"
 msgstr "Artiesten"
 
 #: src/sleeve_shelf/web/navigation.py
 #: src/sleeve_shelf/web/templates/families/index.html
+#: src/sleeve_shelf/web/templates/layout/index.html
 msgid "Families"
 msgstr "Families"
 
@@ -203,6 +205,7 @@ msgstr "Families"
 #: src/sleeve_shelf/web/templates/clusters/edit.html
 #: src/sleeve_shelf/web/templates/clusters/index.html
 #: src/sleeve_shelf/web/templates/connections/index.html
+#: src/sleeve_shelf/web/templates/layout/index.html
 #: src/sleeve_shelf/web/templates/moving/index.html
 msgid "Clusters"
 msgstr "Clusters"
@@ -1179,6 +1182,7 @@ msgstr "Deze artiest heeft nog iets van je nodig voor het sorteren."
 #: src/sleeve_shelf/web/templates/artists/edit.html
 #: src/sleeve_shelf/web/templates/artists/index.html
 #: src/sleeve_shelf/web/templates/clusters/index.html
+#: src/sleeve_shelf/web/templates/layout/index.html
 #: src/sleeve_shelf/web/templates/storage/index.html
 msgid "Albums"
 msgstr "Albums"
@@ -2694,9 +2698,22 @@ msgid "%(cluster)s · %(albums)s albums on %(shelves)s shelves"
 msgstr "%(cluster)s · %(albums)s albums in %(shelves)s vakken"
 
 #: src/sleeve_shelf/web/templates/layout/index.html
+msgid "No cluster"
+msgstr "Geen cluster"
+
+#: src/sleeve_shelf/web/templates/layout/index.html
 #, python-format
-msgid "Split %(artist)s into single albums"
-msgstr "%(artist)s splitsen in losse albums"
+msgid "%(name)s · %(num)s album"
+msgid_plural "%(name)s · %(num)s albums"
+msgstr[0] "%(name)s · %(num)s album"
+msgstr[1] "%(name)s · %(num)s albums"
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+#, python-format
+msgid "%(num)s of them on this shelf"
+msgid_plural "%(num)s of them on this shelf"
+msgstr[0] "%(num)s daarvan in dit vak"
+msgstr[1] "%(num)s daarvan in dit vak"
 
 #: src/sleeve_shelf/web/templates/layout/index.html
 #, python-format
@@ -2708,12 +2725,25 @@ msgid "Move to another shelf"
 msgstr "Naar een ander vak verplaatsen"
 
 #: src/sleeve_shelf/web/templates/layout/index.html
-msgid "Drag artists between and within shelves."
-msgstr "Sleep artiesten tussen en binnen vakken."
+#, python-format
+msgid "Split %(artist)s into single albums"
+msgstr "%(artist)s splitsen in losse albums"
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "Drag a block where you want it: what stands behind it moves on along the shelves of all cabinets."
+msgstr "Sleep een blok waar je het wilt hebben: wat erachter staat schuift door langs de vakken van alle kasten."
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "Drag albums or artists between and within shelves."
+msgstr "Sleep albums of artiesten tussen en binnen vakken."
 
 #: src/sleeve_shelf/web/templates/layout/index.html
 msgid "How does this work?"
 msgstr "Hoe werkt dit?"
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "In the proposal you can also drag a whole family or cluster: a block of it takes all of it along, wherever the rest stands. What runs off the last shelf is left without a place, under Not on a shelf."
+msgstr "In het voorstel kun je ook een hele familie of cluster slepen: een blok ervan neemt alles mee, waar de rest ook staat. Wat van het laatste vak afvalt, blijft zonder plek, onder Niet in een vak."
 
 #: src/sleeve_shelf/web/templates/layout/index.html
 msgid "On a phone, hold a block a moment until it lifts, then drag it; a quick swipe scrolls the page."
@@ -2736,6 +2766,14 @@ msgstr "Mijn kasten"
 #: src/sleeve_shelf/web/templates/moving/index.html
 msgid "The proposal"
 msgstr "Het voorstel"
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "What to drag"
+msgstr "Wat je sleept"
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "Drag:"
+msgstr "Slepen:"
 
 #: src/sleeve_shelf/web/templates/layout/index.html
 msgid "All cabinets at a glance"
@@ -2807,6 +2845,14 @@ msgid "Moved."
 msgstr "Verplaatst."
 
 #: src/sleeve_shelf/web/templates/layout/index.html
+msgid "Keep this order of the clusters"
+msgstr "Deze volgorde van de clusters houden"
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "Move the location rule along?"
+msgstr "De locatieregel meeverhuizen?"
+
+#: src/sleeve_shelf/web/templates/layout/index.html
 msgid "it stands here"
 msgstr "het staat hier"
 
@@ -2836,6 +2882,34 @@ msgstr "%(albums)s albums · %(filled)s van ≈ %(width)s cm"
 #, python-format
 msgid "%(albums)s albums · %(filled)s cm"
 msgstr "%(albums)s albums · %(filled)s cm"
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "Moved. 1 album ran off the last shelf and is left without a place."
+msgstr "Verplaatst. 1 album viel van het laatste vak af en heeft geen plek meer."
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+#, python-format
+msgid "Moved. %(num)s albums ran off the last shelf and are left without a place."
+msgstr "Verplaatst. %(num)s albums vielen van het laatste vak af en hebben geen plek meer."
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "The clusters keep this order from now on."
+msgstr "De clusters houden vanaf nu deze volgorde."
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+#, python-format
+msgid "A location rule binds this to %(from)s. Should the rule move to %(to)s?"
+msgstr "Een locatieregel bindt dit aan %(from)s. Moet de regel mee naar %(to)s?"
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+#, python-format
+msgid "Yes, bind it to %(to)s"
+msgstr "Ja, bind het aan %(to)s"
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+#, python-format
+msgid "No, keep the rule: the next proposal puts it back in %(from)s"
+msgstr "Nee, houd de regel: het volgende voorstel zet het terug in %(from)s"
 
 #: src/sleeve_shelf/web/templates/login/page.html
 msgid "Looking a record up needs no login. To change anything, log in as the owner."
