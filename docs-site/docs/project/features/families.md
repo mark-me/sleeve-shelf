@@ -1,3 +1,7 @@
+---
+icon: lucide/users
+---
+
 # Artist families
 
 | Release | Status | Issue | Related |

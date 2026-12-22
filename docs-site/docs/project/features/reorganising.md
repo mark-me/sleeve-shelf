@@ -1,3 +1,7 @@
+---
+icon: lucide/footprints
+---
+
 # Reorganising
 
 | Release | Status | Issue | Related |

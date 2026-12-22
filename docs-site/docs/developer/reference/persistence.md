@@ -1,3 +1,7 @@
+---
+icon: lucide/hard-drive
+---
+
 # Persistence
 
 How the collection is kept in JSON files and read through DuckDB. This page is generated from the docstrings.

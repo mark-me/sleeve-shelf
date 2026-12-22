@@ -1,3 +1,7 @@
+---
+icon: lucide/mic-vocal
+---
+
 # Artists and an artist's page
 
 | Release | Status | Issue | Related |

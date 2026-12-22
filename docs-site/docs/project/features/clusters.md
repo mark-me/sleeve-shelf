@@ -1,3 +1,7 @@
+---
+icon: lucide/shapes
+---
+
 # Clusters
 
 | Release | Status | Issue | Related |

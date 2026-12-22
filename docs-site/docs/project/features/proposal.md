@@ -1,3 +1,7 @@
+---
+icon: lucide/wand-sparkles
+---
+
 # The sorting proposal
 
 | Release | Status | Issue | Related |

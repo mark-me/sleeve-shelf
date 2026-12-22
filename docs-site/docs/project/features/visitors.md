@@ -1,3 +1,7 @@
+---
+icon: lucide/eye
+---
+
 # Visitors and the owner's login
 
 | Release | Status | Issue | Related |

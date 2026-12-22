@@ -16,20 +16,31 @@ nav = [
   { "Home" = "index.md" },
   { "User guide" = [
     "user/index.md",
-    "user/getting-started.md",
-    "user/how-to.md",
-    "user/browsing.md",
-    "user/albums-and-artists.md",
-    "user/connections.md",
-    "user/statistics.md",
-    "user/discogs.md",
-    "user/shelves.md",
-    "user/widths.md",
-    "user/sorting.md",
-    "user/proposal.md",
-    "user/settings.md",
-    "user/backup.md",
-    "user/troubleshooting.md",
+    # The parts follow the menu of the app: its first block, then Manage.
+    { "Start" = [
+      "user/getting-started.md",
+      "user/how-to.md",
+    ] },
+    { "Looking things up" = [
+      "user/home.md",
+      "user/browsing.md",
+      "user/albums-and-artists.md",
+      "user/connections.md",
+      "user/statistics.md",
+    ] },
+    { "Managing the collection" = [
+      "user/worklist.md",
+      "user/shelves.md",
+      "user/proposal.md",
+      "user/widths.md",
+      "user/sorting.md",
+      "user/discogs.md",
+      "user/settings.md",
+    ] },
+    { "Keeping it running" = [
+      "user/backup.md",
+      "user/troubleshooting.md",
+    ] },
   ] },
   { "Developer guide" = [
     "developer/index.md",
@@ -55,7 +66,6 @@ nav = [
       "project/features/index.md",
       { "Planned" = [
         "project/features/drag-families-clusters.md",
-        "project/features/musician-pictures.md",
         "project/features/widths-tuned.md",
         "project/features/upgrade-test.md",
         "project/features/guides-checked.md",
@@ -66,6 +76,7 @@ nav = [
         "project/features/browse-search.md",
         "project/features/album-page.md",
         "project/features/connections.md",
+        "project/features/musician-pictures.md",
         "project/features/statistics.md",
       ] },
       { "Worklist and shelves" = [

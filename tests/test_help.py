@@ -116,6 +116,6 @@ def test_every_screen_links_to_its_part_of_the_guide(tmp_path, monkeypatch, site
     assert 'class="ss-help-link" href="/help/user/shelves/#layout"' in client.get("/layout/").text
     assert 'href="/help/user/albums-and-artists/#an-artists-page"' in client.get("/artists/1").text
     assert 'href="/help/user/settings/#settings"' in client.get("/settings/").text
-    assert 'class="ss-help-link" href="/help/user/#the-dashboard"' in client.get("/dashboard/").text
+    assert 'class="ss-help-link" href="/help/user/worklist/#the-dashboard"' in client.get("/dashboard/").text
     assert 'class="ss-help-link" href="/help/user/widths/#measure-your-shelves"' in client.get("/storage/measure").text
     assert 'href="/help/user/" class="ss-nav-help" target="sleeve-shelf-help"' in client.get("/dashboard/").text

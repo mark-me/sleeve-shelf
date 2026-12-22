@@ -1,3 +1,7 @@
+---
+icon: lucide/refresh-cw
+---
+
 # Discogs
 
 | Release | Status | Issue | Related |

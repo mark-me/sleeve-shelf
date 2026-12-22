@@ -1,3 +1,7 @@
+---
+icon: lucide/smartphone
+---
+
 # On a phone, installable, light and dark
 
 | Release | Status | Issue | Related |

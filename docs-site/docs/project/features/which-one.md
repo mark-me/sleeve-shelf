@@ -1,8 +1,12 @@
+---
+icon: lucide/scan-search
+---
+
 # Which one is this?
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.10.0](../changelog.md) | Released | — | [User guide](../../user/browsing.md) |
+| [v0.10.0](../changelog.md) | Released | — | [User guide](../../user/home.md) |
 
 ## Why
 
@@ -10,7 +14,7 @@ With a record in hand it is not always clear which album it is, or where it goes
 
 ## What you see
 
-The [user guide](../../user/browsing.md) describes it as its user meets it.
+The [user guide](../../user/home.md) describes it as its user meets it.
 
 ## Rules
 

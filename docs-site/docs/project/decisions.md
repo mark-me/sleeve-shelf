@@ -1,3 +1,7 @@
+---
+icon: lucide/scale
+---
+
 # Decisions
 
 The choices that shape Sleeve & Shelf, and why. Each says what it rules out: a change that does one of those things clashes with the decision. Such a change is not made quietly. Either it is dropped, or the decision is reconsidered first, here, with the reason it changed.

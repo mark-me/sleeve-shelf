@@ -1,3 +1,7 @@
+---
+icon: lucide/share-2
+---
+
 # Connections
 
 | Release | Status | Issue | Related |

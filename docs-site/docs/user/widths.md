@@ -1,3 +1,7 @@
+---
+icon: lucide/ruler
+---
+
 # Widths and measuring
 
 How full a shelf is comes from two figures: how wide the shelf is, and how wide the albums on it are.

@@ -54,7 +54,7 @@ class Section:
 # Looking up and finding something to play, then the upkeep of the collection (decided by Mark
 # 2026-11-07); a visitor sees only the first block.
 SECTIONS = (
-    Section("home", _("Home"), (Tab("home.index", _("Home"), ("home",), help="user/#home"),)),
+    Section("home", _("Home"), (Tab("home.index", _("Home"), ("home",), help="user/home/#home"),)),
     Section(
         "browse",
         _("Browse / Search"),
@@ -73,13 +73,13 @@ SECTIONS = (
         "worklist",
         _("Worklist"),
         (
-            Tab("dashboard.index", _("Dashboard"), ("dashboard",), help="user/#the-dashboard"),
+            Tab("dashboard.index", _("Dashboard"), ("dashboard",), help="user/worklist/#the-dashboard"),
             Tab(
                 "browse.unplaced",
                 _("Unplaced"),
                 ("browse.unplaced", "browse.place_all"),
                 "unplaced",
-                "user/browsing/#albums-without-a-place",
+                "user/worklist/#albums-without-a-place",
             ),
         ),
         block=MANAGE,

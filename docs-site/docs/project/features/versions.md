@@ -1,3 +1,7 @@
+---
+icon: lucide/git-branch
+---
+
 # Versions
 
 | Release | Status | Issue | Related |

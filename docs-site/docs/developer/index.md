@@ -1,3 +1,7 @@
+---
+icon: lucide/code-xml
+---
+
 # Developer guide
 
 Sleeve & Shelf is a single-user Flask app, written in Python, that keeps its data in plain JSON files read and written through DuckDB. This guide explains how the code is laid out and why, so a change lands in the right place.

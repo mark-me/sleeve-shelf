@@ -1,3 +1,7 @@
+---
+icon: lucide/refresh-cw
+---
+
 # Discogs
 
 The **Discogs sync** screen brings your collection in from [Discogs](https://www.discogs.com/) and keeps it up to date with **one button**, *Sync*. A round runs in the background, and the screen shows each of its steps as it goes: a turning ring for the step it is on, a tick for what is done, a bar for how far it is. You can leave the page; the round goes on, and pressing *Sync* again while it runs starts nothing new. What only you can decide shows afterwards under **Waiting for you**.

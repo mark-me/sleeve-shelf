@@ -1,3 +1,7 @@
+---
+icon: lucide/ruler
+---
+
 # Album widths
 
 | Release | Status | Issue | Related |

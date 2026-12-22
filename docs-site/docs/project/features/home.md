@@ -1,8 +1,12 @@
+---
+icon: lucide/house
+---
+
 # Home
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.10.0](../changelog.md) | Released | — | [User guide](../../user/index.md) |
+| [v0.10.0](../changelog.md) | Released | — | [User guide](../../user/home.md) |
 
 ## Why
 
@@ -10,7 +14,7 @@ Looking something up and finding something to play are another thing than keepin
 
 ## What you see
 
-The [user guide](../../user/index.md) describes it as its user meets it.
+The [user guide](../../user/home.md) describes it as its user meets it.
 
 ## Rules
 

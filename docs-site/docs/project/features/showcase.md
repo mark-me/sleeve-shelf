@@ -1,3 +1,7 @@
+---
+icon: lucide/gallery-horizontal
+---
+
 # Showcase
 
 | Release | Status | Issue | Related |

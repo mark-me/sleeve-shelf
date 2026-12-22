@@ -1,3 +1,7 @@
+---
+icon: lucide/history
+---
+
 # Changelog
 
 What changed for the user, per release. What is on the main branch but not released yet is under **🚧 Unreleased**.
@@ -7,6 +11,10 @@ What changed for the user, per release. What is on the main branch but not relea
 #### ✨ Added
 
 - **Connections**: around one artist, a musician shows their picture, framed as a diamond. The Discogs round stores the pictures of the musicians with those of the artists.
+
+#### 🔄 Changed
+
+- **The user guide** follows the menu of the app, in four parts (Start, Looking things up, Managing the collection, Keeping it running), with a page of their own for Home and the Worklist.
 
 #### 🩹 Fixed
 

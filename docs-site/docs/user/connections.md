@@ -1,3 +1,7 @@
+---
+icon: lucide/share-2
+---
+
 # Connections
 
 How the artists in your collection hang together. Visitors can look at the connections too.

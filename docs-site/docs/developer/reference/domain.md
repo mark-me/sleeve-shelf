@@ -1,3 +1,7 @@
+---
+icon: lucide/braces
+---
+
 # Domain
 
 The plain objects everything else works with: no storage or web knowledge. This page is generated from the docstrings.

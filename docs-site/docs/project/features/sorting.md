@@ -1,3 +1,7 @@
+---
+icon: lucide/arrow-down-a-z
+---
+
 # The sorting
 
 | Release | Status | Issue | Related |

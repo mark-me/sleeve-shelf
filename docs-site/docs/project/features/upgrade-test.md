@@ -1,3 +1,7 @@
+---
+icon: lucide/circle-arrow-up
+---
+
 # Upgrading without losing anything
 
 | Release | Status | Issue | Related |
