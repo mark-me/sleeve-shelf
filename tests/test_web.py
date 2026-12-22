@@ -65,6 +65,20 @@ def test_without_a_collection_everything_leads_to_the_wizard(client):
     assert client.get("/setup/upload").status_code == 200
 
 
+def test_before_a_collection_the_menu_offers_the_help_and_the_language(client):
+    workbook = {"workbook": (_workbook(LAYOUT), "layout.xlsx")}
+    for page in (client.get("/setup/"), client.get("/setup/upload"), client.post("/setup/upload", data=workbook)):
+        menu = page.text.split('id="main-nav"')[1].split("</nav>")[0]
+        # No screens, which would lead back here; the help opens at the first start.
+        assert 'class="ss-nav-icon"' in menu and "/browse" not in menu and "/dashboard/" not in menu
+        assert "/help/user/getting-started/#first-start" in menu
+        assert 'name="language" value="nl"' in menu
+
+    client.post("/setup/confirm")
+    menu = client.get("/setup/upload").text.split('id="main-nav"')[1].split("</nav>")[0]
+    assert "/browse" in menu and "/help/user/getting-started/#first-start" not in menu
+
+
 def test_upload_previews_before_loading(client):
     preview = client.post(
         "/setup/upload", data={"workbook": (_workbook(LAYOUT), "layout.xlsx")}

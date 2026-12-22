@@ -18,6 +18,8 @@ The [user guide](../../user/getting-started.md) describes it as its user meets i
 
 Two strictly linear flows: bringing a layout in, and setting up the sorting. Once a flow is completed, the screens it unlocks are freely navigable.
 
+Before there is a collection, the menu of the welcome, upload and preview pages holds no screens, as they would lead back to the wizard. It holds the help, which opens at the first start in the user guide, the choice of language, and the login when a password is set.
+
 ### First use
 
 1. **Welcome/intro** — offers two ways in: upload a layout workbook (the steps below), or **start without a workbook**. The second begins an empty collection and opens the Dashboard, whose "Towards a new layout" list then leads the way: enter the cabinets and shelves, take over the collection from Discogs, and generate a proposal (see Sorting setup). On an empty collection every screen opens, and the Dashboard marks taking over the collection and entering shelves as still to do
