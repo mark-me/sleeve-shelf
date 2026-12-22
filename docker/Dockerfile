@@ -32,7 +32,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 RUN .venv/bin/python -c "from sleeve_shelf.web.language import compile_catalogues; compile_catalogues()"
 
 
-# Docs stage: the documentation site, built with Zensical, which the app serves as its help.
+# Docs stage: the user guide alone, built with Zensical, which the app serves as its help. The
+# version the image is built as goes at the foot of each page (tests/test_help.py checks it).
 FROM python:3.13-slim-trixie AS docs
 
 COPY --from=uv /uv /usr/local/bin/uv
@@ -50,7 +51,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # The Reference pages are read from the docstrings in the source.
 COPY docs-site ./docs-site
 COPY src ./src
-RUN cd docs-site && uv run --no-sync python -m zensical build --strict
+ARG APP_VERSION=dev
+RUN cd docs-site && uv run --no-sync python build_help.py --strict --version "${APP_VERSION}" /app/help
 
 
 # Runtime stage: only Python, the virtual environment, and the built help.
@@ -81,7 +83,7 @@ RUN python -m pip uninstall --yes pip \
     && chown sleeve /data
 
 COPY --from=build /app/.venv /app/.venv
-COPY --from=docs /app/docs-site/site /app/help
+COPY --from=docs /app/help /app/help
 
 # The build fails here, not the container at its start, when the environment does not fit
 # this Python.

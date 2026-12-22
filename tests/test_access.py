@@ -67,7 +67,8 @@ def test_a_visitor_may_look_the_collection_up_and_nothing_more(app):
     for page in ("/", "/browse", "/browse?q=closing", "/albums/1", "/artists/1", "/statistics/"):
         assert visitor.get(page).status_code == 200, page
     # The help is the built site, or GitHub Pages where none is built — never the login.
-    help_page = visitor.get("/help/")
+    assert visitor.get("/help/").headers["Location"] == "/help/user/"
+    help_page = visitor.get("/help/user/")
     assert help_page.status_code == 200 or help_page.headers["Location"].startswith(ONLINE)
     # Every other screen asks for the login, and every change is refused.
     for page in ("/dashboard/", "/layout/", "/settings/", "/discogs/", "/unplaced", "/families/"):
