@@ -149,6 +149,43 @@ def test_unreadable_upload_is_reported_and_nothing_is_loaded(client):
     assert client.post("/setup/confirm").headers["Location"] == "/setup/upload"
 
 
+def test_a_workbook_without_the_layout_sheet_is_reported_in_the_language_of_the_page(client):
+    content = io.BytesIO()
+    workbook = Workbook()
+    workbook.active.title = "Blad1"
+    workbook.save(content)
+    content.seek(0)
+
+    response = client.post(
+        "/setup/upload",
+        data={"workbook": (content, "layout.xlsx")},
+        headers={"Accept-Language": "nl"},
+    )
+
+    assert response.status_code == 400
+    assert "De werkmap heeft geen blad “Kastindeling”." in response.text
+
+
+def test_the_columns_a_workbook_lacks_are_named(client):
+    content = io.BytesIO()
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "Kastindeling"
+    sheet.append(["Locatie", "Vak", "Artiest", "Titel"])
+    workbook.save(content)
+    content.seek(0)
+
+    english = client.post("/setup/upload", data={"workbook": (io.BytesIO(content.getvalue()), "layout.xlsx")})
+    dutch = client.post(
+        "/setup/upload",
+        data={"workbook": (content, "layout.xlsx")},
+        headers={"Accept-Language": "nl"},
+    )
+
+    assert "The sheet “Kastindeling” lacks the columns: Cluster, Era-band (artiest)." in english.text
+    assert "Het blad “Kastindeling” mist de kolommen: Cluster, Era-band (artiest)." in dutch.text
+
+
 def test_cross_site_posts_are_rejected(client):
     response = client.post("/setup/confirm", headers={"Sec-Fetch-Site": "cross-site"})
 

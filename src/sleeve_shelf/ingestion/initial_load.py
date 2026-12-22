@@ -31,6 +31,32 @@ SHELVES_COLUMNS = ("Locatie", "Vak")
 UNPLACED_COLUMNS = ("Cluster", "Artiest", "Titel")
 
 
+class MissingSheet(ValueError):
+    """The workbook lacks a sheet it needs.
+
+    Attributes:
+        sheet: The name of the sheet.
+    """
+
+    def __init__(self, sheet: str) -> None:
+        super().__init__(f"Sheet '{sheet}' is missing from the spreadsheet")
+        self.sheet = sheet
+
+
+class MissingColumns(ValueError):
+    """A sheet of the workbook lacks columns it needs.
+
+    Attributes:
+        sheet: The name of the sheet.
+        columns: The columns it lacks, in the order they are needed.
+    """
+
+    def __init__(self, sheet: str, columns: list[str]) -> None:
+        super().__init__(f"Sheet '{sheet}' is missing columns: {', '.join(columns)}")
+        self.sheet = sheet
+        self.columns = columns
+
+
 @dataclass(slots=True)
 class InitialLoad:
     """Everything one spreadsheet yields; a new upload replaces all of it.
@@ -70,12 +96,13 @@ def load_initial_layout(path: str | Path, cm_per_lp_unit: float | None = None) -
         What it holds.
 
     Raises:
-        ValueError: The workbook lacks a sheet or column it needs.
+        MissingSheet: The workbook lacks the sheet with the layout.
+        MissingColumns: A sheet lacks a column it needs.
     """
     workbook = load_workbook(path, read_only=True, data_only=True)
     try:
         if LAYOUT_SHEET not in workbook.sheetnames:
-            raise ValueError(f"Sheet '{LAYOUT_SHEET}' is missing from the spreadsheet")
+            raise MissingSheet(LAYOUT_SHEET)
         builder = _Builder(cm_per_lp_unit)
         if SHELVES_SHEET in workbook.sheetnames:
             for row in _rows(workbook[SHELVES_SHEET], SHELVES_COLUMNS):
@@ -96,7 +123,7 @@ def _rows(sheet, required: tuple[str, ...]):
     header = [_text(cell) for cell in next(rows, ())]
     missing = [name for name in required if name not in header]
     if missing:
-        raise ValueError(f"Sheet '{sheet.title}' is missing columns: {', '.join(missing)}")
+        raise MissingColumns(sheet.title, missing)
     for values in rows:
         row = dict(zip(header, values))
         if all(_text(row[name]) for name in required):

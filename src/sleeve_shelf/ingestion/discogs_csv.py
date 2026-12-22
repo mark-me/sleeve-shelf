@@ -10,6 +10,18 @@ from sleeve_shelf.ingestion.formats import parse_format
 REQUIRED_COLUMNS = ("Artist", "Title", "Format", "release_id")
 
 
+class MissingExportColumns(ValueError):
+    """The export lacks columns it needs.
+
+    Attributes:
+        columns: The columns it lacks, in the order they are needed.
+    """
+
+    def __init__(self, columns: list[str]) -> None:
+        super().__init__(f"The export is missing columns: {', '.join(columns)}")
+        self.columns = columns
+
+
 @dataclass(frozen=True, slots=True)
 class CollectionItem:
     """One release owned, vinyl or not: a row of the export or a release from the API.
@@ -49,13 +61,13 @@ def read_collection(
         One item per row.
 
     Raises:
-        ValueError: The file lacks a column it needs.
+        MissingExportColumns: The file lacks a column it needs.
     """
     with open(path, encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
         missing = [name for name in REQUIRED_COLUMNS if name not in (reader.fieldnames or ())]
         if missing:
-            raise ValueError(f"The export is missing columns: {', '.join(missing)}")
+            raise MissingExportColumns(missing)
         items = []
         for row in reader:
             if not (row["release_id"] or "").strip().isdigit():

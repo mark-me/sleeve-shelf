@@ -137,7 +137,17 @@ def test_a_file_that_is_no_export_is_refused(client):
     )
 
     assert response.status_code == 400
-    assert "missing columns" in response.text
+    assert "The export lacks the columns: Format, release_id." in response.text
+
+
+def test_the_columns_an_export_lacks_are_named_in_dutch(client):
+    response = client.post(
+        "/discogs/import",
+        data={"export": (io.BytesIO(b"Artist,Title\nx,y\n"), "wrong.csv")},
+        headers={"Accept-Language": "nl"},
+    )
+
+    assert "De export mist de kolommen: Format, release_id." in response.text
 
 
 def test_proposed_match_can_be_accepted(app, client):

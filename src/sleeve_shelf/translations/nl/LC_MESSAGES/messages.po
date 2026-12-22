@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-13 00:50+0100\n"
+"POT-Creation-Date: 2026-12-22 12:21+0100\n"
 "PO-Revision-Date: 2026-10-18 19:20+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -45,6 +45,11 @@ msgstr "Vink minstens twee clusters aan om samen te voegen."
 #: src/sleeve_shelf/web/clusters.py
 msgid "Only a cluster without artists, styles and rules can be removed."
 msgstr "Alleen een cluster zonder artiesten, stijlen en regels kan worden verwijderd."
+
+#: src/sleeve_shelf/web/discogs.py
+#, python-format
+msgid "The export lacks the columns: %(columns)s."
+msgstr "De export mist de kolommen: %(columns)s."
 
 #: src/sleeve_shelf/web/discogs.py
 msgid "This file could not be read as a Discogs CSV export."
@@ -283,6 +288,16 @@ msgstr "De twee nieuwe wachtwoorden verschillen."
 #, python-format
 msgid "A password has at least %(num)d characters."
 msgstr "Een wachtwoord heeft minstens %(num)d tekens."
+
+#: src/sleeve_shelf/web/setup.py
+#, python-format
+msgid "The workbook has no sheet “%(sheet)s”."
+msgstr "De werkmap heeft geen blad “%(sheet)s”."
+
+#: src/sleeve_shelf/web/setup.py
+#, python-format
+msgid "The sheet “%(sheet)s” lacks the columns: %(columns)s."
+msgstr "Het blad “%(sheet)s” mist de kolommen: %(columns)s."
 
 #: src/sleeve_shelf/web/setup.py
 msgid "This file could not be read as an Excel workbook (.xlsx)."
