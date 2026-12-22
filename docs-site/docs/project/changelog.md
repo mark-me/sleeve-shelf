@@ -13,6 +13,7 @@ What changed for the user, per release, the newest first. What is on the main br
 - **The image**: `latest` is the newest release, no longer the newest code on the main branch, and the tag `main` is no longer updated. Each release also gets the tag of its version without the patch number, such as `0.12`, which then follows the fixes of that version
 - **The image**: `latest` and the tag such as `0.12` are built again every Monday from the newest release, so they get the security fixes of Debian, the image's base, between releases. A tag such as `0.12.0` stays the image it was released as
 - **Help**: the help in the app is the user guide alone, and the foot of each page says which version of the app it belongs to. The developer guide and the project pages are on [the documentation site](https://mark-me.github.io/sleeve-shelf/)
+- **App icon**: the record has a red label, so it stands out from the orange sleeve, also in a browser tab. A phone with the app on its home screen can show the old icon for a while
 
 ## 📦 v0.12.0 {#v0120}
 
