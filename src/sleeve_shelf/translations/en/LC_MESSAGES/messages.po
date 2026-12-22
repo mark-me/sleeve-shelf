@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 13:08+0100\n"
+"POT-Creation-Date: 2026-12-22 13:46+0100\n"
 "PO-Revision-Date: 2026-10-08 23:54+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -191,11 +191,13 @@ msgstr ""
 #: src/sleeve_shelf/web/templates/artists/edit.html
 #: src/sleeve_shelf/web/templates/artists/index.html
 #: src/sleeve_shelf/web/templates/clusters/index.html
+#: src/sleeve_shelf/web/templates/layout/index.html
 msgid "Artists"
 msgstr ""
 
 #: src/sleeve_shelf/web/navigation.py
 #: src/sleeve_shelf/web/templates/families/index.html
+#: src/sleeve_shelf/web/templates/layout/index.html
 msgid "Families"
 msgstr ""
 
@@ -203,6 +205,7 @@ msgstr ""
 #: src/sleeve_shelf/web/templates/clusters/edit.html
 #: src/sleeve_shelf/web/templates/clusters/index.html
 #: src/sleeve_shelf/web/templates/connections/index.html
+#: src/sleeve_shelf/web/templates/layout/index.html
 #: src/sleeve_shelf/web/templates/moving/index.html
 msgid "Clusters"
 msgstr ""
@@ -1179,6 +1182,7 @@ msgstr ""
 #: src/sleeve_shelf/web/templates/artists/edit.html
 #: src/sleeve_shelf/web/templates/artists/index.html
 #: src/sleeve_shelf/web/templates/clusters/index.html
+#: src/sleeve_shelf/web/templates/layout/index.html
 #: src/sleeve_shelf/web/templates/storage/index.html
 msgid "Albums"
 msgstr ""
@@ -2694,9 +2698,22 @@ msgid "%(cluster)s · %(albums)s albums on %(shelves)s shelves"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/layout/index.html
-#, python-format
-msgid "Split %(artist)s into single albums"
+msgid "No cluster"
 msgstr ""
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+#, python-format
+msgid "%(name)s · %(num)s album"
+msgid_plural "%(name)s · %(num)s albums"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+#, python-format
+msgid "%(num)s of them on this shelf"
+msgid_plural "%(num)s of them on this shelf"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/sleeve_shelf/web/templates/layout/index.html
 #, python-format
@@ -2708,11 +2725,24 @@ msgid "Move to another shelf"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/layout/index.html
-msgid "Drag artists between and within shelves."
+#, python-format
+msgid "Split %(artist)s into single albums"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "Drag a block where you want it: what stands behind it moves on along the shelves of all cabinets."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "Drag albums or artists between and within shelves."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/layout/index.html
 msgid "How does this work?"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "In the proposal you can also drag a whole family or cluster: a block of it takes all of it along, wherever the rest stands. What runs off the last shelf is left without a place, under Not on a shelf."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/layout/index.html
@@ -2735,6 +2765,14 @@ msgstr ""
 #: src/sleeve_shelf/web/templates/layout/index.html
 #: src/sleeve_shelf/web/templates/moving/index.html
 msgid "The proposal"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "What to drag"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "Drag:"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/layout/index.html
@@ -2807,6 +2845,14 @@ msgid "Moved."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/layout/index.html
+msgid "Keep this order of the clusters"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "Move the location rule along?"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/layout/index.html
 msgid "it stands here"
 msgstr ""
 
@@ -2835,6 +2881,34 @@ msgstr ""
 #: src/sleeve_shelf/web/templates/layout/index.html
 #, python-format
 msgid "%(albums)s albums · %(filled)s cm"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "Moved. 1 album ran off the last shelf and is left without a place."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+#, python-format
+msgid "Moved. %(num)s albums ran off the last shelf and are left without a place."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+msgid "The clusters keep this order from now on."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+#, python-format
+msgid "A location rule binds this to %(from)s. Should the rule move to %(to)s?"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+#, python-format
+msgid "Yes, bind it to %(to)s"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/layout/index.html
+#, python-format
+msgid "No, keep the rule: the next proposal puts it back in %(from)s"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/login/page.html

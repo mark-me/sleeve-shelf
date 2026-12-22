@@ -4,6 +4,18 @@
 {% from "_cover.html" import cover %}
 {% macro block_list(blocks) %}
 {% for block in blocks %}
+{% if block.group is defined %}
+{# A family or cluster: wherever this part of it stands, dragging it takes all of it along. #}
+{% set name = block.name or (_('No cluster') if block.group == 'cluster-none' else block.artist) %}
+<li class="ss-block ss-block-group" data-albums="{{ block.albums | map(attribute='album_id') | join(',') }}" data-artist="{{ block.artist_id }}"
+    data-whole="{{ block.whole | join(',') }}"{% if block.rule %} data-rule="{{ block.rule }}"{% endif %}
+    title="{{ ngettext('%(name)s · %(num)s album', '%(name)s · %(num)s albums', block.whole | length, name=name) }}{% if block.whole | length > block.albums | length %}&#10;{{ ngettext('%(num)s of them on this shelf', '%(num)s of them on this shelf', block.albums | length) }}{% endif %}">
+  {{ cover(block.albums[0].cover_url, block.albums[0].cover_url, 28) }}
+  <span class="ss-block-name">{{ name }}</span>
+  <span class="ss-block-count">{{ block.whole | length }}</span>
+  <button class="ss-block-send" type="button" data-send aria-label="{{ _('Move %(artist)s to another shelf', artist=name) }}" title="{{ _('Move to another shelf') }}">&#8942;</button>
+</li>
+{% else %}
 <li class="ss-block" data-albums="{{ block.albums | map(attribute='album_id') | join(',') }}" data-artist="{{ block.artist_id }}"
     title="{{ [block.cluster, block.era_band] | select | join(' · ') }}&#10;{% for album in block.albums %}{{ album.title }}{% if album.year %} ({{ album.year }}){% endif %}&#10;{% endfor %}">
   {{ cover(block.albums[0].cover_url, block.albums[0].cover_url, 28) }}
@@ -19,27 +31,36 @@
   {% endif %}
   <button class="ss-block-send" type="button" data-send aria-label="{{ _('Move %(artist)s to another shelf', artist=block.artist) }}" title="{{ _('Move to another shelf') }}">&#8942;</button>
 </li>
+{% endif %}
 {% endfor %}
 {% endmacro %}
 
 {% block content %}
-<div class="ss-page" id="layout" data-move-url="{{ url_for('layout.move', layout=layout) }}" data-send-url="{{ url_for('layout.send', layout=layout) }}" data-glance-url="{{ url_for('layout.glance', layout=layout) }}" data-room="{{ room }}">
+<div class="ss-page" id="layout" data-move-url="{{ url_for('layout.move', layout=layout) }}"{% if layout %} data-drag-url="{{ url_for('layout.drag', layout=layout) }}" data-put-back-url="{{ url_for('layout.put_back_drag', layout=layout) }}" data-cluster-order-url="{{ url_for('layout.cluster_order', layout=layout) }}"{% endif %} data-level="{{ level }}" data-send-url="{{ url_for('layout.send', layout=layout) }}" data-glance-url="{{ url_for('layout.glance', layout=layout) }}" data-room="{{ room }}">
   <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
     <div>
       <h1>{{ _('Layout') }}</h1>
-      <p class="ss-muted mb-0 mt-1">{{ _('Drag artists between and within shelves.') }}</p>
+      <p class="ss-muted mb-0 mt-1">{% if layout %}{{ _('Drag a block where you want it: what stands behind it moves on along the shelves of all cabinets.') }}{% else %}{{ _('Drag albums or artists between and within shelves.') }}{% endif %}</p>
       <details class="ss-help mt-1">
         <summary>{{ _('How does this work?') }}</summary>
-        <p class="ss-muted mb-0 mt-1">{{ _('On a phone, hold a block a moment until it lifts, then drag it; a quick swipe scrolls the page.') }} {{ _('A number is how many albums a block holds; click it to split the block into single albums. An artist’s name opens the artist.') }} {{ _('For a shelf far away, use the ⋮ on a block (or right-click it) and pick the shelf: the block goes to the end of it and the page jumps there, where you drag it to its exact spot.') }}</p>
+        <p class="ss-muted mb-0 mt-1">{% if layout %}{{ _('In the proposal you can also drag a whole family or cluster: a block of it takes all of it along, wherever the rest stands. What runs off the last shelf is left without a place, under Not on a shelf.') }} {% endif %}{{ _('On a phone, hold a block a moment until it lifts, then drag it; a quick swipe scrolls the page.') }} {{ _('A number is how many albums a block holds; click it to split the block into single albums. An artist’s name opens the artist.') }} {{ _('For a shelf far away, use the ⋮ on a block (or right-click it) and pick the shelf: the block goes to the end of it and the page jumps there, where you drag it to its exact spot.') }}</p>
       </details>
     </div>
     {% if has_proposal %}
     <div class="d-flex gap-2">
-      <a class="ss-button {{ 'ss-button-primary' if not layout }}" href="{{ url_for('layout.index', room=room or none) }}">{{ _('My shelves') }}</a>
-      <a class="ss-button {{ 'ss-button-primary' if layout }}" href="{{ url_for('layout.index', layout='proposal', room=room or none) }}">{{ _('The proposal') }}</a>
+      <a class="ss-button {{ 'ss-button-primary' if not layout }}" href="{{ url_for('layout.index', room=room or none, level=level_arg if level in ('album', 'artist') else none) }}">{{ _('My shelves') }}</a>
+      <a class="ss-button {{ 'ss-button-primary' if layout }}" href="{{ url_for('layout.index', layout='proposal', room=room or none, level=level_arg) }}">{{ _('The proposal') }}</a>
     </div>
     {% endif %}
   </div>
+
+  {% set level_names = {'album': _('Albums'), 'artist': _('Artists'), 'family': _('Families'), 'cluster': _('Clusters')} %}
+  <nav class="ss-levels mt-3" aria-label="{{ _('What to drag') }}">
+    <span class="ss-muted small">{{ _('Drag:') }}</span>
+    {% for each in levels %}
+    <a class="ss-button ss-button-small {{ 'ss-button-primary' if each == level }}" href="{{ url_for('layout.index', layout=layout, room=room or none, level=none if each == 'artist' else each) }}" {% if each == level %}aria-current="true"{% endif %}>{{ level_names[each] }}</a>
+    {% endfor %}
+  </nav>
 
   <details class="ss-glance mt-3" id="layout-glance" open>
     <summary>{{ _('All cabinets at a glance') }}</summary>
@@ -56,7 +77,7 @@
   {% if rooms %}
   <nav class="ss-tabs mt-4" aria-label="{{ _('Rooms') }}">
     {% for name in rooms %}
-    <a class="ss-tab {{ 'active' if name == room }}" href="{{ url_for('layout.index', layout=layout, room=name) }}" {% if name == room %}aria-current="page"{% endif %}>{{ name or _('No room set') }}</a>
+    <a class="ss-tab {{ 'active' if name == room }}" href="{{ url_for('layout.index', layout=layout, room=name, level=level_arg) }}" {% if name == room %}aria-current="page"{% endif %}>{{ name or _('No room set') }}</a>
     {% endfor %}
   </nav>
   {% endif %}
@@ -64,6 +85,7 @@
   {# A long page on a phone: a cabinet further down, or in another room, is one choice away. #}
   <form class="ss-jump mt-3" method="get" action="{{ url_for('layout.go') }}">
     {% if layout %}<input type="hidden" name="layout" value="{{ layout }}">{% endif %}
+    {% if level_arg %}<input type="hidden" name="level" value="{{ level_arg }}">{% endif %}
     <input type="hidden" name="room" value="{{ room }}">
     <label for="jump" class="visually-hidden">{{ _('Go to cabinet') }}</label>
     <select id="jump" name="to" class="ss-shelf-select" data-submit-on-change>
@@ -135,7 +157,7 @@
         <div class="ss-group">{{ entry.cabinet.name }}{% if entry.room and rooms %} &middot; {{ entry.room }}{% endif %}</div>
         {% for row in entry.shelves %}
         <button class="ss-row ss-send-option" type="button" data-send-to="{{ row.shelf.id }}"
-                data-url="{{ url_for('layout.index', layout=layout, room=entry.room or none) }}"
+                data-url="{{ url_for('layout.index', layout=layout, room=entry.room or none, level=level_arg) }}"
                 data-width="{{ row.shelf.width_cm if row.shelf.width_cm is not none else '' }}">
           <span class="ss-row-artist">{{ row.shelf.name }}</span>
           <span class="ss-row-place" data-albums="{{ row.albums }}" data-filled="{{ '%.1f' | format(row.filled_cm) }}"></span>
@@ -152,9 +174,31 @@
 </div>
 
 <div id="layout-undo" class="ss-undo" role="status" hidden>
-  <span>{{ _('Moved.') }}</span>
-  <button class="ss-button ss-button-small" type="button">{{ _('Undo') }}</button>
+  <span data-undo-text>{{ _('Moved.') }}</span>
+  <button class="ss-button ss-button-small" type="button" data-undo>{{ _('Undo') }}</button>
+  <button class="ss-button ss-button-small" type="button" data-cluster-order hidden>{{ _('Keep this order of the clusters') }}</button>
 </div>
+
+{% if layout %}
+{# A family or cluster dragged out of the cabinet its location rule binds it to. #}
+<div class="modal fade" id="rule-move" tabindex="-1" aria-labelledby="rule-move-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="rule-move-title">{{ _('Move the location rule along?') }}</h2>
+        <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="{{ _('Close') }}"></button>
+      </div>
+      <div class="modal-body">
+        <p data-rule-question></p>
+        <div class="d-flex flex-column gap-2">
+          <button class="ss-button ss-button-primary" type="button" data-rule-moves="1"></button>
+          <button class="ss-button" type="button" data-rule-moves="0"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
 <script nonce="{{ csp_nonce() }}">
   window.layoutText = {
     current: {{ _('it stands here') | tojson }},
@@ -162,7 +206,14 @@
     sendOne: {{ _('%(artist)s · %(title)s', artist='__artist__', title='__title__') | tojson }},
     fill: {{ _('%(albums)s albums · %(filled)s of %(width)s cm', albums='__albums__', filled='__filled__', width='__width__') | tojson }},
     fillEstimated: {{ _('%(albums)s albums · %(filled)s of ≈ %(width)s cm', albums='__albums__', filled='__filled__', width='__width__') | tojson }},
-    fillNoWidth: {{ _('%(albums)s albums · %(filled)s cm', albums='__albums__', filled='__filled__') | tojson }}
+    fillNoWidth: {{ _('%(albums)s albums · %(filled)s cm', albums='__albums__', filled='__filled__') | tojson }},
+    moved: {{ _('Moved.') | tojson }},
+    ranOffOne: {{ _('Moved. 1 album ran off the last shelf and is left without a place.') | tojson }},
+    ranOff: {{ _('Moved. %(num)s albums ran off the last shelf and are left without a place.', num='__num__') | tojson }},
+    orderKept: {{ _('The clusters keep this order from now on.') | tojson }},
+    ruleQuestion: {{ _('A location rule binds this to %(from)s. Should the rule move to %(to)s?', from='__from__', to='__to__') | tojson }},
+    ruleMoves: {{ _('Yes, bind it to %(to)s', to='__to__') | tojson }},
+    ruleStays: {{ _('No, keep the rule: the next proposal puts it back in %(from)s', from='__from__') | tojson }}
   };
 </script>
 <script src="{{ url_for('static', filename='vendor/Sortable.min.js') }}"></script>

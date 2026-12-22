@@ -529,6 +529,13 @@ a.ss-block-title:hover { color: var(--ss-accent) !important; }
   line-height: 1;
   cursor: pointer;
 }
+/* A part of a family or cluster: dragging it takes the whole along. */
+.ss-block-group { border-width: 2px; border-style: double; }
+span.ss-block-count { text-align: center; }
+
+/* The level to drag at, above Layout. */
+.ss-levels { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
 .ss-block-send:hover, .ss-block-send:focus-visible { background: var(--ss-chip); color: var(--ss-chip-text); }
 .ss-block-moved { border-color: var(--ss-accent); box-shadow: 0 0 0 3px var(--ss-accent); transition: box-shadow 0.4s; }
 .ss-send { background: var(--ss-surface); color: var(--ss-text); }
@@ -720,10 +727,11 @@ a.ss-row-place { display: inline-flex; align-items: center; justify-content: fle
 /* After a move on Layout: the way back, within reach wherever the page is scrolled to. */
 .ss-undo {
   position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 1040;
-  display: flex; align-items: center; gap: 14px; padding: 10px 16px; white-space: nowrap;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 16px;
+  width: max-content; max-width: calc(100vw - 24px);
   background: var(--ss-surface); border: 1px solid var(--ss-border); border-radius: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
 }
-.ss-undo[hidden] { display: none; }
+.ss-undo[hidden], .ss-undo [hidden] { display: none; }
 
 /* On along the shelves from an album's page. */
 .ss-album-walk { display: flex; justify-content: space-between; gap: 16px; font-size: 0.85rem; }

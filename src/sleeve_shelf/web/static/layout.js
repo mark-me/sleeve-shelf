@@ -141,25 +141,113 @@
 
   function offerUndo(shelves) {
     refreshGlance();
-    undoing = shelves;
+    undoing = { url: root.dataset.moveUrl, body: { shelves: shelves } };
+    undoBar.querySelector("[data-undo-text]").textContent = text.moved;
+    undoBar.querySelector("[data-cluster-order]").hidden = true;
     undoBar.hidden = false;
   }
 
-  undoBar.querySelector("button").addEventListener("click", async function () {
+  function showError() {
+    document.getElementById("layout-error").classList.remove("d-none");
+    window.scrollTo({ top: 0 });
+  }
+
+  async function post(url, body) {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!response.ok) throw new Error(response.status);
+    return response.json();
+  }
+
+  undoBar.querySelector("[data-undo]").addEventListener("click", async function () {
     undoBar.hidden = true;
+    sessionStorage.removeItem(DRAGGED);
     try {
-      const response = await fetch(root.dataset.moveUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ shelves: undoing }),
-      });
-      if (!response.ok) throw new Error(response.status);
+      await post(undoing.url, undoing.body);
       window.location.reload();
     } catch (error) {
-      document.getElementById("layout-error").classList.remove("d-none");
-      window.scrollTo({ top: 0 });
+      showError();
     }
   });
+
+  // In the proposal a drag moves what stands behind along all cabinets, so the page is loaded
+  // anew after it; the way back is kept for that one load, and offered there.
+  const DRAGGED = "layout-dragged";
+  const ruleDialog = document.getElementById("rule-move");
+
+  function askRule(question) {
+    return new Promise(function (resolve) {
+      const modal = bootstrap.Modal.getOrCreateInstance(ruleDialog);
+      let answer = null;
+      ruleDialog.querySelector("[data-rule-question]").textContent = text.ruleQuestion
+        .replace("__from__", question.from).replace("__to__", question.to);
+      ruleDialog.querySelector('[data-rule-moves="1"]').textContent = text.ruleMoves.replace("__to__", question.to);
+      ruleDialog.querySelector('[data-rule-moves="0"]').textContent = text.ruleStays.replace("__from__", question.from);
+      ruleDialog.querySelectorAll("[data-rule-moves]").forEach(function (button) {
+        button.onclick = function () {
+          answer = button.dataset.ruleMoves === "1";
+          modal.hide();
+        };
+      });
+      ruleDialog.addEventListener("hidden.bs.modal", function () { resolve(answer); }, { once: true });
+      modal.show();
+    });
+  }
+
+  // Drag in the proposal: {albums, shelf, following, rule}; then the page anew, at address `to`.
+  async function dragInProposal(body, to) {
+    try {
+      let result = await post(root.dataset.dragUrl, body);
+      if (result.ask) {
+        const moves = await askRule(result.ask);
+        // Closed without an answer: nothing was moved, and the page shows it as it was.
+        if (moves === null) return window.location.reload();
+        result = await post(root.dataset.dragUrl, Object.assign({}, body, { rule_moves: moves }));
+      }
+      sessionStorage.setItem(DRAGGED, JSON.stringify({
+        undo: result.undo,
+        leftOut: result.left_out,
+        clusters: root.dataset.level === "cluster",
+      }));
+      if (to) window.history.replaceState(null, "", to);
+      window.location.reload();
+    } catch (error) {
+      showError();
+    }
+  }
+
+  const dragged = JSON.parse(sessionStorage.getItem(DRAGGED) || "null");
+  sessionStorage.removeItem(DRAGGED);
+  if (dragged && root.dataset.dragUrl) {
+    undoing = {
+      url: root.dataset.putBackUrl,
+      body: { shelves: dragged.undo.shelves, off_shelf: dragged.undo.off_shelf, rule: dragged.undo.rule },
+    };
+    undoBar.querySelector("[data-undo-text]").textContent = dragged.leftOut === 1
+      ? text.ranOffOne
+      : dragged.leftOut > 1 ? text.ranOff.replace("__num__", dragged.leftOut) : text.moved;
+    undoBar.querySelector("[data-cluster-order]").hidden = !dragged.clusters;
+    undoBar.hidden = false;
+  }
+
+  undoBar.querySelector("[data-cluster-order]").addEventListener("click", async function () {
+    const button = this;
+    try {
+      await post(root.dataset.clusterOrderUrl, {});
+      button.hidden = true;
+      undoBar.querySelector("[data-undo-text]").textContent = text.orderKept;
+    } catch (error) {
+      showError();
+    }
+  });
+
+  // What a block drags: a family's or cluster's whole, or its own albums.
+  function draggedIds(block) {
+    return (block.dataset.whole || block.dataset.albums).split(",").filter(Boolean).map(Number);
+  }
 
   async function save(lists) {
     const shelves = {};
@@ -181,8 +269,7 @@
       offerUndo(result.undo);
     } catch (error) {
       // What is on screen no longer matches what is stored; say so rather than pretend.
-      document.getElementById("layout-error").classList.remove("d-none");
-      window.scrollTo({ top: 0 });
+      showError();
     }
   }
 
@@ -213,6 +300,20 @@
       },
       onEnd: function (event) {
         if (event.from === event.to && event.oldIndex === event.newIndex) return;
+        if (root.dataset.dragUrl) {
+          const block = event.item;
+          const after = [];
+          for (let next = block.nextElementSibling; next; next = next.nextElementSibling) {
+            after.push(...next.dataset.albums.split(",").filter(Boolean).map(Number));
+          }
+          dragInProposal({
+            albums: draggedIds(block),
+            shelf: Number(event.to.dataset.list),
+            following: after,
+            rule: block.dataset.rule || null,
+          });
+          return;
+        }
         save(event.from === event.to ? [event.to] : [event.from, event.to]);
       },
     });
@@ -251,7 +352,7 @@
 
   function openSend(block) {
     sending = block;
-    const ids = block.dataset.albums.split(",");
+    const ids = draggedIds(block);
     const artist = block.querySelector(".ss-block-name").textContent;
     const title = block.querySelector(".ss-block-title");
     document.getElementById("send-what").textContent = title
@@ -261,7 +362,10 @@
     const more = document.getElementById("send-more");
     if (more) {
       const base = more.dataset.moveUrl;
-      const chosen = ids.length === 1 || !block.dataset.artist ? "kind=album&id=" + ids[0] : "kind=artist&id=" + block.dataset.artist;
+      const rule = /^(alias_group|cluster):(\d+)$/.exec(block.dataset.rule || "");
+      const chosen = rule
+        ? "kind=" + (rule[1] === "cluster" ? "cluster" : "family") + "&id=" + rule[2]
+        : ids.length === 1 || !block.dataset.artist ? "kind=album&id=" + ids[0] : "kind=artist&id=" + block.dataset.artist;
       more.href = base + (base.includes("?") ? "&" : "?") + chosen;
     }
     const here = block.closest(".ss-blocks").dataset.list;
@@ -291,7 +395,16 @@
     const option = event.target.closest(".ss-send-option");
     if (!option || !sending) return;
     const block = sending;
-    const ids = block.dataset.albums.split(",").map(Number);
+    const ids = draggedIds(block);
+    if (root.dataset.dragUrl) {
+      // In the proposal the rest moves on: the page is loaded anew, at the shelf it went to.
+      bootstrap.Modal.getOrCreateInstance(dialog).hide();
+      dragInProposal(
+        { albums: ids, shelf: Number(option.dataset.sendTo), following: [], rule: block.dataset.rule || null },
+        option.dataset.sendTo === "0" ? "#tray" : (option.dataset.url || "") + "#album-" + ids[0],
+      );
+      return;
+    }
     try {
       const response = await fetch(root.dataset.sendUrl, {
         method: "POST",
@@ -319,8 +432,7 @@
       dialog.addEventListener("hidden.bs.modal", function () { highlight(block); }, { once: true });
     } catch (error) {
       bootstrap.Modal.getOrCreateInstance(dialog).hide();
-      document.getElementById("layout-error").classList.remove("d-none");
-      window.scrollTo({ top: 0 });
+      showError();
     }
   });
 

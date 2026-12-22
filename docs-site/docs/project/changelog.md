@@ -10,6 +10,7 @@ What changed for the user, per release. What is on the main branch but not relea
 
 #### ✨ Added
 
+- **Layout**: a switch sets what to drag: albums or artists on your shelves, and in the proposal also whole families and clusters. In the proposal, what stands behind a dragged block moves on along all cabinets; what runs off the last shelf is left without a place, and Layout says how many. Dragging a family or cluster out of the cabinet its rule binds it to asks whether the rule moves along. Undo puts all of it back, and after dragging a cluster its new order can be kept for good.
 - **Connections**: around one artist, a musician shows their picture, framed as a diamond. The Discogs round stores the pictures of the musicians with those of the artists.
 
 #### 🔄 Changed

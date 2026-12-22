@@ -20,6 +20,8 @@ At the top of Layout, **All cabinets at a glance** shows every cabinet with its 
 
 Drag a block to another spot on the same shelf, or to another shelf. Every move is saved at once; a bar then offers **Undo** for that move. A version of the layout from before you started is kept.
 
+**Drag:** above the overview sets what a block holds: **Albums**, each album a block of its own, or **Artists**, the neighbouring albums of one artist together. On your shelves those are the two; in the proposal you can also drag whole **Families** and **Clusters**, and what stands behind moves on along all cabinets (see [Dragging in the proposal](proposal.md#dragging-in-the-proposal)).
+
 On a phone, **hold a block for a moment** until it lifts, then drag it. A quick swipe that starts on a block scrolls the page instead, so you don't move albums by accident.
 
 For a shelf far away, use the ⋮ on a block (or right-click it) and pick the shelf from the list: the block goes to the end of that shelf, and the page jumps there so you can drag it to its exact spot. **More ways to move…** in the same list opens the [Move](#move) screen.
