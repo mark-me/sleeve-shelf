@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 12:21+0100\n"
+"POT-Creation-Date: 2026-12-22 13:08+0100\n"
 "PO-Revision-Date: 2026-10-08 23:54+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -3714,6 +3714,33 @@ msgstr ""
 #: src/sleeve_shelf/web/templates/setup/preview.html
 msgid "Loading this workbook only changes where your albums stand. Albums, Discogs links, styles and families are kept; albums the workbook does not list become unplaced, and new ones are added."
 msgstr ""
+
+#: src/sleeve_shelf/web/templates/setup/preview.html
+msgid "Every album on a shelf keeps a place, and no album is added."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/setup/preview.html
+#, python-format
+msgid "%(num)d album loses its place"
+msgid_plural "%(num)d albums lose their place"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/sleeve_shelf/web/templates/setup/preview.html
+msgid "they stay in the collection, under Unplaced"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/setup/preview.html
+#, python-format
+msgid "now on %(place)s"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/setup/preview.html
+#, python-format
+msgid "%(num)d album is added"
+msgid_plural "%(num)d albums are added"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/sleeve_shelf/web/templates/setup/preview.html
 msgid "Load this layout"

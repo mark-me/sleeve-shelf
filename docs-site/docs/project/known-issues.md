@@ -6,11 +6,11 @@ icon: lucide/bug
 
 Problems found and not fixed yet. **Decision** in the Issue column marks one that waits for the owner's choice. A choice made without asking stays here until the owner has looked at it. A fixed issue leaves this page.
 
-## Screens
+## Command line
 
 | Issue | Risk | Impact | More |
 | ----- | ---- | ------ | ---- |
-| With a collection loaded, the workbook's preview says only in general that albums it does not list become unplaced and new ones are added, not how many or which | Low | Loading a workbook can take many albums off the shelves without the number shown first; they stay in the collection, and the layout before loading is kept as a version | [#104](https://github.com/mark-me/sleeve-shelf/issues/104) |
+| The `load` command loads a workbook over a collection at once, saying only how many albums and shelves it holds, not which albums lost their place or were added, as the preview in the browser does | Low | The owner loads by the command line on the work laptop; albums can leave the shelves unnamed there. They stay in the collection, and the layout before is kept as a version | [#112](https://github.com/mark-me/sleeve-shelf/issues/112) |
 
 ## Discogs
 

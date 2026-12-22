@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 12:21+0100\n"
+"POT-Creation-Date: 2026-12-22 13:08+0100\n"
 "PO-Revision-Date: 2026-10-18 19:20+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -3714,6 +3714,33 @@ msgstr "albums zonder plek"
 #: src/sleeve_shelf/web/templates/setup/preview.html
 msgid "Loading this workbook only changes where your albums stand. Albums, Discogs links, styles and families are kept; albums the workbook does not list become unplaced, and new ones are added."
 msgstr "Deze werkmap laden verandert alleen waar je albums staan. Albums, Discogs-koppelingen, stijlen en families blijven; albums die de werkmap niet noemt, komen zonder plek, en nieuwe worden toegevoegd."
+
+#: src/sleeve_shelf/web/templates/setup/preview.html
+msgid "Every album on a shelf keeps a place, and no album is added."
+msgstr "Elk album op een plank houdt een plek, en er komt geen album bij."
+
+#: src/sleeve_shelf/web/templates/setup/preview.html
+#, python-format
+msgid "%(num)d album loses its place"
+msgid_plural "%(num)d albums lose their place"
+msgstr[0] "%(num)d album verliest zijn plek"
+msgstr[1] "%(num)d albums verliezen hun plek"
+
+#: src/sleeve_shelf/web/templates/setup/preview.html
+msgid "they stay in the collection, under Unplaced"
+msgstr "ze blijven in de collectie, onder Zonder plek"
+
+#: src/sleeve_shelf/web/templates/setup/preview.html
+#, python-format
+msgid "now on %(place)s"
+msgstr "nu in %(place)s"
+
+#: src/sleeve_shelf/web/templates/setup/preview.html
+#, python-format
+msgid "%(num)d album is added"
+msgid_plural "%(num)d albums are added"
+msgstr[0] "%(num)d album komt erbij"
+msgstr[1] "%(num)d albums komen erbij"
 
 #: src/sleeve_shelf/web/templates/setup/preview.html
 msgid "Load this layout"

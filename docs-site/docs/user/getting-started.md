@@ -47,6 +47,8 @@ On the first visit the app offers two ways in. Until one is taken, the menu hold
 
 **You start from your Discogs collection.** Without a workbook you enter your cabinets and shelves yourself, bring in your collection from Discogs, and let the app propose a layout. The Dashboard lists the steps in order.
 
+Loading a workbook again later — **Import workbook** on the Discogs screen — changes only where your albums stand. Its preview first names the albums that would lose their place, with where each stands now, and the albums that would be added.
+
 !!! tip "When the browser can't upload"
     Some managed computers block file uploads in the browser. Load the workbook from the command line instead; the running app picks it up straight away:
 

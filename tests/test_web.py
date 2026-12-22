@@ -153,6 +153,36 @@ def test_a_new_upload_only_changes_the_layout(client):
     assert 'value="Stuart Staples"' in families and "/families/members/1/remove" in families
 
 
+def test_the_preview_over_a_collection_names_what_loses_its_place_and_what_is_added(client, tmp_path):
+    _load(client)
+    before = {path.name: path.read_bytes() for path in (tmp_path / "data").glob("*.json")}
+    # Curtains left out, Kind Of Blue moved to the sheet of albums without a place, and one new.
+    layout = [LAYOUT[0], ["Kast", "b", "Jazz", "voor 1960", "Miles Davis", "Sketches Of Spain", 1960]]
+    unplaced = [["Jazz", "Miles Davis", "Kind Of Blue"]]
+
+    preview = client.post("/setup/upload", data={"workbook": (_workbook(layout, unplaced), "layout.xlsx")}).text
+
+    assert "2 albums lose their place" in preview and "1 album is added" in preview
+    losing = preview.split('id="losing-place"')[1].split("</details>")[0]
+    # In the order the shelves are walked, with where each stands now.
+    assert losing.index("Tindersticks — Curtains") < losing.index("Miles Davis — Kind Of Blue")
+    assert "now on Kast · a" in losing and "now on Kast · b" in losing
+    assert "Miles Davis — Sketches Of Spain" in preview.split('id="added"')[1]
+    # Only a preview: nothing is stored until it is confirmed.
+    assert {path.name: path.read_bytes() for path in (tmp_path / "data").glob("*.json")} == before
+
+
+def test_the_preview_says_so_when_loading_changes_no_place(client):
+    _load(client)
+
+    preview = client.post(
+        "/setup/upload", data={"workbook": (_workbook(LAYOUT), "layout.xlsx")}, headers={"Accept-Language": "nl"}
+    ).text
+
+    assert 'id="losing-place"' not in preview and 'id="added"' not in preview
+    assert "Elk album op een plank houdt een plek, en er komt geen album bij." in preview
+
+
 def test_unreadable_upload_is_reported_and_nothing_is_loaded(client):
     response = client.post(
         "/setup/upload", data={"workbook": (io.BytesIO(b"not a workbook"), "layout.xlsx")}
