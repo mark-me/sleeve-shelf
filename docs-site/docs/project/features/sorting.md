@@ -6,7 +6,7 @@ icon: lucide/arrow-down-a-z
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.1.0](../changelog.md) | Released | — | [User guide](../../user/sorting.md) |
+| [v0.1.0](../changelog.md#v010) | Released | — | [User guide](../../user/sorting.md) |
 
 ## Why
 

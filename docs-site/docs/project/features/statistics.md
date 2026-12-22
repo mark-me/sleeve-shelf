@@ -6,7 +6,7 @@ icon: lucide/chart-column
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.8.0](../changelog.md) | Released | — | [User guide](../../user/statistics.md) |
+| [v0.8.0](../changelog.md#v080) | Released | — | [User guide](../../user/statistics.md) |
 
 ## Why
 

@@ -6,7 +6,7 @@ icon: lucide/footprints
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.11.0](../changelog.md) | Released | — | [User guide](../../user/proposal.md) |
+| [v0.11.0](../changelog.md#v0110) | Released | — | [User guide](../../user/proposal.md) |
 
 ## Why
 

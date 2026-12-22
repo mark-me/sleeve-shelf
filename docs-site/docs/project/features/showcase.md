@@ -6,7 +6,7 @@ icon: lucide/gallery-horizontal
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.4.0](../changelog.md) | Released | — | [User guide](../../user/shelves.md) |
+| [v0.4.0](../changelog.md#v040) | Released | — | [User guide](../../user/shelves.md) |
 
 ## Why
 

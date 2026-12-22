@@ -6,7 +6,7 @@ icon: lucide/wand-sparkles
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.1.0](../changelog.md) | Released | — | [User guide](../../user/proposal.md) |
+| [v0.1.0](../changelog.md#v010) | Released | — | [User guide](../../user/proposal.md) |
 
 ## Why
 

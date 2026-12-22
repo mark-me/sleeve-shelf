@@ -6,7 +6,7 @@ icon: lucide/layout-grid
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.1.0](../changelog.md) | Released | — | [User guide](../../user/shelves.md) |
+| [v0.1.0](../changelog.md#v010) | Released | — | [User guide](../../user/shelves.md) |
 
 ## Why
 

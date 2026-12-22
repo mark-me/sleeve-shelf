@@ -6,7 +6,7 @@ icon: lucide/languages
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.7.0](../changelog.md) | Released | — | [User guide](../../user/settings.md) |
+| [v0.7.0](../changelog.md#v070) | Released | — | [User guide](../../user/settings.md) |
 
 ## Why
 

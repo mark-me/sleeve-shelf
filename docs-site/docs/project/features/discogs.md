@@ -6,7 +6,7 @@ icon: lucide/refresh-cw
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.2.0](../changelog.md) | Released | — | [User guide](../../user/discogs.md) |
+| [v0.2.0](../changelog.md#v020) | Released | — | [User guide](../../user/discogs.md) |
 
 ## Why
 

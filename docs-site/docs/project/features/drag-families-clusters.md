@@ -6,7 +6,7 @@ icon: lucide/move
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.12.0](../changelog.md) | Released | [#83](https://github.com/mark-me/sleeve-shelf/issues/83) | [Dragging in Layout](../../user/shelves.md#dragging-in-layout), [Dragging in the proposal](../../user/proposal.md#dragging-in-the-proposal), [D4](../decisions.md#d4) |
+| [v0.12.0](../changelog.md#v0120) | Released | [#83](https://github.com/mark-me/sleeve-shelf/issues/83) | [Dragging in Layout](../../user/shelves.md#dragging-in-layout), [Dragging in the proposal](../../user/proposal.md#dragging-in-the-proposal), [D4](../decisions.md#d4) |
 
 ## Why
 

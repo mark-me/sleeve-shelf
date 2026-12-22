@@ -6,7 +6,7 @@ icon: lucide/smartphone
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.3.0](../changelog.md) | Released | — | [User guide](../../user/getting-started.md) |
+| [v0.3.0](../changelog.md#v030) | Released | — | [User guide](../../user/getting-started.md) |
 
 ## Why
 

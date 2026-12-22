@@ -6,7 +6,7 @@ icon: lucide/user-round
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.12.0](../changelog.md) | Released | [#91](https://github.com/mark-me/sleeve-shelf/issues/91) | [Connections](connections.md), [Discogs](discogs.md), [Connections in the user guide](../../user/connections.md) |
+| [v0.12.0](../changelog.md#v0120) | Released | [#91](https://github.com/mark-me/sleeve-shelf/issues/91) | [Connections](connections.md), [Discogs](discogs.md), [Connections in the user guide](../../user/connections.md) |
 
 ## Why
 

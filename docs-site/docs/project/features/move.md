@@ -6,7 +6,7 @@ icon: lucide/arrow-right-left
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.7.0](../changelog.md) | Released | — | [User guide](../../user/shelves.md) |
+| [v0.7.0](../changelog.md#v070) | Released | — | [User guide](../../user/shelves.md) |
 
 ## Why
 

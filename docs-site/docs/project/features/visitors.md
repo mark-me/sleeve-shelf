@@ -6,7 +6,7 @@ icon: lucide/eye
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.6.1](../changelog.md) | Released | — | [User guide](../../user/settings.md) |
+| [v0.6.1](../changelog.md#v061) | Released | — | [User guide](../../user/settings.md) |
 
 ## Why
 
