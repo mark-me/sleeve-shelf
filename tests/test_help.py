@@ -17,7 +17,7 @@ DOCS = Path(__file__).parent.parent / "docs-site" / "docs"
 def site(tmp_path):
     site = tmp_path / "site"
     (site / "user" / "shelves").mkdir(parents=True)
-    (site / "index.html").write_text("home")
+    (site / "user" / "index.html").write_text("guide")
     (site / "user" / "shelves" / "index.html").write_text("shelves")
     (site / "assets").mkdir()
     (site / "assets" / "main.css").write_text("css")
@@ -32,7 +32,7 @@ def _client(tmp_path, monkeypatch, site):
 def test_the_built_site_is_served_under_help(tmp_path, monkeypatch, site):
     client = _client(tmp_path, monkeypatch, site)
 
-    assert client.get("/help/").data == b"home"
+    assert client.get("/help/").headers["Location"] == "/help/user/"
     assert client.get("/help/user/shelves/").data == b"shelves"
     assert client.get("/help/assets/main.css").data == b"css"
     # A page without its slash goes to it, so its relative links work.
@@ -119,3 +119,33 @@ def test_every_screen_links_to_its_part_of_the_guide(tmp_path, monkeypatch, site
     assert 'class="ss-help-link" href="/help/user/worklist/#the-dashboard"' in client.get("/dashboard/").text
     assert 'class="ss-help-link" href="/help/user/widths/#measure-your-shelves"' in client.get("/storage/measure").text
     assert 'href="/help/user/" class="ss-nav-help" target="sleeve-shelf-help"' in client.get("/dashboard/").text
+
+
+def _build_help():
+    """docs-site/build_help.py as a module."""
+    import importlib.util
+
+    path = DOCS.parent / "build_help.py"
+    spec = importlib.util.spec_from_file_location("build_help", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_images_help_is_the_user_guide_alone_with_its_version(tmp_path):
+    help_dir = tmp_path / "help"
+    _build_help().build(help_dir, version="0.12.0+test.1", strict=True)
+
+    assert (help_dir / "user" / "shelves" / "index.html").is_file()
+    assert not (help_dir / "developer").exists()
+    assert not (help_dir / "project").exists()
+    page = (help_dir / "user" / "shelves" / "index.html").read_text(encoding="utf-8")
+    assert "Sleeve &amp; Shelf · version 0.12.0+test.1" in page
+    assert "md-tabs" not in page
+    assert _build_help().outside_resources(help_dir) == []
+
+
+def test_the_image_builds_its_help_with_its_version():
+    dockerfile = (DOCS.parent.parent / "docker" / "Dockerfile").read_text(encoding="utf-8")
+    assert 'python build_help.py --strict --version "${APP_VERSION}" /app/help' in dockerfile
+    assert "COPY --from=docs /app/help /app/help" in dockerfile

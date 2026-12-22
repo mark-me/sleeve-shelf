@@ -1,10 +1,10 @@
 name: Publish documentation
 
 # The documentation site (docs-site/) is built with Zensical and published to GitHub Pages
-# from main. Every pull request builds it, strictly, and runs tests/test_docs.py, so a broken
-# page or link shows before it is merged; every one, as the build is a required check and would
-# otherwise be missing on a pull request that does not touch the docs. It can also be published
-# by hand from the Actions tab.
+# from main. Every pull request builds it and the help the image carries, strictly, and runs
+# tests/test_docs.py, so a broken page or link shows before it is merged; every one, as the
+# build is a required check and would otherwise be missing on a pull request that does not
+# touch the docs. It can also be published by hand from the Actions tab.
 on:
   pull_request:
   push:
@@ -47,6 +47,11 @@ jobs:
       - name: Build the site
         working-directory: docs-site
         run: uv run --locked python -m zensical build --strict
+
+      # The help the image carries: the user guide alone (build_help.py).
+      - name: Build the help
+        working-directory: docs-site
+        run: uv run --locked python build_help.py --strict "$RUNNER_TEMP/help"
 
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'

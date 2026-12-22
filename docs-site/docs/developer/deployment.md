@@ -25,7 +25,7 @@ docker run -d --name sleeve-shelf -p 127.0.0.1:5000:5000 -v sleeve-shelf-data:/d
   --memory 512m --pids-limit 200 ghcr.io/mark-me/sleeve-shelf:latest
 ```
 
-The image sets two variables of its own: `SLEEVE_SHELF_VERSION`, the version shown under Settings, and `SLEEVE_SHELF_HELP_DIR`, where the built documentation stands that the app serves as its help.
+The image sets two variables of its own: `SLEEVE_SHELF_VERSION`, the version shown under Settings, and `SLEEVE_SHELF_HELP_DIR`, where the user guide stands that the app serves as its help: `docs-site/build_help.py` builds it in the image, without the developer and project pages, and with the version at the foot of each page.
 
 ## 🏷️ Versions and tags
 
