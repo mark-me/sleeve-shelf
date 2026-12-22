@@ -1,3 +1,7 @@
+---
+icon: lucide/wand-sparkles
+---
+
 # The proposal and reorganising
 
 From a sorted layout on the screen to your records standing that way. How the app decides what goes where is in [How the sorting works](sorting.md).

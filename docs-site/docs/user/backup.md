@@ -1,3 +1,7 @@
+---
+icon: lucide/archive
+---
+
 # Backup and updating
 
 Everything you put into the app is in one data folder: the `data` folder, or the `/data` volume in Docker. A copy of that folder is a complete backup.

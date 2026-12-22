@@ -1,3 +1,7 @@
+---
+icon: lucide/book-check
+---
+
 # The guides describe what the app does
 
 | Release | Status | Issue | Related |

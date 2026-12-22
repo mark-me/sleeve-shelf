@@ -1,3 +1,7 @@
+---
+icon: lucide/rocket
+---
+
 # Starting: a workbook or an empty collection
 
 | Release | Status | Issue | Related |

@@ -1,3 +1,7 @@
+---
+icon: lucide/search
+---
+
 # Browse and search
 
 | Release | Status | Issue | Related |

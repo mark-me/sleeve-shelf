@@ -1,3 +1,7 @@
+---
+icon: lucide/disc-3
+---
+
 # An album's page
 
 | Release | Status | Issue | Related |

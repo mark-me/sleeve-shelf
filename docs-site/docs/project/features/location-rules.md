@@ -1,3 +1,7 @@
+---
+icon: lucide/map-pin
+---
+
 # Location rules
 
 | Release | Status | Issue | Related |

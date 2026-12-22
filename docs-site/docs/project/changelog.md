@@ -1,3 +1,7 @@
+---
+icon: lucide/history
+---
+
 # Changelog
 
 What changed for the user, per release. What is on the main branch but not released yet is under **Unreleased**.

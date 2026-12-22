@@ -55,7 +55,6 @@ nav = [
       "project/features/index.md",
       { "Planned" = [
         "project/features/drag-families-clusters.md",
-        "project/features/musician-pictures.md",
         "project/features/widths-tuned.md",
         "project/features/upgrade-test.md",
         "project/features/guides-checked.md",
@@ -66,6 +65,7 @@ nav = [
         "project/features/browse-search.md",
         "project/features/album-page.md",
         "project/features/connections.md",
+        "project/features/musician-pictures.md",
         "project/features/statistics.md",
       ] },
       { "Worklist and shelves" = [

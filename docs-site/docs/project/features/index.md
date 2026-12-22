@@ -1,3 +1,7 @@
+---
+icon: lucide/clipboard-list
+---
+
 # Functional design
 
 What each feature does: for a planned one, before it is built; for a released one, the rules the app follows. The [roadmap](../roadmap.md) says when; the issue holds the work.

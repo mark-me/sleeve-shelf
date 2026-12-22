@@ -1,3 +1,7 @@
+---
+icon: lucide/library
+---
+
 # Your shelves
 
 ## 🧱 Layout

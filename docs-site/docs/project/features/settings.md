@@ -1,3 +1,7 @@
+---
+icon: lucide/settings
+---
+
 # Settings
 
 | Release | Status | Issue | Related |

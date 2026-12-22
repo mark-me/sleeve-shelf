@@ -1,3 +1,7 @@
+---
+icon: lucide/book-open
+---
+
 # User guide
 
 Sleeve & Shelf keeps track of where every record in your collection stands, and helps you decide where it *should* stand. This guide walks through the app the way you use it: from getting it running, to browsing your shelves, to letting it propose a new layout. In a hurry? [I want to…](how-to.md) has the shortest way for what you do most, [Backup and updating](backup.md) what to keep safe, and [Troubleshooting](troubleshooting.md) what to do when something does not work.

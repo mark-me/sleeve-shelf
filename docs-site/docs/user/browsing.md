@@ -1,3 +1,7 @@
+---
+icon: lucide/search
+---
+
 # Browsing and searching
 
 ## 🔎 Browse and search

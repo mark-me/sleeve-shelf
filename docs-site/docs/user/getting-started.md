@@ -1,3 +1,7 @@
+---
+icon: lucide/rocket
+---
+
 # Getting started
 
 ## 🚀 Running the app

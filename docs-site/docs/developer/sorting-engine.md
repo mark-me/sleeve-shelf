@@ -1,3 +1,7 @@
+---
+icon: lucide/cog
+---
+
 # Sorting engine
 
 The sorting engine in `sorting/` is a set of pure functions on domain objects: no storage, no web. The application services load what it needs, call it, and save the result. That keeps every step testable on its own, with lists of dataclasses.

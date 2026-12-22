@@ -1,3 +1,7 @@
+---
+icon: lucide/container
+---
+
 # Deployment
 
 ## 🚢 The Docker image

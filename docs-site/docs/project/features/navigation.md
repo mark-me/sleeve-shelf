@@ -1,3 +1,7 @@
+---
+icon: lucide/menu
+---
+
 # The menu, help and notices
 
 | Release | Status | Issue | Related |

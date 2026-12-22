@@ -68,6 +68,25 @@ def test_the_navigation_names_every_page_and_only_pages_that_exist():
 
 
 
+def test_every_page_in_the_navigation_has_an_icon_of_the_lucide_set():
+    # The icons come with the theme, so the help needs nothing from outside for them.
+    import zensical
+
+    lucide = Path(zensical.__file__).parent / "templates" / ".icons" / "lucide"
+    problems = []
+    for page in sorted(DOCS.rglob("*.md")):
+        name = page.relative_to(DOCS).as_posix()
+        # The home page is the "Home" tab, not in the navigation on the left.
+        if name == "index.md":
+            continue
+        found = re.match(r"---\nicon: lucide/([a-z0-9-]+)\n---\n", page.read_text(encoding="utf-8"))
+        if not found:
+            problems.append(f"{name}: no icon")
+        elif not (lucide / f"{found[1]}.svg").exists():
+            problems.append(f"{name}: no Lucide icon {found[1]}")
+    assert problems == []
+
+
 def test_the_help_fetches_nothing_from_outside():
     """The app serves the site as its help, also offline: no fonts or scripts from a CDN."""
     site = ROOT / "docs-site"

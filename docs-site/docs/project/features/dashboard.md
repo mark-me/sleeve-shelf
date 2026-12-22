@@ -1,3 +1,7 @@
+---
+icon: lucide/list-todo
+---
+
 # Dashboard and unplaced albums
 
 | Release | Status | Issue | Related |

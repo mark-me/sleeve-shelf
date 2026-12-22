@@ -1,3 +1,7 @@
+---
+icon: lucide/arrow-up-down
+---
+
 # Sorting
 
 The sorting engine: pure functions on domain objects. [Sorting engine](../sorting-engine.md) explains how they work together. This page is generated from the docstrings.

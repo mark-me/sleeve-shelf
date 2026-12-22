@@ -1,3 +1,7 @@
+---
+icon: lucide/house
+---
+
 # Home
 
 | Release | Status | Issue | Related |

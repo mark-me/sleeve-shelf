@@ -1,3 +1,7 @@
+---
+icon: lucide/ruler-dimension-line
+---
+
 # Widths tuned to the real shelves
 
 | Release | Status | Issue | Related |

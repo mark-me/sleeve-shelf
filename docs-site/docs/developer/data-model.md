@@ -1,3 +1,7 @@
+---
+icon: lucide/database
+---
+
 # Data model
 
 ## 🗃️ Entities

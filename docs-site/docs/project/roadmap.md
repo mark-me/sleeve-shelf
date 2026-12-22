@@ -1,3 +1,7 @@
+---
+icon: lucide/map
+---
+
 # Roadmap
 
 What comes next, per release. Each line links to its design and its issue; ✅ marks a line on the main branch. What has been released is in the [changelog](changelog.md), ideas not planned yet are under [ideas](ideas.md).

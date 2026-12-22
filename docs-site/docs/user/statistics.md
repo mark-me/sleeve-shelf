@@ -1,3 +1,7 @@
+---
+icon: lucide/chart-column
+---
+
 # Statistics
 
 Who and what recurs across your collection.

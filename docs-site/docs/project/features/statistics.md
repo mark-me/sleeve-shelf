@@ -1,3 +1,7 @@
+---
+icon: lucide/chart-column
+---
+
 # Statistics
 
 | Release | Status | Issue | Related |

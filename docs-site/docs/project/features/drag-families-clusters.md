@@ -1,3 +1,7 @@
+---
+icon: lucide/move
+---
+
 # Dragging families and clusters
 
 | Release | Status | Issue | Related |

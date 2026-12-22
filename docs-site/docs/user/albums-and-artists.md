@@ -1,3 +1,7 @@
+---
+icon: lucide/disc-3
+---
+
 # Albums and artists
 
 Every album and every artist has a page of its own, with what it is, what your collection says about it, and — for you as the owner — what can be changed.

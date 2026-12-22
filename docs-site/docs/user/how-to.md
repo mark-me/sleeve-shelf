@@ -1,3 +1,7 @@
+---
+icon: lucide/list-checks
+---
+
 # I want to…
 
 The shortest way through the app for what you do most. Each step links to the part of this guide that explains the screen.

@@ -1,3 +1,7 @@
+---
+icon: lucide/sparkles
+---
+
 # Ideas
 
 Ideas not planned in a release yet.

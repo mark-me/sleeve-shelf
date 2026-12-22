@@ -1,3 +1,7 @@
+---
+icon: lucide/user-round
+---
+
 # Musicians with their picture
 
 | Release | Status | Issue | Related |

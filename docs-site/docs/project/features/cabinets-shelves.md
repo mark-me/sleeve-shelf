@@ -1,3 +1,7 @@
+---
+icon: lucide/library
+---
+
 # Cabinets, shelves and measuring
 
 | Release | Status | Issue | Related |

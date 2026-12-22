@@ -1,3 +1,7 @@
+---
+icon: lucide/arrow-down-a-z
+---
+
 # How the sorting works
 
 The app follows the way a collection is sorted on real shelves: related music together, older artists first, and an artist's records never scattered. Having it propose a layout, and carrying that out, is in [The proposal and reorganising](proposal.md).
