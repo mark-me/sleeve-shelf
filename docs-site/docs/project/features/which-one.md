@@ -6,7 +6,7 @@ icon: lucide/scan-search
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.10.0](../changelog.md) | Released | — | [User guide](../../user/home.md) |
+| [v0.10.0](../changelog.md#v0100) | Released | — | [User guide](../../user/home.md) |
 
 ## Why
 

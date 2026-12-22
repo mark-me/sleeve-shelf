@@ -28,32 +28,32 @@ Planned features first, then those released, in the order a user meets them.
 | [v0.13.0](../roadmap.md#v0130) | [Widths tuned to the real shelves](widths-tuned.md) | Planned | [#84](https://github.com/mark-me/sleeve-shelf/issues/84) |
 | [v1.0.0](../roadmap.md#v100) | [Upgrading without losing anything](upgrade-test.md) | Planned | [#96](https://github.com/mark-me/sleeve-shelf/issues/96) |
 | [v1.0.0](../roadmap.md#v100) | [The guides describe what the app does](guides-checked.md) | Planned | [#97](https://github.com/mark-me/sleeve-shelf/issues/97) |
-| [v0.1.0](../changelog.md) | [Starting: a workbook or an empty collection](getting-started.md) | Released | — |
-| [v0.1.0](../changelog.md) | [The menu, help and notices](navigation.md) | Released | — |
-| [v0.10.0](../changelog.md) | [Home](home.md) | Released | — |
-| [v0.10.0](../changelog.md) | [Which one is this?](which-one.md) | Released | — |
-| [v0.1.0](../changelog.md) | [Browse and search](browse-search.md) | Released | — |
-| [v0.1.0](../changelog.md) | [An album's page](album-page.md) | Released | — |
-| [v0.1.0](../changelog.md) | [Artists and an artist's page](artists.md) | Released | — |
-| [v0.8.0](../changelog.md) | [Connections](connections.md) | Released | — |
-| [v0.12.0](../changelog.md) | [Musicians with their picture](musician-pictures.md) | Released | [#91](https://github.com/mark-me/sleeve-shelf/issues/91) |
-| [v0.8.0](../changelog.md) | [Statistics](statistics.md) | Released | — |
-| [v0.1.0](../changelog.md) | [Dashboard and unplaced albums](dashboard.md) | Released | — |
-| [v0.1.0](../changelog.md) | [Layout](layout.md) | Released | — |
-| [v0.12.0](../changelog.md) | [Dragging families and clusters](drag-families-clusters.md) | Released | [#83](https://github.com/mark-me/sleeve-shelf/issues/83) |
-| [v0.7.0](../changelog.md) | [Move](move.md) | Released | — |
-| [v0.1.0](../changelog.md) | [The sorting proposal](proposal.md) | Released | — |
-| [v0.11.0](../changelog.md) | [Reorganising](reorganising.md) | Released | — |
-| [v0.4.0](../changelog.md) | [Showcase](showcase.md) | Released | — |
-| [v0.1.0](../changelog.md) | [Versions](versions.md) | Released | — |
-| [v0.1.0](../changelog.md) | [Cabinets, shelves and measuring](cabinets-shelves.md) | Released | — |
-| [v0.1.0](../changelog.md) | [Album widths](album-widths.md) | Released | — |
-| [v0.1.0](../changelog.md) | [The sorting](sorting.md) | Released | — |
-| [v0.1.0](../changelog.md) | [Clusters](clusters.md) | Released | — |
-| [v0.1.0](../changelog.md) | [Artist families](families.md) | Released | — |
-| [v0.1.0](../changelog.md) | [Location rules](location-rules.md) | Released | — |
-| [v0.2.0](../changelog.md) | [Discogs](discogs.md) | Released | — |
-| [v0.1.0](../changelog.md) | [Settings](settings.md) | Released | — |
-| [v0.6.1](../changelog.md) | [Visitors and the owner's login](visitors.md) | Released | — |
-| [v0.7.0](../changelog.md) | [Language](language.md) | Released | — |
-| [v0.3.0](../changelog.md) | [On a phone, installable, light and dark](app.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [Starting: a workbook or an empty collection](getting-started.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [The menu, help and notices](navigation.md) | Released | — |
+| [v0.10.0](../changelog.md#v0100) | [Home](home.md) | Released | — |
+| [v0.10.0](../changelog.md#v0100) | [Which one is this?](which-one.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [Browse and search](browse-search.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [An album's page](album-page.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [Artists and an artist's page](artists.md) | Released | — |
+| [v0.8.0](../changelog.md#v080) | [Connections](connections.md) | Released | — |
+| [v0.12.0](../changelog.md#v0120) | [Musicians with their picture](musician-pictures.md) | Released | [#91](https://github.com/mark-me/sleeve-shelf/issues/91) |
+| [v0.8.0](../changelog.md#v080) | [Statistics](statistics.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [Dashboard and unplaced albums](dashboard.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [Layout](layout.md) | Released | — |
+| [v0.12.0](../changelog.md#v0120) | [Dragging families and clusters](drag-families-clusters.md) | Released | [#83](https://github.com/mark-me/sleeve-shelf/issues/83) |
+| [v0.7.0](../changelog.md#v070) | [Move](move.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [The sorting proposal](proposal.md) | Released | — |
+| [v0.11.0](../changelog.md#v0110) | [Reorganising](reorganising.md) | Released | — |
+| [v0.4.0](../changelog.md#v040) | [Showcase](showcase.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [Versions](versions.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [Cabinets, shelves and measuring](cabinets-shelves.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [Album widths](album-widths.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [The sorting](sorting.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [Clusters](clusters.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [Artist families](families.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [Location rules](location-rules.md) | Released | — |
+| [v0.2.0](../changelog.md#v020) | [Discogs](discogs.md) | Released | — |
+| [v0.1.0](../changelog.md#v010) | [Settings](settings.md) | Released | — |
+| [v0.6.1](../changelog.md#v061) | [Visitors and the owner's login](visitors.md) | Released | — |
+| [v0.7.0](../changelog.md#v070) | [Language](language.md) | Released | — |
+| [v0.3.0](../changelog.md#v030) | [On a phone, installable, light and dark](app.md) | Released | — |
