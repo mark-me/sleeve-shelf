@@ -125,6 +125,8 @@ Start the app and look at a shelf you know. To move to another machine, put the 
 
 Make a backup first. The version you run is shown under **Settings**; what changed is on the [releases page](https://github.com/mark-me/sleeve-shelf/releases).
 
+The image `latest` is the newest release. A tag such as `0.12` follows the fixes of that version only, and `0.12.0` is that release and no other.
+
 === "With uv"
 
     ```sh

@@ -29,15 +29,16 @@ The image sets two variables of its own: `SLEEVE_SHELF_VERSION`, the version sho
 
 ## 🏷️ Versions and tags
 
-A GitHub Actions workflow (`.github/workflows/docker.yml`) runs the tests, then builds and publishes the image to the GitHub Container Registry:
+A GitHub Actions workflow (`.github/workflows/docker.yml`) runs the tests, then builds and publishes the image to the GitHub Container Registry. A merge to `main` makes no image ([D8](../project/decisions.md#d8)):
 
 | Push | Tags | Platforms |
 | --- | --- | --- |
 | to `test` | `:test` | amd64 |
-| to `main` | `:main`, `:latest` | amd64, arm64 |
-| a tag `vX.Y.Z` on `main` | `:X.Y.Z` | amd64, arm64 |
+| a tag `vX.Y.Z` on `main` | `:X.Y.Z`, `:X.Y`, `:X` (from 1.0.0 on), `:latest` | amd64, arm64 |
 
-Every image is also tagged with its short commit SHA. The build stamps the image with a version that the app shows under Settings: `X.Y.Z` for a release, `X.Y.Z+main.<commits since release>.<sha>` on `main`, `X.Y.Z+test.<sha>` on `test`.
+`:latest` is the newest release. `:X.Y` follows the fixes of one version, such as `0.12`; `:X` follows a major version, from 1.0.0 on. A pre-release such as `v1.0.0-rc.1` gets only its own version. Every image is also tagged with its short commit SHA. The build stamps the image with a version that the app shows under Settings: `X.Y.Z` for a release, `X.Y.Z+test.<sha>` on `test`.
+
+`.github/workflows/docker-build.yml` builds the image for amd64 on a pull request that changes `docker/`, `.dockerignore`, `pyproject.toml` or `uv.lock`, and publishes nothing, so a broken build shows before `test` or a release.
 
 ## 🔍 Vulnerability scan
 
