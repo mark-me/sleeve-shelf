@@ -6,7 +6,7 @@ icon: lucide/user-round
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.12.0](../roadmap.md#v0120) | Done | [#91](https://github.com/mark-me/sleeve-shelf/issues/91) | [Connections](connections.md), [Discogs](discogs.md), [Connections in the user guide](../../user/connections.md) |
+| [v0.12.0](../changelog.md) | Released | [#91](https://github.com/mark-me/sleeve-shelf/issues/91) | [Connections](connections.md), [Discogs](discogs.md), [Connections in the user guide](../../user/connections.md) |
 
 ## Why
 
@@ -28,14 +28,3 @@ Around one artist, a musician who is a point in the network shows their picture,
 
 - A page of their own for a musician: their page stays the Connections screen around them.
 - A picture of one's own for a musician.
-
-## Open questions
-
-None.
-
-## Done when
-
-- [x] The Discogs round stores the pictures of the musicians looked up, counted in the bar of stored images
-- [x] Around one artist, a musician with a picture shows it; without one, a diamond
-- [x] A musician with a picture is told apart from an artist at a glance
-- [x] The user guide's Connections page says so
