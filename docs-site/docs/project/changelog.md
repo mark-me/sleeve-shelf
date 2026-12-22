@@ -4,29 +4,29 @@ icon: lucide/history
 
 # Changelog
 
-What changed for the user, per release. What is on the main branch but not released yet is under **Unreleased**.
+What changed for the user, per release. What is on the main branch but not released yet is under **🚧 Unreleased**.
 
-## Unreleased
+## 🚧 Unreleased
 
-#### Added
+#### ✨ Added
 
 - **Connections**: around one artist, a musician shows their picture, framed as a diamond. The Discogs round stores the pictures of the musicians with those of the artists.
 
-#### Changed
+#### 🔄 Changed
 
 - **The user guide** follows the menu of the app, in four parts (Start, Looking things up, Managing the collection, Keeping it running), with a page of their own for Home and the Worklist.
 
-#### Fixed
+#### 🩹 Fixed
 
 - Before there is a collection, the menu offers the help, opening at the first start, and the choice of language; on a phone its button opened nothing.
 - A workbook missing its sheet or a column, and a Discogs export missing a column, is now reported in the language of the app, with the sheet and columns it lacks.
 - The `load`, `import-discogs`, `set-picture` and `set-cover` commands say in one line why they cannot read a file, without a traceback.
 
-## Released
+## 📚 Released
 
-### v0.11.0 · 2026-11-29
+### 📦 v0.11.0 · 2026-11-29
 
-#### Added
+#### ✨ Added
 
 - **Reorganise**: carry out an accepted proposal step by step, never with more records out than fit on the table, in rounds that can be spread over days.
 - **The proposal in three steps**: look, adjust, carry out.
@@ -37,44 +37,44 @@ What changed for the user, per release. What is on the main branch but not relea
 - In Connections, a musician is tied to the bands they are a member of, and to a band their own records name.
 - The user guide explains the Dashboard, the tasks, backing up and updating, and what to do when something goes wrong.
 
-#### Fixed
+#### 🩹 Fixed
 
 - A failed backup, restore or change no longer loses other data, and a move is saved together with the cluster it confirms, or not at all.
 - Move says when a chosen album has no place yet, and a move meant for a proposal that is gone is refused.
 - Quick moves in Layout show only the latest overview.
 - Settings in `config.yaml` written by hand are read as numbers and yes/no.
 
-#### Security
+#### 🔒 Security
 
 - A photo that would take too much memory is refused before it is decoded.
 - HTML from the server is put in place without `innerHTML`.
 
-### v0.10.0 · 2026-11-10
+### 📦 v0.10.0 · 2026-11-10
 
-#### Added
+#### ✨ Added
 
 - **Which one is this?** On Home, take a photo of a sleeve: the app recognises it among your covers and says where it goes back.
 - **Home**: the app opens on a page with a search, *From the shelf today*, albums from fifty years ago and what you added last.
 - **Another spot** for an album without a place: up to two more spots, one per other cluster its styles point to, or *Somewhere else…* through Move.
 
-#### Changed
+#### 🔄 Changed
 
 - The menu has two blocks: looking things up first, keeping the collection up to date under *Manage*.
 - The help works offline, and the user guide shows the screens.
 - Logging out leads to Home.
 
-#### Fixed
+#### 🩹 Fixed
 
 - Visitors no longer see links that only lead to the login.
 - Placing an album in another cluster accepts only the spots the page offers.
 
-#### Security
+#### 🔒 Security
 
 - The Docker image takes Debian's security fixes when it is built.
 
-### v0.9.0 · 2026-11-02
+### 📦 v0.9.0 · 2026-11-02
 
-#### Added
+#### ✨ Added
 
 - A shelf and search results as a list or a wall of covers.
 - **Undo** after a move on Layout.
@@ -82,34 +82,34 @@ What changed for the user, per release. What is on the main branch but not relea
 - A cover of your own for an album, under *Manage* or with `set-cover`.
 - Walk along the shelves with the arrow keys or a swipe, on a shelf and on an album's page.
 
-#### Changed
+#### 🔄 Changed
 
 - An album's page starts with where it stands, and the menu has a search field on every page.
 - Connections, Statistics, Layout and an album's statistics load faster.
 
-### v0.8.0 · 2026-10-30
+### 📦 v0.8.0 · 2026-10-30
 
-#### Added
+#### ✨ Added
 
 - **Connections**: a network of how the artists are tied together, with the albums behind each tie and the shortest way between two artists.
 - **Statistics**: who is on the most records, the most recorded songs, the labels, and who holds the collection together.
 - Tell the app that two names are not related.
 
-#### Changed
+#### 🔄 Changed
 
 - An artist's page has two tabs, an album's three, with what you can change under *Manage*.
 - An album's title leads to its page nearly everywhere, and both pages link to Discogs.
 - Songs of the same title are told apart by their writers.
 
-### v0.7.0 · 2026-10-25
+### 📦 v0.7.0 · 2026-10-25
 
-#### Added
+#### ✨ Added
 
 - **Move**: an album, artist, family or cluster to a shelf or to where it belongs, from one screen.
 - **Search by song**, with tracklists from the Discogs round.
 - **Dutch**, following the browser's language or chosen per device.
 
-#### Changed
+#### 🔄 Changed
 
 - One Discogs round from one button, showing each step.
 - A proposal keeps albums on their shelf where it can, and leaves room on each shelf.
@@ -118,33 +118,33 @@ What changed for the user, per release. What is on the main branch but not relea
 - The sideman limit is a setting, and four bands.
 - *Sorting* is called *Organise*.
 
-#### Security
+#### 🔒 Security
 
 - A login holds a random key made anew with every password.
 - A page that goes back only follows a path within the app, and names and titles are read in linear time.
 - Pillow 13.
 
-### v0.6.1 · 2026-10-17
+### 📦 v0.6.1 · 2026-10-17
 
-#### Added
+#### ✨ Added
 
 - **Visitors and the owner's login**: with a password set, visitors may look the collection up, and everything else asks for the login.
 - **Listen** to an album: Deezer previews and Discogs videos, also from Browse.
 - The help is served within the app.
 
-#### Security
+#### 🔒 Security
 
 - The browser may load only what the app names, and a change from another site is refused.
 - Visitors are limited per address, logins are logged, and a trusted proxy can say who a visitor is.
 - The packages and the Docker image are scanned for known vulnerabilities.
 
-### v0.6.0 · 2026-10-16
+### 📦 v0.6.0 · 2026-10-16
 
 No changes: the same code as v0.5.0.
 
-### v0.5.0 · 2026-10-16
+### 📦 v0.5.0 · 2026-10-16
 
-#### Added
+#### ✨ Added
 
 - A user guide and a developer guide, published on GitHub Pages.
 - **Families from Discogs**: members, groups and aliases suggest a family for one person under several names.
@@ -155,44 +155,44 @@ No changes: the same code as v0.5.0.
 - Your own artist pictures.
 - A notice when a purchase would move an artist to another cluster.
 
-#### Changed
+#### 🔄 Changed
 
 - A menu in five parts with tabs, and four linked tiles on the Dashboard.
 - Search while typing on Browse and Artists.
 - On a touch screen, hold a block before dragging it.
 - Albums gone from Discogs are kept without asking again.
 
-### v0.4.0 · 2026-10-09
+### 📦 v0.4.0 · 2026-10-09
 
-#### Added
+#### ✨ Added
 
 - **Showcase**: a sample of an artist's albums in a top-loader, exchanged one for one with the shelf.
 - Artist pictures, on the Artists list and an artist's page.
 - Clearer progress while fetching from Discogs, and taking a sync over.
 
-#### Fixed
+#### 🩹 Fixed
 
 - Album ids were used again after a Discogs sync.
 - The app could not start without a workbook.
 
-### v0.3.0 · 2026-10-09
+### 📦 v0.3.0 · 2026-10-09
 
-#### Added
+#### ✨ Added
 
 - Install the app on a phone's home screen.
 - Steps on the Dashboard.
 
-### v0.2.0 · 2026-10-09
+### 📦 v0.2.0 · 2026-10-09
 
-#### Added
+#### ✨ Added
 
 - **Sync with Discogs** through its API.
 - Album covers.
 - A confirmation before an album that left Discogs is removed.
 
-### v0.1.0 · 2026-10-08
+### 📦 v0.1.0 · 2026-10-08
 
-#### Added
+#### ✨ Added
 
 - Load a layout from a workbook, and browse and search it in shelf order.
 - Unplaced albums stay visible.
