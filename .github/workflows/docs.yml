@@ -1,8 +1,12 @@
 name: Publish documentation
 
 # The documentation site (docs-site/) is built with Zensical and published to GitHub Pages
-# from main. It can also be published by hand from the Actions tab.
+# from main. Every pull request builds it, strictly, and runs tests/test_docs.py, so a broken
+# page or link shows before it is merged; every one, as the build is a required check and would
+# otherwise be missing on a pull request that does not touch the docs. It can also be published
+# by hand from the Actions tab.
 on:
+  pull_request:
   push:
     branches: [ main ]
     paths:
@@ -14,11 +18,14 @@ on:
 
 # One publication at a time; a newer push replaces one that is still waiting.
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
-  build:
+  docs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -42,15 +49,18 @@ jobs:
         run: uv run --locked python -m zensical build --strict
 
       - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - name: Upload the site
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: docs-site/site
 
   deploy:
-    needs: build
+    needs: docs
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write

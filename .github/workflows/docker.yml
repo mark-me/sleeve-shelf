@@ -23,6 +23,10 @@ concurrency:
   group: docker-${{ github.ref }}
   cancel-in-progress: ${{ startsWith(github.ref, 'refs/tags/') }}
 
+# Each job asks for what it needs beyond reading the code.
+permissions:
+  contents: read
+
 jobs:
   # What to build, and under which tags. The ref: the branch or tag that was pushed, or for the
   # weekly rebuild the newest release; without one, nothing is built. The tags (see "Extract
@@ -84,25 +88,8 @@ jobs:
           fi
           echo "Building $ref"
 
-  test:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-
-      - name: Check the code
-        run: uv run --locked python -m ruff check src tests
-
-      - name: Run tests
-        run: uv run --locked python -m pytest
+  tests:
+    uses: ./.github/workflows/tests.yml
 
   # The packages are checked for known vulnerabilities; a dangerous one stops the image.
   security:
@@ -113,7 +100,7 @@ jobs:
       packages: read
 
   build-and-push:
-    needs: [target, test, security]
+    needs: [target, tests, security]
     if: needs.target.outputs.ref != ''
     runs-on: ubuntu-latest
     permissions:
@@ -126,7 +113,20 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ needs.target.outputs.ref }}
+          persist-credentials: false
           fetch-depth: 0
+
+      # A release is only built from a commit that is on main, so it went through a pull
+      # request. This guards against tagging the wrong commit.
+      - name: Check that the release commit is on main
+        if: startsWith(needs.target.outputs.ref, 'refs/tags/')
+        env:
+          TARGET_REF: ${{ needs.target.outputs.ref }}
+        run: |
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::${TARGET_REF#refs/tags/} points to a commit that is not on main"
+            exit 1
+          fi
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
@@ -208,10 +208,10 @@ jobs:
             echo "platforms=linux/amd64,linux/arm64" >> "$GITHUB_OUTPUT"
           fi
 
-      # The image is built once for amd64 and scanned before anything is published: the
+      # The image is built for each platform and scanned before anything is published: the
       # Debian packages of the base image, and Python's own, which the package scan does not
-      # see. The build is kept in the cache, so the push below reuses it.
-      - name: Build the image to scan
+      # see. The builds are kept in the cache, so the push below reuses them.
+      - name: Build the amd64 image to scan
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
@@ -219,7 +219,23 @@ jobs:
           platforms: linux/amd64
           load: true
           push: false
-          tags: sleeve-shelf:scan
+          tags: sleeve-shelf:scan-amd64
+          build-args: |
+            APP_VERSION=${{ steps.version.outputs.version }}
+            SECURITY_DAY=${{ steps.version.outputs.security_day }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build the arm64 image to scan
+        if: contains(steps.platforms.outputs.platforms, 'linux/arm64')
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: docker/Dockerfile
+          platforms: linux/arm64
+          load: true
+          push: false
+          tags: sleeve-shelf:scan-arm64
           build-args: |
             APP_VERSION=${{ steps.version.outputs.version }}
             SECURITY_DAY=${{ steps.version.outputs.security_day }}
@@ -233,13 +249,20 @@ jobs:
 
       # In an empty folder, so no .trivyignore or trivy.yaml from the checkout is read. A
       # vulnerability without a fix is listed but cannot be resolved by building again.
-      - name: Scan the image
+      - name: Scan the images
         working-directory: ${{ runner.temp }}
+        env:
+          PLATFORMS: ${{ steps.platforms.outputs.platforms }}
         run: |
           mkdir scan-image && cd scan-image
-          trivy image --scanners vuln --format table --exit-code 0 sleeve-shelf:scan
-          trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --format table \
-            --exit-code 1 sleeve-shelf:scan
+          for platform in ${PLATFORMS//,/ }; do
+            image="sleeve-shelf:scan-${platform#linux/}"
+            echo "::group::$image"
+            trivy image --scanners vuln --format table --exit-code 0 "$image"
+            echo "::endgroup::"
+            trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --format table \
+              --exit-code 1 "$image"
+          done
 
       - name: Build and push Docker image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0

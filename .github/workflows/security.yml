@@ -11,16 +11,17 @@ name: Security scan
 # finding — is ever read.
 #
 # The workflows themselves are checked with zizmor: permissions, credentials, injection through
-# expressions.
+# expressions. The whole git history is checked for committed secrets, such as keys and tokens,
+# with gitleaks.
 #
 # The weekly run also scans the published image, :latest: its Debian packages get new
 # vulnerabilities while the image stays the same. The Docker workflow scans each image it
 # builds before publishing it.
+#
+# It runs on every pull request, not also on each push to its branch, which would scan the same
+# commit twice; test and the release tags are scanned by the Docker workflow, which calls this one.
 on:
   pull_request:
-  push:
-    # main and test are scanned by the Docker workflow, which calls this one.
-    branches-ignore: [main, test]
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
@@ -33,6 +34,7 @@ env:
   # Also in docker.yml.
   TRIVY_VERSION: "0.76.0"
   ZIZMOR_VERSION: "1.33.1"
+  GITLEAKS_VERSION: "8.30.1"
 
 jobs:
   packages:
@@ -83,6 +85,45 @@ jobs:
 
       - name: Check the workflows with zizmor
         run: uvx zizmor==${{ env.ZIZMOR_VERSION }} --offline --min-severity low .github/workflows
+
+  # Committed secrets, in the whole history.
+  secrets:
+    runs-on: ubuntu-latest
+    # The scan takes seconds; anything that hangs fails here rather than after six hours
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The whole history, not only the last commit
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install gitleaks
+        uses: ./.github/actions/install-gitleaks
+        with:
+          version: ${{ env.GITLEAKS_VERSION }}
+
+      # With gitleaks' own rules, from a folder of its own: a .gitleaks.toml or .gitleaksignore
+      # in the checkout, or a gitleaks:allow comment, could hide a finding, as a pull request
+      # can add them. The log shows where a secret is, never the secret itself.
+      #
+      # Findings known not to be secrets are listed here by fingerprint (commit, file, rule,
+      # line), so each covers that one line of that one commit and nothing that comes later:
+      # - 626fedbf, tests/test_web_discogs.py: a made-up Discogs token of a test.
+      - name: Check the history for secrets with gitleaks
+        run: |
+          mkdir "$RUNNER_TEMP/gitleaks"
+          printf '[extend]\nuseDefault = true\n' > "$RUNNER_TEMP/gitleaks/gitleaks.toml"
+          cat > "$RUNNER_TEMP/gitleaks/.gitleaksignore" <<'IGNORE'
+          626fedbf6764437699f8c9f9990212bfca9b8f94:tests/test_web_discogs.py:generic-api-key:123
+          626fedbf6764437699f8c9f9990212bfca9b8f94:tests/test_web_discogs.py:generic-api-key:125
+          IGNORE
+          gitleaks git --no-banner --redact --verbose \
+            --config "$RUNNER_TEMP/gitleaks/gitleaks.toml" \
+            --gitleaks-ignore-path "$RUNNER_TEMP/gitleaks" \
+            --ignore-gitleaks-allow .
 
   image:
     # Weekly and by hand only; when the Docker workflow calls this one, it scans the new image
