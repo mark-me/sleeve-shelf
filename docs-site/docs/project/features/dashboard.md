@@ -6,7 +6,7 @@ icon: lucide/list-todo
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.1.0](../changelog.md) | Released | — | [User guide](../../user/index.md) |
+| [v0.1.0](../changelog.md) | Released | — | [User guide](../../user/worklist.md) |
 
 ## Why
 
@@ -14,7 +14,7 @@ The owner needs one place that says what waits: albums to place, matches and sug
 
 ## What you see
 
-The [user guide](../../user/index.md) describes it as its user meets it.
+The [user guide](../../user/worklist.md) describes it as its user meets it.
 
 ## Rules
 

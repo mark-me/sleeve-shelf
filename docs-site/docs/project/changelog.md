@@ -12,6 +12,10 @@ What changed for the user, per release. What is on the main branch but not relea
 
 - **Connections**: around one artist, a musician shows their picture, framed as a diamond. The Discogs round stores the pictures of the musicians with those of the artists.
 
+#### Changed
+
+- **The user guide** follows the menu of the app, in four parts (Start, Looking things up, Managing the collection, Keeping it running), with a page of their own for Home and the Worklist.
+
 #### Fixed
 
 - Before there is a collection, the menu offers the help, opening at the first start, and the choice of language; on a phone its button opened nothing.

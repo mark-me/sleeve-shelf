@@ -6,6 +6,8 @@ icon: lucide/arrow-down-a-z
 
 The app follows the way a collection is sorted on real shelves: related music together, older artists first, and an artist's records never scattered. Having it propose a layout, and carrying that out, is in [The proposal and reorganising](proposal.md).
 
+This is also the page of **Organise**, where you decide what the sorting goes by. Its tabs each have a part here: **Artists** and **Clusters** under [Clusters](#clusters), **Families** under [Artist families](#artist-families), and **Rules** under [Location rules](#location-rules).
+
 ```mermaid
 flowchart TD
     A[Cluster<br/><small>in the order you set</small>] --> B[Era band<br/><small>the decade the artist started</small>]
