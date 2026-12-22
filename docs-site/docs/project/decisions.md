@@ -46,6 +46,14 @@ A decision that a test checks names the test. The others are checked when a chan
 
 **Rules out:** a proposal that replaces the layout by itself; a change to the layout without a version to go back to; removing a shelf that holds records; applying a suggestion without asking; removing an album because Discogs no longer lists it.
 
+### D8 · A location rule binds, it does not reserve {#d8}
+
+**Decided:** A location rule puts what it names in its cabinet and nowhere else. It does not reserve the cabinet: a proposal fills the room left there with the rest of the row, as in any other cabinet. A cabinet that should hold only what the owner put in it is kept outside the sorting instead. Decided by Mark on 2026-12-22 ([#115](https://github.com/mark-me/sleeve-shelf/issues/115)).
+
+**Why:** A rule that reserved its cabinet emptied it of everything else. Dragging a cluster into another cabinet in the proposal, with its rule moving along, pushed the 42 albums that stood there on, and 37 ran off the last shelf.
+
+**Rules out:** a rule that keeps everything else out of its cabinet.
+
 ## How it is built
 
 ### D5 · Files, not a database {#d5}

@@ -268,7 +268,7 @@ def test_an_album_that_fits_nowhere_is_left_out_without_stopping_the_rest():
     assert left_out == [3]
 
 
-def test_a_location_rule_binds_albums_to_a_cabinet_and_keeps_others_out():
+def test_a_location_rule_binds_albums_to_a_cabinet_without_reserving_it():
     from sleeve_shelf.sorting.placement import place
 
     albums = [(1, 0.5, None), (2, 0.5, 9), (3, 0.5, None), (4, 0.5, 9), (5, 0.5, 9)]
@@ -276,9 +276,37 @@ def test_a_location_rule_binds_albums_to_a_cabinet_and_keeps_others_out():
 
     spots, left_out = place(albums, shelves)
 
-    # The free albums skip cabinet 9; the bound ones go there and nowhere else.
+    # The bound albums go to cabinet 9 and nowhere else; what does not fit there is left out.
     assert {(s.album_id, s.shelf_id) for s in spots} == {(1, 10), (3, 30), (2, 20), (4, 20)}
     assert left_out == [5]
+
+
+def test_a_cabinet_with_a_rule_takes_free_albums_in_the_room_left():
+    from sleeve_shelf.sorting.placement import place
+
+    # Cabinet 9 holds three albums; one is bound to it, so two free ones join it, in their order.
+    albums = [(1, 0.5, None), (2, 0.5, None), (3, 0.5, None), (4, 0.5, None), (5, 0.5, 9)]
+    shelves = [(10, 1, 0.5), (20, 9, 1.5), (30, 7, 1.0)]
+
+    spots, left_out = place(albums, shelves)
+
+    by_shelf = {}
+    for spot in sorted(spots, key=lambda s: (s.shelf_id, s.position)):
+        by_shelf.setdefault(spot.shelf_id, []).append(spot.album_id)
+    assert by_shelf == {10: [1], 20: [2, 3, 5], 30: [4]}
+    assert left_out == []
+
+
+def test_an_album_too_wide_for_a_cabinet_waits_for_a_wider_shelf():
+    from sleeve_shelf.sorting.placement import place
+
+    albums = [(1, 2.0, None), (2, 0.5, None), (3, 0.5, 8)]
+    shelves = [(10, 8, 1.0), (20, 9, 3.0)]
+
+    spots, left_out = place(albums, shelves)
+
+    assert {(s.album_id, s.shelf_id) for s in spots} == {(2, 10), (3, 10), (1, 20)}
+    assert left_out == []
 
 
 def test_records_fetched_before_membership_was_kept_are_fetched_again():

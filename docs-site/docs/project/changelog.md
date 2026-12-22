@@ -15,6 +15,8 @@ What changed for the user, per release. What is on the main branch but not relea
 
 #### 🔄 Changed
 
+- **Location rules** no longer reserve their cabinet: a proposal puts what a rule binds in its cabinet and fills the room left there with the rest of the albums. A cabinet that should hold only what you put in it is kept outside the sorting instead.
+
 - **The user guide** follows the menu of the app, in four parts (Start, Looking things up, Managing the collection, Keeping it running), with a page of their own for Home and the Worklist.
 
 #### 🩹 Fixed
@@ -62,6 +64,8 @@ What changed for the user, per release. What is on the main branch but not relea
 
 #### 🔄 Changed
 
+- **Location rules** no longer reserve their cabinet: a proposal puts what a rule binds in its cabinet and fills the room left there with the rest of the albums. A cabinet that should hold only what you put in it is kept outside the sorting instead.
+
 - The menu has two blocks: looking things up first, keeping the collection up to date under *Manage*.
 - The help works offline, and the user guide shows the screens.
 - Logging out leads to Home.
@@ -87,6 +91,8 @@ What changed for the user, per release. What is on the main branch but not relea
 
 #### 🔄 Changed
 
+- **Location rules** no longer reserve their cabinet: a proposal puts what a rule binds in its cabinet and fills the room left there with the rest of the albums. A cabinet that should hold only what you put in it is kept outside the sorting instead.
+
 - An album's page starts with where it stands, and the menu has a search field on every page.
 - Connections, Statistics, Layout and an album's statistics load faster.
 
@@ -99,6 +105,8 @@ What changed for the user, per release. What is on the main branch but not relea
 - Tell the app that two names are not related.
 
 #### 🔄 Changed
+
+- **Location rules** no longer reserve their cabinet: a proposal puts what a rule binds in its cabinet and fills the room left there with the rest of the albums. A cabinet that should hold only what you put in it is kept outside the sorting instead.
 
 - An artist's page has two tabs, an album's three, with what you can change under *Manage*.
 - An album's title leads to its page nearly everywhere, and both pages link to Discogs.
@@ -113,6 +121,8 @@ What changed for the user, per release. What is on the main branch but not relea
 - **Dutch**, following the browser's language or chosen per device.
 
 #### 🔄 Changed
+
+- **Location rules** no longer reserve their cabinet: a proposal puts what a rule binds in its cabinet and fills the room left there with the rest of the albums. A cabinet that should hold only what you put in it is kept outside the sorting instead.
 
 - One Discogs round from one button, showing each step.
 - A proposal keeps albums on their shelf where it can, and leaves room on each shelf.
@@ -159,6 +169,8 @@ No changes: the same code as v0.5.0.
 - A notice when a purchase would move an artist to another cluster.
 
 #### 🔄 Changed
+
+- **Location rules** no longer reserve their cabinet: a proposal puts what a rule binds in its cabinet and fills the room left there with the rest of the albums. A cabinet that should hold only what you put in it is kept outside the sorting instead.
 
 - A menu in five parts with tabs, and four linked tiles on the Dashboard.
 - Search while typing on Browse and Artists.

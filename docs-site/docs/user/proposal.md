@@ -22,7 +22,7 @@ A drag in the proposal works the same at every level. The block goes where you d
 
 **Undo** in the bar puts everything back: the block, what moved on behind it, and a location rule that moved along. After dragging a cluster, the bar also offers **Keep this order of the clusters**: the order the clusters now stand in becomes their order for good, so the next proposal keeps it too. Without that, the next proposal goes back to the order of the clusters.
 
-When a location rule binds the family or cluster to a cabinet and you drag it into another, Layout asks whether the rule moves along. **Yes** binds it to the new cabinet; a cabinet a rule fills holds only what is bound to it, so the rest that stood there moves on. **No** keeps the rule: the family or cluster stands where you dropped it in this proposal, and the next proposal puts it back in its own cabinet.
+When a location rule binds the family or cluster to a cabinet and you drag it into another, Layout asks whether the rule moves along. **Yes** binds it to the new cabinet; what stood there stays, as far as there is room next to it. **No** keeps the rule: the family or cluster stands where you dropped it in this proposal, and the next proposal puts it back in its own cabinet.
 
 On a phone, hold a block for a moment until it lifts, then drag it. For a shelf far away, the ⋮ on a block sends it to the end of a shelf, and what stands behind moves on in the same way.
 

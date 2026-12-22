@@ -53,7 +53,7 @@ Where one shelf ends and the next begins is chosen so that **as many albums as p
 
 ## 📍 Location rules
 
-A **rule** binds a cluster, a family, an artist or a single album to a cabinet. A proposal places it there and nowhere else, and keeps everything without a rule out of that cabinet. The most specific rule wins: an album's own, then its artist's, its family's, its cluster's.
+A **rule** binds a cluster, a family, an artist or a single album to a cabinet. A proposal places it there and nowhere else. The rule does not reserve the cabinet: the room left there is filled with the rest of your albums, in their order. A cabinet that should hold only what you put there is better kept outside the sorting, under Cabinets & shelves. The most specific rule wins: an album's own, then its artist's, its family's, its cluster's.
 
 The **Rules** screen also suggests rules from your layout as it stands: when everything of an artist stands in one cabinet where a proposal would not put it, it suggests binding it there. Nothing is added until you say so.
 

@@ -26,7 +26,7 @@ A switch above Layout sets the level to drag at: albums, artists, families or cl
 - Making the order of the clusters so for good is a choice after the drag, never done by itself.
 - The Move screen stays for what is better found than dragged: searching, next to an album, where it belongs.
 - **Moving on keeps as much as it can**: the row is filled out as a proposal fills it, with the room the settings leave on each shelf, and with as many albums as possible staying on their shelf. A showcase and a cabinet kept outside the sorting take a block just where it is dropped, without anything moving on.
-- **A rule that moves along** binds the family or cluster to the new cabinet, which then holds only what rules bind to it, as in every proposal: what stood there before moves on.
+- **A rule that moves along** binds the family or cluster to the new cabinet without reserving it ([D8](../decisions.md#d8)): what stood there stays, as far as there is room next to it.
 - **On no shelf** the albums stay in blocks per artist at the family and cluster levels: they are not a run of anything yet.
 
 ## Not included

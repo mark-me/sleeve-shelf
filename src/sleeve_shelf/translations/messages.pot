@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 13:46+0100\n"
+"POT-Creation-Date: 2026-12-22 14:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3574,7 +3574,7 @@ msgid "Add rule"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/rules/index.html
-msgid "A rule makes a cabinet exclusive: once a cabinet has a rule, a proposal fills it with what its rules bind there and nothing else."
+msgid "A rule does not reserve its cabinet: a proposal fills the room left there with the rest of your albums."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/rules/index.html

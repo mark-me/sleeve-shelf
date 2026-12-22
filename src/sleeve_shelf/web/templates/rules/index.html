@@ -78,7 +78,7 @@
       </div>
       <div><button class="ss-button ss-button-primary" type="submit">{{ _('Add rule') }}</button></div>
     </div>
-    <div class="ss-card-body ss-muted small" style="border-top: 1px solid var(--ss-border);">{{ _('A rule makes a cabinet exclusive: once a cabinet has a rule, a proposal fills it with what its rules bind there and nothing else.') }} {{ _('If this cabinet should be left out of sorting altogether, mark it so under Cabinets & shelves instead — then it needs no rule.') }}</div>
+    <div class="ss-card-body ss-muted small" style="border-top: 1px solid var(--ss-border);">{{ _('A rule does not reserve its cabinet: a proposal fills the room left there with the rest of your albums.') }} {{ _('If this cabinet should be left out of sorting altogether, mark it so under Cabinets & shelves instead — then it needs no rule.') }}</div>
     {% for kind, names in options.items() %}
     <datalist id="options-{{ kind }}">{% for name in names %}<option value="{{ name }}"></option>{% endfor %}</datalist>
     {% endfor %}
