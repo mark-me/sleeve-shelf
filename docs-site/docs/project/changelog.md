@@ -8,6 +8,12 @@ What changed for the user, per release. What is on the main branch but not relea
 
 ## 🚧 Unreleased
 
+Nothing yet.
+
+## 📚 Released
+
+### 📦 v0.12.0 · 2026-12-22
+
 #### ✨ Added
 
 - **Layout**: a switch sets what to drag: albums or artists on your shelves, and in the proposal also whole families and clusters. In the proposal, what stands behind a dragged block moves on along all cabinets; what runs off the last shelf is left without a place, and Layout says how many. Dragging a family or cluster out of the cabinet its rule binds it to asks whether the rule moves along. Undo puts all of it back, and after dragging a cluster its new order can be kept for good.
@@ -16,7 +22,6 @@ What changed for the user, per release. What is on the main branch but not relea
 #### 🔄 Changed
 
 - **Location rules** no longer reserve their cabinet: a proposal puts what a rule binds in its cabinet and fills the room left there with the rest of the albums. A cabinet that should hold only what you put in it is kept outside the sorting instead.
-
 - **The user guide** follows the menu of the app, in four parts (Start, Looking things up, Managing the collection, Keeping it running), with a page of their own for Home and the Worklist.
 
 #### 🩹 Fixed
@@ -26,8 +31,6 @@ What changed for the user, per release. What is on the main branch but not relea
 - Before there is a collection, the menu offers the help, opening at the first start, and the choice of language; on a phone its button opened nothing.
 - A workbook missing its sheet or a column, and a Discogs export missing a column, is now reported in the language of the app, with the sheet and columns it lacks.
 - The `load`, `import-discogs`, `set-picture` and `set-cover` commands say in one line why they cannot read a file, without a traceback.
-
-## 📚 Released
 
 ### 📦 v0.11.0 · 2026-11-29
 

@@ -99,7 +99,8 @@ Run the tests with `uv run python -m pytest`.
 - **Phase 1 — MVP** (built): load an existing layout, browse and search it, link the collection to Discogs, configure cabinets and shelves, generate a sorting proposal (curated clusters, era bands by the decade an artist started, artist families), and adjust it by hand
 - **Phase 2 — Ongoing use** (built): syncing with Discogs, album covers and artist pictures, a suggested spot for new purchases, a notice when a purchase would shift an artist's cluster, suggested families and location rules, and the showcase
 - **Phase 3 — Refinement** (built): song search, a Dutch translation, one screen for moving, the network of connections, statistics, and a calmer proposal carried out a table full at a time
-- **v0.12.0 — Measuring and fine-tuning** (next): measuring the shelves and tuning the estimates to them, and dragging families and clusters in a proposal
+- **v0.12.0 — Seeing the whole** (released): dragging whole families and clusters in a proposal with all cabinets in view, location rules that no longer reserve their cabinet, and musicians with their picture in Connections
+- **v0.13.0 — Measured shelves** (next): measuring the shelves and tuning the width estimates to them
 
 The [roadmap](https://mark-me.github.io/sleeve-shelf/project/roadmap/) has what comes next, the [changelog](https://mark-me.github.io/sleeve-shelf/project/changelog/) what each release brought, and the [ideas](https://mark-me.github.io/sleeve-shelf/project/ideas/) what is not planned yet.
 

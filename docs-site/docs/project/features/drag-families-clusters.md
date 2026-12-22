@@ -6,7 +6,7 @@ icon: lucide/move
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.12.0](../roadmap.md#v0120) | Done | [#83](https://github.com/mark-me/sleeve-shelf/issues/83) | [Dragging in Layout](../../user/shelves.md#dragging-in-layout), [Dragging in the proposal](../../user/proposal.md#dragging-in-the-proposal), [D4](../decisions.md#d4) |
+| [v0.12.0](../changelog.md) | Released | [#83](https://github.com/mark-me/sleeve-shelf/issues/83) | [Dragging in Layout](../../user/shelves.md#dragging-in-layout), [Dragging in the proposal](../../user/proposal.md#dragging-in-the-proposal), [D4](../decisions.md#d4) |
 
 ## Why
 
@@ -33,19 +33,3 @@ A switch above Layout sets the level to drag at: albums, artists, families or cl
 
 - Dragging families and clusters on the shelves themselves.
 - Moving a location rule other than for a family or cluster dragged out of its cabinet.
-
-## Open questions
-
-None left: the level switch, moving on at every level, what runs off the last shelf, location rules and Undo were decided by Mark on 2026-12-16.
-
-## Done when
-
-- [x] A switch above Layout sets the level: album and artist on the shelves; album, artist, family and cluster in the proposal
-- [x] A family or cluster dragged in the proposal moves whole
-- [x] In the proposal, what stands behind moves on through all cabinets by width, at every level; what runs off the last shelf is left without a place, and Layout says how many
-- [x] Dragging a family or cluster out of the cabinet its rule binds it to asks whether the rule moves along
-- [x] Undo puts back the block, what moved on and a rule that moved along
-- [x] After dragging a cluster, the order of the clusters can be made so for good
-- [x] All cabinets at a glance shows the proposal after every drag
-- [x] It works on a phone, holding a block before dragging it
-- [x] The user guide describes it, with its Dutch in the translations
