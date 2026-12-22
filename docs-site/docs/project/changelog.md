@@ -7,6 +7,7 @@ What changed for the user, per release. What is on the main branch but not relea
 #### Fixed
 
 - A workbook missing its sheet or a column, and a Discogs export missing a column, is now reported in the language of the app, with the sheet and columns it lacks.
+- The `load`, `import-discogs`, `set-picture` and `set-cover` commands say in one line why they cannot read a file, without a traceback.
 
 ## Released
 
