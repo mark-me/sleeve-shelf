@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 13:46+0100\n"
+"POT-Creation-Date: 2026-12-22 14:01+0100\n"
 "PO-Revision-Date: 2026-10-18 19:20+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -3575,8 +3575,8 @@ msgid "Add rule"
 msgstr "Regel toevoegen"
 
 #: src/sleeve_shelf/web/templates/rules/index.html
-msgid "A rule makes a cabinet exclusive: once a cabinet has a rule, a proposal fills it with what its rules bind there and nothing else."
-msgstr "Een regel maakt een kast exclusief: zodra een kast een regel heeft, vult een voorstel hem met wat zijn regels daar binden en niets anders."
+msgid "A rule does not reserve its cabinet: a proposal fills the room left there with the rest of your albums."
+msgstr "Een regel reserveert zijn kast niet: een voorstel vult de ruimte die daar overblijft met de rest van je albums."
 
 #: src/sleeve_shelf/web/templates/rules/index.html
 msgid "If this cabinet should be left out of sorting altogether, mark it so under Cabinets & shelves instead — then it needs no rule."

@@ -278,26 +278,17 @@ def _fill(store: JsonStore, order: list[int], standing: dict[int, int], usable: 
     """Fill the shelves with the row as a proposal does, keeping the cabinets rules bind to.
 
     An album bound to a cabinet by a rule stays bound while it stands in it; one the owner dragged
-    out of it moves on with the rest, until the next proposal puts it back. A cabinet a rule fills
-    holds only what is bound to it, so an album dropped in it stays there too.
+    out of it moves on with the rest, until the next proposal puts it back.
     """
     settings = load_settings(store.data_dir)
     base = settings.width_constants.base_per_disc
     widths = {album.id: album.width_cm or base for album in store.load(Album)}
     cabinet_of = {shelf.id: shelf.cabinet_id for shelf in store.load(Shelf)}
     bound = _bound_cabinets(store)
-    ruled = {
-        cabinet_of[standing[album_id]]
-        for album_id in order
-        if album_id not in moving and bound.get(album_id) == cabinet_of[standing[album_id]]
-    }
-    target = cabinet_of.get(shelf_id)
 
     def cabinet(album_id: int) -> int | None:
-        if album_id in moving:
-            return target if target in ruled or bound.get(album_id) == target else None
-        here = cabinet_of[standing[album_id]]
-        return here if here in ruled else None
+        here = cabinet_of.get(shelf_id) if album_id in moving else cabinet_of[standing[album_id]]
+        return here if bound.get(album_id) == here else None
 
     share = (100 - settings.shelf_room_percent) / 100
     spots, _left_out = place(

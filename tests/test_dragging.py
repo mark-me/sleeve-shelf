@@ -169,7 +169,8 @@ def test_dragging_a_cluster_out_of_its_cabinet_asks_whether_the_rule_moves_along
     # Moved along: the rule names Kast now, and Undo puts it back too.
     moved = _drag(client, albums=[4, 5], shelf=2, following=[], rule=f"cluster:{rock}", rule_moves=True).get_json()
     assert [r.cabinet_id for r in store.load(LocationRule)] == [1]
-    assert 4 in [album for shelf in (1, 2, 3) for album in _proposed(client).get(shelf, [])]
+    # The rule does not reserve Kast: what stood there stays, and Fun House joins it where dropped.
+    assert _proposed(client)[1] == [1, 2, 3] and _proposed(client)[2] == [4]
     client.post("/layout/put-back?layout=proposal", json=moved["undo"])
     assert [r.cabinet_id for r in store.load(LocationRule)] == [2]
     assert _proposed(client)[4] == [4, 5]

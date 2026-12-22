@@ -28,8 +28,10 @@ def place(
 ) -> tuple[list[Spot], list[int]]:
     """Fill the shelves, honouring the cabinet some albums are bound to by a location rule.
 
-    A cabinet that a rule sends albums to holds only those albums; everything else runs over the
-    other cabinets. Bound albums that don't fit in their cabinet are left out, not put elsewhere.
+    A rule binds albums to a cabinet without reserving it: the albums without a rule run on over
+    every cabinet in turn, and a cabinet with bound albums takes as many of them as still fit next
+    to what is bound to it. Within a cabinet the albums keep the order they are given in. Bound
+    albums that don't fit in their cabinet are left out, not put elsewhere.
 
     Args:
         albums: As (id, width, mandatory cabinet or None) in shelf order.
@@ -41,25 +43,73 @@ def place(
     Returns:
         The spots, and the ids of the albums left out.
     """
-
-    def fill(album_widths, shelf_widths):
+    if all(cabinet_id is None for _, _, cabinet_id in albums):
+        # Without rules the row runs over all shelves at once, the boundaries free to fall anywhere.
+        widths = [(album_id, width) for album_id, width, _ in albums]
+        shelf_widths = [(shelf_id, width) for shelf_id, _, width in shelves]
         if standing is None:
-            return fill_shelves(album_widths, shelf_widths)
-        return fill_shelves_keeping(album_widths, shelf_widths, standing)
-
-    ruled = {cabinet_id for _, _, cabinet_id in albums if cabinet_id is not None}
-    spots, left_out = fill(
-        [(album_id, width) for album_id, width, cabinet_id in albums if cabinet_id is None],
-        [(shelf_id, width) for shelf_id, cabinet_id, width in shelves if cabinet_id not in ruled],
-    )
-    for cabinet in sorted(ruled):
-        bound_spots, bound_left = fill(
-            [(album_id, width) for album_id, width, cabinet_id in albums if cabinet_id == cabinet],
-            [(shelf_id, width) for shelf_id, cabinet_id, width in shelves if cabinet_id == cabinet],
-        )
-        spots += bound_spots
+            return fill_shelves(widths, shelf_widths)
+        return fill_shelves_keeping(widths, shelf_widths, standing)
+    rank = {album_id: index for index, (album_id, _, _) in enumerate(albums)}
+    width_of = {album_id: width for album_id, width, _ in albums}
+    free = [album_id for album_id, _, cabinet_id in albums if cabinet_id is None]
+    spots: list[Spot] = []
+    left_out: list[int] = []
+    for cabinet, shelf_widths in _cabinets(shelves):
+        bound = [album_id for album_id, _, cabinet_id in albums if cabinet_id == cabinet]
+        bound_spots, bound_left = fill_shelves([(a, width_of[a]) for a in bound], shelf_widths)
         left_out += bound_left
+        bound = [spot.album_id for spot in bound_spots]
+        # An album wider than every shelf here waits for a cabinet with a wider shelf.
+        widest = max(width for _, width in shelf_widths)
+        fitting = [album_id for album_id in free if width_of[album_id] <= widest + TOLERANCE_CM]
+        taken = fitting[: _most_that_fit(bound, fitting, width_of, rank, shelf_widths)]
+        row = sorted(bound + taken, key=rank.__getitem__)
+        chosen = set(taken)
+        free = [album_id for album_id in free if album_id not in chosen]
+        widths = [(album_id, width_of[album_id]) for album_id in row]
+        cabinet_spots, _none = (
+            fill_shelves(widths, shelf_widths)
+            if standing is None
+            else fill_shelves_keeping(widths, shelf_widths, standing)
+        )
+        spots += cabinet_spots
+    # Bound to a cabinet without a shelf to fill, or runs off the last shelf.
+    placed = {spot.album_id for spot in spots} | set(left_out)
+    left_out += [album_id for album_id, _, _ in albums if album_id not in placed]
     return spots, left_out
+
+
+def _cabinets(shelves: list[tuple[int, int, float]]) -> list[tuple[int, list[tuple[int, float]]]]:
+    """The shelves per cabinet, the cabinets in the order they are first walked to."""
+    grouped: dict[int, list[tuple[int, float]]] = {}
+    for shelf_id, cabinet_id, width in shelves:
+        grouped.setdefault(cabinet_id, []).append((shelf_id, width))
+    return list(grouped.items())
+
+
+def _most_that_fit(
+    bound: list[int],
+    free: list[int],
+    width_of: dict[int, float],
+    rank: dict[int, int],
+    shelf_widths: list[tuple[int, float]],
+) -> int:
+    """How many of the free albums, from the front, a cabinet takes next to its bound albums."""
+
+    def fits(count: int) -> bool:
+        row = sorted(bound + free[:count], key=rank.__getitem__)
+        return not fill_shelves([(a, width_of[a]) for a in row], shelf_widths)[1]
+
+    room = sum(width for _, width in shelf_widths) - sum(width_of[a] for a in bound)
+    # Never more than the width allows; then fewer until they fit on the shelves one by one.
+    count, used = 0, 0.0
+    while count < len(free) and used + width_of[free[count]] <= room + TOLERANCE_CM:
+        used += width_of[free[count]]
+        count += 1
+    while count > 0 and not fits(count):
+        count -= 1
+    return count
 
 
 def fill_shelves(
