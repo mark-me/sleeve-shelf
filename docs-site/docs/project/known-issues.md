@@ -9,12 +9,6 @@ Problems found and not fixed yet. **Decision** in the Issue column marks one tha
 | Before there is a collection, the welcome, upload and preview pages hide the whole menu: no link to the help and no choice of language; on a phone the menu button opens nothing | Low | A first-time user is left without help and perhaps in the wrong language; the owner meets it only once | [#102](https://github.com/mark-me/sleeve-shelf/issues/102) |
 | With a collection loaded, the workbook's preview says only in general that albums it does not list become unplaced and new ones are added, not how many or which | Low | Loading a workbook can take many albums off the shelves without the number shown first; they stay in the collection, and the layout before loading is kept as a version | [#104](https://github.com/mark-me/sleeve-shelf/issues/104) |
 
-## Command line
-
-| Issue | Risk | Impact | More |
-| ----- | ---- | ------ | ---- |
-| When `load` or `import-discogs` cannot read its file (a sheet or column missing, or no such file), it shows a Python traceback with the message only on its last line | Low | The reason is hard to find; nothing is loaded. The command line is the way around uploads on the work laptop | [#105](https://github.com/mark-me/sleeve-shelf/issues/105) |
-
 ## Discogs
 
 | Issue | Risk | Impact | More |

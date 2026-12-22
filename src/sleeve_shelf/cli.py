@@ -4,6 +4,10 @@ import argparse
 import getpass
 import os
 from pathlib import Path
+from typing import NoReturn
+from zipfile import BadZipFile
+
+from openpyxl.utils.exceptions import InvalidFileException
 
 from sleeve_shelf.access import remove_password, set_password
 from sleeve_shelf.library.albums import set_own_cover
@@ -50,15 +54,33 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _unreadable(parser, path: Path, reason: str) -> NoReturn:
+    parser.exit(1, f"Could not read {path}: {reason}\n")
+
+
 def _load(options, parser, data_dir, settings, store) -> None:
     # Same effect as the upload in the wizard, for when a browser can't upload.
-    result = load_initial_layout(options.workbook, settings.base_width_cm)
+    try:
+        result = load_initial_layout(options.workbook, settings.base_width_cm)
+    except OSError as error:
+        _unreadable(parser, options.workbook, error.strerror or str(error))
+    except (InvalidFileException, BadZipFile, KeyError):
+        _unreadable(parser, options.workbook, "it is not an Excel workbook (.xlsx)")
+    except ValueError as error:
+        _unreadable(parser, options.workbook, str(error))
     load_layout(store, result, settings.width_constants)
     print(f"Loaded {len(result.albums)} albums on {len(result.shelves)} shelves into {data_dir}")
 
 
 def _import_discogs(options, parser, data_dir, settings, store) -> None:
-    items = read_collection(options.export, settings.count_bonus_discs_as_vinyl)
+    try:
+        items = read_collection(options.export, settings.count_bonus_discs_as_vinyl)
+    except OSError as error:
+        _unreadable(parser, options.export, error.strerror or str(error))
+    except UnicodeDecodeError:
+        _unreadable(parser, options.export, "it is not a Discogs CSV export")
+    except ValueError as error:
+        _unreadable(parser, options.export, str(error))
     outcome = import_discogs_collection(store, items, settings.width_constants)
     print(
         f"{outcome.vinyl_count} vinyl releases ({outcome.skipped_non_vinyl} other skipped):"
@@ -68,18 +90,25 @@ def _import_discogs(options, parser, data_dir, settings, store) -> None:
     )
 
 
+def _image(parser, path: Path) -> bytes:
+    try:
+        return path.read_bytes()
+    except OSError as error:
+        _unreadable(parser, path, error.strerror or str(error))
+
+
 def _set_picture(options, parser, data_dir, settings, store) -> None:
     name = options.artist.casefold()
     artist = next((a for a in store.load(Artist) if a.name.casefold() == name), None)
     if artist is None:
         parser.exit(1, f"No artist is called {options.artist!r}\n")
-    if not set_picture(store, artist.id, options.image.read_bytes()):
+    if not set_picture(store, artist.id, _image(parser, options.image)):
         parser.exit(1, "That file is not a JPEG, PNG, GIF or WebP image of at most 5 MB\n")
     print(f"Picture of {artist.name} set")
 
 
 def _set_cover(options, parser, data_dir, settings, store) -> None:
-    if not set_own_cover(store, options.album, options.image.read_bytes()):
+    if not set_own_cover(store, options.album, _image(parser, options.image)):
         parser.exit(1, f"No album {options.album}, or that file is not a JPEG, PNG, GIF or WebP image of at most 5 MB\n")
     print(f"Cover of album {options.album} set")
 

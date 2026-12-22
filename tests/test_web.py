@@ -203,6 +203,33 @@ def test_workbook_can_be_loaded_from_the_command_line(tmp_path, monkeypatch, cap
     assert "Kind Of Blue" in create_app().test_client().get("/browse?shelf=2").text
 
 
+def test_the_command_line_says_why_it_cannot_read_a_file_without_a_traceback(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("SLEEVE_SHELF_DATA_DIR", str(tmp_path / "data"))
+    no_cluster = Workbook()
+    no_cluster.active.title = "Kastindeling"
+    no_cluster.active.append(["Locatie", "Vak", "Era-band (artiest)", "Artiest", "Titel"])
+    no_cluster.save(tmp_path / "no_cluster.xlsx")
+    (tmp_path / "text.xlsx").write_text("not a workbook")
+    (tmp_path / "wrong.csv").write_text("Artist,Title\nx,y\n")
+    (tmp_path / "latin.csv").write_bytes("Artist,Title\nS\xe9bastien,y\n".encode("latin-1"))
+
+    cases = [
+        (["load", str(tmp_path / "absent.xlsx")], "No such file or directory"),
+        (["load", str(tmp_path / "text.xlsx")], "it is not an Excel workbook (.xlsx)"),
+        (["load", str(tmp_path / "no_cluster.xlsx")], "Sheet 'Kastindeling' is missing columns: Cluster"),
+        (["import-discogs", str(tmp_path / "wrong.csv")], "The export is missing columns: Format, release_id"),
+        (["import-discogs", str(tmp_path / "latin.csv")], "it is not a Discogs CSV export"),
+        (["set-cover", "1", str(tmp_path / "absent.jpg")], "No such file or directory"),
+    ]
+    for arguments, reason in cases:
+        with pytest.raises(SystemExit) as stopped:
+            main(arguments)
+        error = capsys.readouterr().err
+        assert stopped.value.code == 1, arguments
+        assert error == f"Could not read {arguments[-1]}: {reason}\n", arguments
+    assert not (tmp_path / "data" / "albums.json").exists()
+
+
 def test_storage_lists_cabinets_with_how_full_each_shelf_is(client):
     _load(client)
 
