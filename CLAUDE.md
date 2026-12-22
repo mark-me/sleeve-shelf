@@ -4,7 +4,7 @@ A self-hosted, single-user Flask app that organizes a vinyl collection across ca
 
 The owner, Mark, writes in Dutch; reply in Dutch. Code, comments, UI copy and the documentation are in English.
 
-Follows the playbook, version 1 ([PLAYBOOK.md](https://github.com/mark-me/.github/blob/main/PLAYBOOK.md)). Read it before you change anything: it holds the docs, the roadmap and functional design, the known issues and decisions, the issues and the project board, and how to work here. What follows is particular to this repository.
+Follows the playbook, version 2.1 ([PLAYBOOK.md](https://github.com/mark-me/.github/blob/main/PLAYBOOK.md)). Read it before you change anything: it holds the docs, the roadmap and functional design, the known issues and decisions, the issues and the project board, and how to work here. What follows is particular to this repository.
 
 ## Where things stand
 
