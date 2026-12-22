@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-13 00:50+0100\n"
+"POT-Creation-Date: 2026-12-22 12:21+0100\n"
 "PO-Revision-Date: 2026-10-08 23:54+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -44,6 +44,11 @@ msgstr ""
 
 #: src/sleeve_shelf/web/clusters.py
 msgid "Only a cluster without artists, styles and rules can be removed."
+msgstr ""
+
+#: src/sleeve_shelf/web/discogs.py
+#, python-format
+msgid "The export lacks the columns: %(columns)s."
 msgstr ""
 
 #: src/sleeve_shelf/web/discogs.py
@@ -282,6 +287,16 @@ msgstr ""
 #: src/sleeve_shelf/web/settings.py
 #, python-format
 msgid "A password has at least %(num)d characters."
+msgstr ""
+
+#: src/sleeve_shelf/web/setup.py
+#, python-format
+msgid "The workbook has no sheet “%(sheet)s”."
+msgstr ""
+
+#: src/sleeve_shelf/web/setup.py
+#, python-format
+msgid "The sheet “%(sheet)s” lacks the columns: %(columns)s."
 msgstr ""
 
 #: src/sleeve_shelf/web/setup.py

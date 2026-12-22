@@ -10,7 +10,12 @@ from openpyxl.utils.exceptions import InvalidFileException
 
 from sleeve_shelf.library.collection import load_layout, start_empty
 from sleeve_shelf.config import load_settings
-from sleeve_shelf.ingestion.initial_load import InitialLoad, load_initial_layout
+from sleeve_shelf.ingestion.initial_load import (
+    InitialLoad,
+    MissingColumns,
+    MissingSheet,
+    load_initial_layout,
+)
 from sleeve_shelf.web.context import get_store, has_collection
 
 blueprint = Blueprint("setup", __name__, url_prefix="/setup")
@@ -27,6 +32,16 @@ def _read(path: Path) -> InitialLoad:
     settings = load_settings(current_app.config["DATA_DIR"])
     try:
         return load_initial_layout(path, settings.base_width_cm)
+    except MissingSheet as error:
+        raise ValueError(_("The workbook has no sheet “%(sheet)s”.", sheet=error.sheet)) from error
+    except MissingColumns as error:
+        raise ValueError(
+            _(
+                "The sheet “%(sheet)s” lacks the columns: %(columns)s.",
+                sheet=error.sheet,
+                columns=", ".join(error.columns),
+            )
+        ) from error
     except (InvalidFileException, BadZipFile, KeyError, OSError) as error:
         raise ValueError(_("This file could not be read as an Excel workbook (.xlsx).")) from error
 

@@ -36,7 +36,7 @@ from sleeve_shelf.insights.connections import musicians_of
 from sleeve_shelf.ingestion.discogs_api import (
     DiscogsClient,
 )
-from sleeve_shelf.ingestion.discogs_csv import CollectionItem, read_collection
+from sleeve_shelf.ingestion.discogs_csv import CollectionItem, MissingExportColumns, read_collection
 from sleeve_shelf.web.context import get_store
 from sleeve_shelf.web.jobs import EnrichmentJob
 
@@ -59,6 +59,10 @@ def _read(path: Path) -> list[CollectionItem]:
     settings = load_settings(_data_dir())
     try:
         return read_collection(path, settings.count_bonus_discs_as_vinyl)
+    except MissingExportColumns as error:
+        raise ValueError(
+            _("The export lacks the columns: %(columns)s.", columns=", ".join(error.columns))
+        ) from error
     except (UnicodeDecodeError, OSError) as error:
         raise ValueError(_("This file could not be read as a Discogs CSV export.")) from error
 
