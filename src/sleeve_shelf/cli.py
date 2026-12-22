@@ -12,10 +12,10 @@ from openpyxl.utils.exceptions import InvalidFileException
 from sleeve_shelf.access import remove_password, set_password
 from sleeve_shelf.library.albums import set_own_cover
 from sleeve_shelf.library.artists import set_picture
-from sleeve_shelf.library.collection import load_layout
+from sleeve_shelf.library.collection import layout_preview, load_layout
 from sleeve_shelf.config import data_directory, load_settings
 from sleeve_shelf.fetching.discogs_import import import_discogs_collection
-from sleeve_shelf.domain import Artist
+from sleeve_shelf.domain import Album, Artist
 from sleeve_shelf.fetching.enrichment import enrich_collection
 from sleeve_shelf.insights.connections import musicians_of
 from sleeve_shelf.ingestion.discogs_api import DiscogsClient, DiscogsError
@@ -68,8 +68,27 @@ def _load(options, parser, data_dir, settings, store) -> None:
         _unreadable(parser, options.workbook, "it is not an Excel workbook (.xlsx)")
     except ValueError as error:
         _unreadable(parser, options.workbook, str(error))
+    # Over a collection, what it changes is named as the preview in the browser names it: worked
+    # out before loading, as the albums are recognised against the collection as it was.
+    changes = layout_preview(store, result) if store.exists(Album) else None
     load_layout(store, result, settings.width_constants)
     print(f"Loaded {len(result.albums)} albums on {len(result.shelves)} shelves into {data_dir}")
+    if changes is not None:
+        _print_changes(changes["losing_place"], changes["added"])
+
+
+def _print_changes(losing_place: list[dict], added: list[dict]) -> None:
+    if not losing_place and not added:
+        print("Every album on a shelf kept a place, and no album was added.")
+    if losing_place:
+        lost = "1 album lost its place" if len(losing_place) == 1 else f"{len(losing_place)} albums lost their place"
+        print(f"{lost}; they stay in the collection, under Unplaced:")
+        for album in losing_place:
+            print(f"  {album['artist']} — {album['title']} (was on {album['place']})")
+    if added:
+        print("1 album was added:" if len(added) == 1 else f"{len(added)} albums were added:")
+        for album in added:
+            print(f"  {album['artist']} — {album['title']}")
 
 
 def _import_discogs(options, parser, data_dir, settings, store) -> None:
