@@ -1,8 +1,8 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/mark-me/sleeve-shelf/security/advisories/new
+    about: Report security problems privately, not as an issue; see SECURITY.md.
   - name: Documentation
     url: https://mark-me.github.io/sleeve-shelf/
     about: The user guide and the developer guide.
-  - name: Report a security vulnerability
-    url: https://github.com/mark-me/sleeve-shelf/security/advisories/new
-    about: Please report security problems privately, not as an issue.
