@@ -1,0 +1,69 @@
+name: Bug
+description: Something in the app doesn't work as it should, or as the guides say
+labels: ["bug"]
+projects: ["mark-me/4"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [known issues](https://mark-me.github.io/sleeve-shelf/project/known-issues/) first: the problem may be there already. For a **security problem**, do not use this form: report it privately, as SECURITY.md says.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What goes wrong
+      description: What you did, what you expected, and what happened instead.
+      placeholder: "1. Went to Layout\n2. Dragged an artist to another shelf\n3. …"
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Who notices it (the owner or a visitor), and what they see.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        - Looking things up (Home, Browse, albums and artists, Connections, Statistics)
+        - Managing the collection (Worklist, Layout, the proposal, widths, sorting)
+        - Discogs
+        - Settings, visitors and the password
+        - Running, backup and updating
+        - The help and the documentation
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      description: How likely it is to bite, and how bad it is when it does. The owner of the project may change it.
+      options:
+        - High
+        - Medium
+        - Low
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Under Settings, at the foot of each help page, or the image tag you run.
+      placeholder: "0.12.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: running
+    attributes:
+      label: How you run it
+      options:
+        - Docker image
+        - From the source with uv
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: The browser and device, steps to reproduce, screenshots, and lines from the log (`docker logs sleeve-shelf`). Please leave out your Discogs token and anything else private.

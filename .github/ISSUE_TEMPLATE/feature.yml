@@ -1,0 +1,37 @@
+name: Feature
+description: Something new the app should do, or do differently
+labels: ["feature"]
+projects: ["mark-me/4"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Some features are left out on purpose: check the [decisions](https://mark-me.github.io/sleeve-shelf/project/decisions/) and the [roadmap](https://mark-me.github.io/sleeve-shelf/project/roadmap/) first.
+
+        A feature that is planned gets a page in the [functional design](https://mark-me.github.io/sleeve-shelf/project/features/); this issue then holds the work.
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The problem it solves, at your shelves or in the app.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you see
+      description: The feature as the owner or a visitor would meet it.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: The checks that say the feature is finished.
+      value: |
+        - [ ] 
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Decisions
+      description: Does it clash with one of the decisions? If so, which one.
