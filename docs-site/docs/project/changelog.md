@@ -11,6 +11,7 @@ What changed for the user, per release. What is on the main branch but not relea
 #### 🔄 Changed
 
 - **The image**: `latest` is the newest release, no longer the newest code on the main branch, and the tag `main` is no longer updated. Each release also gets the tag of its version without the patch number, such as `0.12`, which then follows the fixes of that version
+- **The image**: `latest` and the tag such as `0.12` are built again every Monday from the newest release, so they get the security fixes of Debian, the image's base, between releases. A tag such as `0.12.0` stays the image it was released as
 
 ## 📚 Released
 

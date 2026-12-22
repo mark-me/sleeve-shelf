@@ -36,7 +36,9 @@ A GitHub Actions workflow (`.github/workflows/docker.yml`) runs the tests, then 
 | to `test` | `:test` | amd64 |
 | a tag `vX.Y.Z` on `main` | `:X.Y.Z`, `:X.Y`, `:X` (from 1.0.0 on), `:latest` | amd64, arm64 |
 
-`:latest` is the newest release. `:X.Y` follows the fixes of one version, such as `0.12`; `:X` follows a major version, from 1.0.0 on. A pre-release such as `v1.0.0-rc.1` gets only its own version. Every image is also tagged with its short commit SHA. The build stamps the image with a version that the app shows under Settings: `X.Y.Z` for a release, `X.Y.Z+test.<sha>` on `test`.
+`:latest` is the newest release. `:X.Y` follows the fixes of one version, such as `0.12`; `:X` follows a major version, from 1.0.0 on. Each goes to the newest release it covers: a patch for an older version, such as `v0.12.2` after `v0.13.0`, moves `:0.12` but not `:latest`. A pre-release such as `v1.0.0-rc.1` gets only its own version. An image a push made is also tagged with its short commit SHA.
+
+Every Monday at 04:00 the workflow builds the newest release again, with Debian's security fixes of that day, and moves `:X.Y`, `:X` and `:latest` to it; `:X.Y.Z` stays the image it was released as. The weekly run is on `main`, so it also writes the build cache that a release and the pull requests read: GitHub lets them read the cache of `main` only. The build stamps the image with a version that the app shows under Settings: `X.Y.Z` for a release, `X.Y.Z+test.<sha>` on `test`.
 
 `.github/workflows/docker-build.yml` builds the image for amd64 on a pull request that changes `docker/`, `.dockerignore`, `pyproject.toml` or `uv.lock`, and publishes nothing, so a broken build shows before `test` or a release.
 

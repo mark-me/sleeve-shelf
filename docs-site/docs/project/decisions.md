@@ -84,7 +84,7 @@ A decision that a test checks names the test. The others are checked when a chan
 
 ### D8 · Images for releases and the test branch; `latest` is the newest release {#d8}
 
-**Decided:** The Docker image is published for a release tag and for the `test` branch, not for a merge to `main`. A release `vX.Y.Z` gets the tags `X.Y.Z`, `X.Y`, from 1.0.0 on `X`, and `latest`; the `test` branch gets `test`. A pull request that changes what the image is made from builds it without publishing it.
+**Decided:** The Docker image is published for a release tag and for the `test` branch, not for a merge to `main`. A release `vX.Y.Z` gets the tags `X.Y.Z`, `X.Y`, from 1.0.0 on `X`, and `latest`; the `test` branch gets `test`. Every Monday the newest release is built again, with the security fixes of the base image, under `X.Y`, `X` and `latest`; `X.Y.Z` stays as it was released. A pull request that changes what the image is made from builds it without publishing it.
 
 **Why:** Most people run `latest`, and should get a version that went through a release, with its changelog. Testing happens on `test`, so an image of `main` added nothing.
 
