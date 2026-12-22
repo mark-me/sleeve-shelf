@@ -18,7 +18,8 @@ DOCS = ROOT / "docs-site" / "docs"
 def _headings() -> list[tuple[str, str]]:
     """Every level-2 heading of the guides, with the page it is on; code blocks left out.
 
-    The project pages (roadmap, designs, decisions) follow the playbook's headings, without emoji.
+    The project pages (roadmap, designs, decisions) follow the playbook's headings, without emoji; the
+    changelog marks its releases and kinds of change with emoji of its own.
     """
     found = []
     for page in sorted(DOCS.rglob("*.md")):
