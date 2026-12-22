@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from sleeve_shelf.domain import Album, ArtistEnrichment
+from sleeve_shelf.domain import Album, ArtistEnrichment, MusicianEnrichment
 from sleeve_shelf.ingestion.discogs_api import DiscogsClient
 from sleeve_shelf.persistence import JsonStore
 
@@ -68,6 +68,18 @@ def stored_names(data_dir: Path) -> set[str]:
             names.update(f"{folder}/{path.name}" for path in directory.iterdir())
     _names_cache[Path(data_dir)] = (signature, names)
     return set(names)
+
+
+def picture_records(store: JsonStore) -> list[ArtistEnrichment]:
+    """The lookups whose pictures are kept: of the artists, and of the musicians without an album.
+
+    Args:
+        store: The store of the collection.
+
+    Returns:
+        The records, the artists' first.
+    """
+    return [*store.load(ArtistEnrichment), *store.load(MusicianEnrichment)]
 
 
 def image_paths(albums: Iterable[Album], pictures: Iterable[ArtistEnrichment]) -> dict[str, str]:
@@ -167,7 +179,7 @@ def sharpen_small_images(store: JsonStore) -> int:
     """
     directory = store.data_dir / COVER_DIR
     stored = stored_names(store.data_dir)
-    albums, pictures = store.load(Album), store.load(ArtistEnrichment)
+    albums, pictures = store.load(Album), picture_records(store)
     paths = image_paths(albums, pictures)
     made = 0
     for small, large in image_pairs(albums, pictures).items():
@@ -186,7 +198,7 @@ def missing_images(
     Args:
         store: The store of the collection.
         albums: The albums, when the caller has them already.
-        pictures: The artist records, when the caller has them already.
+        pictures: The artist and musician records, when the caller has them already.
 
     Returns:
         The addresses of those images.
@@ -194,7 +206,7 @@ def missing_images(
     stored = stored_names(store.data_dir)
     paths = image_paths(
         store.load(Album) if albums is None else albums,
-        store.load(ArtistEnrichment) if pictures is None else pictures,
+        picture_records(store) if pictures is None else pictures,
     )
     return [
         url
@@ -226,7 +238,7 @@ def download_images(
         How many came in.
     """
     directory = store.data_dir / COVER_DIR
-    albums, pictures = store.load(Album), store.load(ArtistEnrichment)
+    albums, pictures = store.load(Album), picture_records(store)
     paths = image_paths(albums, pictures)
     small_of = {large: small for small, large in image_pairs(albums, pictures).items()}
     large_of = {small: large for large, small in small_of.items()}
@@ -269,7 +281,7 @@ def sort_into_folders(store: JsonStore) -> int:
         return 0
     folder_of = {
         Path(path).name: Path(path).parent.name
-        for path in image_paths(store.load(Album), store.load(ArtistEnrichment)).values()
+        for path in image_paths(store.load(Album), picture_records(store)).values()
     }
     moved = 0
     for path in loose:

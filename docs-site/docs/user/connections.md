@@ -35,6 +35,7 @@ Search an artist on the screen, or press **Connections** on an artist's page. Th
 
 - **Two steps out** adds whom those are tied to, by anything but a song, or the network would hold most of your jazz.
 - Every artist shows its **picture**, with its cluster's colour round it. A joint billing, which has no picture of its own, borrows that of an artist it names, with a dashed ring.
+- A **musician** shows their picture framed as a diamond, so you tell them from the artists at a glance; one Discogs has no picture of stays a plain diamond.
 - **Your way here**, above the heading, holds the artists you put in the middle one after another, and takes you back. Switches you change stay as you set them along the way.
 
 **Find records to pull from the shelf.** Below the network the same ties are listed, with the songs two artists share. Each tie's albums are folded away under their number; lighting up an artist offers **Its albums in the list**. They are:
@@ -65,7 +66,7 @@ The switches above the network show or hide each kind of tie.
 | **Same label** | albums of both on one record label — of your own pressing, so a reissue label counts too. Starts switched off. Labels that reissue others' records tie no one; which those are is a list under [Settings](settings.md) |
 | **Same song** | albums of both have the same song — *Summertime*, *'Round Midnight*; the more songs, the thicker the line |
 
-**Musicians** are points too, besides the artists in your collection. They have no artist page, but tapping one shows the albums they are on.
+**Musicians** are points too, besides the artists in your collection. They have no artist page, but tapping one shows the albums they are on. Their pictures come with the fetch run, which stores them with the artists' pictures.
 
 Members and other names are known once the fetch run has fetched the artists from Discogs; songs and credits once it has fetched the releases.
 

@@ -22,7 +22,7 @@ Planned features first, then those released, in the order a user meets them.
 | Release | Feature | Status | Issue |
 | ------- | ------- | ------ | ----- |
 | [v0.12.0](../roadmap.md#v0120) | [Dragging families and clusters](drag-families-clusters.md) | Planned | [#83](https://github.com/mark-me/sleeve-shelf/issues/83) |
-| [v0.12.0](../roadmap.md#v0120) | [Musicians with their picture](musician-pictures.md) | Planned | [#91](https://github.com/mark-me/sleeve-shelf/issues/91) |
+| [v0.12.0](../roadmap.md#v0120) | [Musicians with their picture](musician-pictures.md) | Done | [#91](https://github.com/mark-me/sleeve-shelf/issues/91) |
 | [v0.13.0](../roadmap.md#v0130) | [Widths tuned to the real shelves](widths-tuned.md) | Planned | [#84](https://github.com/mark-me/sleeve-shelf/issues/84) |
 | [v1.0.0](../roadmap.md#v100) | [Upgrading without losing anything](upgrade-test.md) | Planned | [#96](https://github.com/mark-me/sleeve-shelf/issues/96) |
 | [v1.0.0](../roadmap.md#v100) | [The guides describe what the app does](guides-checked.md) | Planned | [#97](https://github.com/mark-me/sleeve-shelf/issues/97) |

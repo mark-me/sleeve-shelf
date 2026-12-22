@@ -827,6 +827,28 @@ def test_the_network_draws_only_pictures_kept_with_the_app(tmp_path):
     assert pictures[6] is None
 
 
+def test_a_musician_shows_the_picture_the_fetch_run_stored_and_it_is_counted(tmp_path):
+    store = _session_collection(tmp_path / "data")
+    chambers, large = "https://i.discogs.com/chambers-s.jpg", "https://i.discogs.com/chambers.jpg"
+    store.save(MusicianEnrichment, [MusicianEnrichment(900, large, chambers, FETCHED)])
+    before = fetch_overview(store)["covers_progress"]
+
+    def pictures():
+        rows = create_app(tmp_path / "data").test_client().get("/connections/network.json").get_json()["artists"]
+        return {row[0]: row[4:] for row in rows}
+
+    # Still at Discogs: a diamond without a picture, as a canvas draws only what the app keeps.
+    assert pictures()[-900] == [None, False]
+    folder = tmp_path / "data" / COVER_DIR / ARTIST_DIR
+    folder.mkdir(parents=True)
+    (folder / cover_name(chambers)).write_bytes(b"jpeg")
+
+    assert pictures()[-900] == [f"/covers/{ARTIST_DIR}/{cover_name(chambers)}", False]
+    # Kept with the artists' pictures, and counted in the same bar: both sizes, one of them in.
+    assert before == [0, 2]
+    assert fetch_overview(store)["covers_progress"] == [1, 2]
+
+
 def test_the_tab_stands_next_to_browse_and_an_artists_page_links_to_it(client):
     assert 'href="/connections/"' in client.get("/browse").get_data(as_text=True)
     assert 'href="/connections/?artist=1"' in client.get("/artists/1").get_data(as_text=True)
@@ -861,7 +883,7 @@ class _Lookups:
     """Discogs as the fetch run asks it: every artist's record, and which were asked for."""
 
     def __init__(self, stop_after=None):
-        self.asked, self.stop_after = [], stop_after
+        self.asked, self.images, self.stop_after = [], [], stop_after
 
     def artist(self, artist_id):
         if self.stop_after is not None and len(self.asked) >= self.stop_after:
@@ -870,6 +892,7 @@ class _Lookups:
         return ArtistEnrichment(artist_id, "https://i.discogs.com/x.jpg", "https://i.discogs.com/s.jpg", FETCHED, (), (103,), ())
 
     def image(self, url):
+        self.images.append(url)
         return None
 
 
@@ -890,7 +913,9 @@ def test_the_fetch_run_looks_up_the_musicians_whose_band_leaves_them_out(tmp_pat
 
     lookups = enrich_collection(store, client, lambda done, total: seen.append((done, total)), musicians=musicians_of)
 
-    assert client.asked == [900] and lookups == 1 and seen == [(1, 1)]
+    # The lookup, then its picture in both sizes, kept with those of the artists.
+    assert client.asked == [900] and lookups == 3 and seen == [(1, 1), (2, 3), (3, 3)]
+    assert client.images == ["https://i.discogs.com/s.jpg", "https://i.discogs.com/x.jpg"]
     assert {(link.one, link.other): link.ties for link in network(store).links}[(-900, 3)] == (Tie.MEMBER,)
     # Apart from the artists, so no family, cluster or picture goes by it; and only once.
     assert store.load(ArtistEnrichment) == artists_before
