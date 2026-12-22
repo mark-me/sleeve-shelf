@@ -8,7 +8,9 @@ What changed for the user, per release. What is on the main branch but not relea
 
 ## 🚧 Unreleased
 
-Nothing yet.
+#### 🔄 Changed
+
+- **The image**: `latest` is the newest release, no longer the newest code on the main branch, and the tag `main` is no longer updated. Each release also gets the tag of its version without the patch number, such as `0.12`, which then follows the fixes of that version
 
 ## 📚 Released
 

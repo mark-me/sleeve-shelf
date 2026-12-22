@@ -82,3 +82,13 @@ A decision that a test checks names the test. The others are checked when a chan
 
 **Rules out:** a service worker; using the app offline on a phone.
 
+### D8 · Images for releases and the test branch; `latest` is the newest release {#d8}
+
+**Decided:** The Docker image is published for a release tag and for the `test` branch, not for a merge to `main`. A release `vX.Y.Z` gets the tags `X.Y.Z`, `X.Y`, from 1.0.0 on `X`, and `latest`; the `test` branch gets `test`. A pull request that changes what the image is made from builds it without publishing it.
+
+**Why:** Most people run `latest`, and should get a version that went through a release, with its changelog. Testing happens on `test`, so an image of `main` added nothing.
+
+**Rules out:** `latest` pointing to anything but the newest release; publishing an image of `main`.
+
+**Checked by:** `.github/workflows/docker.yml`.
+

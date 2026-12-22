@@ -1,8 +1,9 @@
 name: Checks
 
 # The checks every change passes: ruff, the tests and the documentation build. On a pull request,
-# and on a push to any branch but main and test, where the Docker workflow runs the same tests
-# before it builds an image and the documentation workflow builds the site.
+# and on a push to any branch but main and test. A change reaches main only through a pull
+# request, which ran them; on test the Docker workflow runs the same tests before it builds an
+# image, and the documentation workflow builds the site.
 on:
   pull_request:
   push:
