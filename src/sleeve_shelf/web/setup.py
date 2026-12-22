@@ -1,6 +1,5 @@
 """Onboarding wizard for first use: welcome, then the initial load."""
 
-from collections import Counter
 from pathlib import Path
 from zipfile import BadZipFile
 
@@ -8,7 +7,7 @@ from flask import Blueprint, current_app, redirect, render_template, request, ur
 from flask_babel import gettext as _
 from openpyxl.utils.exceptions import InvalidFileException
 
-from sleeve_shelf.library.collection import load_layout, start_empty
+from sleeve_shelf.library.collection import layout_preview, load_layout, start_empty
 from sleeve_shelf.config import load_settings
 from sleeve_shelf.ingestion.initial_load import (
     InitialLoad,
@@ -80,27 +79,8 @@ def upload():
         pending.unlink(missing_ok=True)
         return _upload_error(str(error))
 
-    albums_per_shelf = Counter(placement.shelf_id for placement in load.placements)
-    cabinets = [
-        {
-            "name": cabinet.name,
-            "shelves": [
-                {"name": shelf.name, "albums": albums_per_shelf[shelf.id]}
-                for shelf in load.shelves
-                if shelf.cabinet_id == cabinet.id
-            ],
-        }
-        for cabinet in load.cabinets
-    ]
     return render_template(
-        "setup/preview.html",
-        cabinets=cabinets,
-        album_count=len(load.albums),
-        artist_count=len(load.artists),
-        cluster_count=len(load.clusters),
-        shelf_count=len(load.shelves),
-        unplaced_count=len(load.albums) - len(load.placements),
-        has_collection=has_collection(),
+        "setup/preview.html", **layout_preview(get_store(), load), has_collection=has_collection()
     )
 
 

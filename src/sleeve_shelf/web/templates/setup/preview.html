@@ -17,6 +17,32 @@
 
   {% if has_collection %}
   <div class="ss-alert mt-3">{{ _('Loading this workbook only changes where your albums stand. Albums, Discogs links, styles and families are kept; albums the workbook does not list become unplaced, and new ones are added.') }}</div>
+  {# What loading takes off the shelves and adds, counted and named before anything happens. #}
+  <div class="ss-card mt-3">
+    {% if not losing_place and not added %}
+    <div class="ss-card-body">{{ _('Every album on a shelf keeps a place, and no album is added.') }}</div>
+    {% endif %}
+    {% if losing_place %}
+    <details class="ss-stat-row" id="losing-place">
+      <summary><strong>{{ ngettext('%(num)d album loses its place', '%(num)d albums lose their place', losing_place | length) }}</strong> <span class="ss-muted small">· {{ _('they stay in the collection, under Unplaced') }}</span></summary>
+      <ul class="ss-album-list mt-2">
+        {% for album in losing_place %}
+        <li>{{ album.artist }} — {{ album.title }} <span class="ss-muted">&middot; {{ _('now on %(place)s', place=album.place) }}</span></li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+    {% if added %}
+    <details class="ss-stat-row" id="added">
+      <summary><strong>{{ ngettext('%(num)d album is added', '%(num)d albums are added', added | length) }}</strong></summary>
+      <ul class="ss-album-list mt-2">
+        {% for album in added %}
+        <li>{{ album.artist }} — {{ album.title }}</li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+  </div>
   {% endif %}
 
   <form class="d-flex gap-2 mt-3" method="post" action="{{ url_for('setup.confirm') }}">

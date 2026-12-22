@@ -18,7 +18,8 @@ Known issues to settle in this release:
 - ✅ The upload and preview pages of the workbook looked at · [#81](https://github.com/mark-me/sleeve-shelf/issues/81)
 - ✅ The menu, with help and language, before there is a collection · [#102](https://github.com/mark-me/sleeve-shelf/issues/102)
 - ✅ The errors from reading a workbook or a Discogs export translated · [#103](https://github.com/mark-me/sleeve-shelf/issues/103)
-- The workbook's preview counting the albums that become unplaced and are added · [#104](https://github.com/mark-me/sleeve-shelf/issues/104)
+- ✅ The workbook's preview counting the albums that become unplaced and are added · [#104](https://github.com/mark-me/sleeve-shelf/issues/104)
+- The `load` command naming the albums that lost their place or were added · [#112](https://github.com/mark-me/sleeve-shelf/issues/112)
 - ✅ The command line saying why it cannot read a file, without a traceback · [#105](https://github.com/mark-me/sleeve-shelf/issues/105)
 
 ## v0.13.0 · Measured shelves {#v0130}

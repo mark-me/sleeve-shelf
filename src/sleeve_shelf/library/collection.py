@@ -1,6 +1,6 @@
 """Application services for the collection as a whole: loading a layout, or starting empty."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import replace
 
 from sleeve_shelf.domain import (
@@ -19,6 +19,7 @@ from sleeve_shelf.domain import (
     Style,
     UnrelatedArtists,
     WidthConstants,
+    in_order,
     settle_order,
 )
 from sleeve_shelf.ingestion.initial_load import InitialLoad
@@ -190,6 +191,82 @@ class _Merged:
         self.store.save(ArtistClusterAssignment, self.assignments)
         self.store.save(EraBand, self.era_bands)
         self.store.save(Album, self.albums)
+
+
+def layout_preview(store: JsonStore, load: InitialLoad) -> dict:
+    """What a workbook holds, and what loading it would change; nothing is saved.
+
+    Over a stored collection it says which albums would lose their place and which would be added,
+    recognised as loading recognises them, so nothing is moved or added unseen.
+
+    Args:
+        store: The store of the collection.
+        load: What the workbook holds.
+
+    Returns:
+        What the preview's template uses, by name.
+    """
+    per_shelf = Counter(placement.shelf_id for placement in load.placements)
+    preview = {
+        "cabinets": [
+            {
+                "name": cabinet.name,
+                "shelves": [
+                    {"name": shelf.name, "albums": per_shelf[shelf.id]}
+                    for shelf in load.shelves
+                    if shelf.cabinet_id == cabinet.id
+                ],
+            }
+            for cabinet in load.cabinets
+        ],
+        "album_count": len(load.albums),
+        "artist_count": len(load.artists),
+        "cluster_count": len(load.clusters),
+        "shelf_count": len(load.shelves),
+        "unplaced_count": len(load.albums) - len(load.placements),
+        "losing_place": [],
+        "added": [],
+    }
+    if store.exists(Album):
+        preview.update(_layout_changes(store, load))
+    return preview
+
+
+def _layout_changes(store: JsonStore, load: InitialLoad) -> dict:
+    """The albums loading would take off the shelves, and those it would add, as loading does it."""
+    stored_albums = store.load(Album)
+    known = {album.id for album in stored_albums}
+    merged = _Merged(store, load, list(stored_albums))
+    placed = {placement.album_id for placement in load.placements}
+    keeps_place = {merged.stored(loaded).id for loaded in load.albums if loaded.id in placed}
+    names = {artist.id: artist.name for artist in merged.artists}
+    by_id = {album.id: album for album in merged.albums}
+    losing = [p for p in store.load(Placement) if p.album_id not in keeps_place and p.album_id in by_id]
+    return {
+        "losing_place": [
+            {"artist": names[by_id[p.album_id].artist_id], "title": by_id[p.album_id].title, "place": place}
+            for p, place in _in_walking_order(store, losing)
+        ],
+        "added": [
+            {"artist": names[album.artist_id], "title": album.title}
+            for album in merged.albums
+            if album.id not in known
+        ],
+    }
+
+
+def _in_walking_order(store: JsonStore, placements: list[Placement]) -> list[tuple[Placement, str]]:
+    """The placements in the order the shelves are walked, each with its cabinet and shelf named."""
+    cabinets = in_order(store.load(Cabinet))
+    shelves = {shelf.id: shelf for shelf in in_order(store.load(Shelf))}
+    cabinet_rank = {cabinet.id: rank for rank, cabinet in enumerate(cabinets)}
+    shelf_rank = {shelf_id: rank for rank, shelf_id in enumerate(shelves)}
+    cabinet_name = {cabinet.id: cabinet.name for cabinet in cabinets}
+    ordered = sorted(
+        placements,
+        key=lambda p: (cabinet_rank[shelves[p.shelf_id].cabinet_id], shelf_rank[p.shelf_id], p.position),
+    )
+    return [(p, f"{cabinet_name[shelves[p.shelf_id].cabinet_id]} · {shelves[p.shelf_id].name}") for p in ordered]
 
 
 def update_layout(
