@@ -10,6 +10,7 @@ What changed for the user, per release. What is on the main branch but not relea
 
 #### Fixed
 
+- Before there is a collection, the menu offers the help, opening at the first start, and the choice of language; on a phone its button opened nothing.
 - A workbook missing its sheet or a column, and a Discogs export missing a column, is now reported in the language of the app, with the sheet and columns it lacks.
 - The `load`, `import-discogs`, `set-picture` and `set-cover` commands say in one line why they cannot read a file, without a traceback.
 

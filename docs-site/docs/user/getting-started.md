@@ -37,7 +37,7 @@ Your collection lives in the `/data` volume, so it survives updates of the conta
 
 ## 🌱 First start
 
-On the first visit the app offers two ways in.
+On the first visit the app offers two ways in. Until one is taken, the menu holds only **Help**, which opens at this part of the guide, and the other language.
 
 **You already worked out a layout.** Upload the Excel workbook in which you keep your cabinet layout (`docs/import_example.xlsx` in the repository shows the expected shape). The app reads your cabinets, shelves, clusters and albums from it, shows a preview, and opens on Browse / Search once you confirm. Nothing else needs to be set up.
 

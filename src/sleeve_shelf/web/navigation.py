@@ -165,6 +165,7 @@ PAGE_HELP = {
     "artists.edit": "user/albums-and-artists/#an-artists-page",
     "albums.widths": "user/widths/#album-widths",
     "storage.measure": "user/widths/#measure-your-shelves",
+    "setup.welcome": "user/getting-started/#first-start",
     "setup.upload_form": "user/getting-started/#first-start",
     "setup.upload": "user/getting-started/#first-start",
 }
