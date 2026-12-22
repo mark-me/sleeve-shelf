@@ -6,7 +6,7 @@ As a network around one artist or over the whole collection. Visitors may look t
 from flask import Blueprint, abort, jsonify, redirect, render_template, request, url_for
 
 from sleeve_shelf.library.artists import picture_thumb
-from sleeve_shelf.domain import Artist, ArtistEnrichment, sort_name
+from sleeve_shelf.domain import Artist, ArtistEnrichment, MusicianEnrichment, sort_name
 from sleeve_shelf.insights.connections import network, set_unrelated, ties_of, unrelated_pairs
 from sleeve_shelf.insights.network import way
 from sleeve_shelf.insights.ties import Tie
@@ -146,7 +146,7 @@ def data():
 
 
 def _pictures(store) -> dict[int, tuple[str, bool]]:
-    """The small picture of each artist that has one kept in the data directory.
+    """The small picture of each artist, and each musician, that has one kept in the data directory.
 
     As (address, borrowed): the owner's own, else the one a sync stored. One still at Discogs is
     left out: the network draws on a canvas, which takes images from the app itself only, and it
@@ -165,13 +165,21 @@ def _pictures(store) -> dict[int, tuple[str, bool]]:
     for artist in artists:
         if artist.picture_file:
             found[artist.id] = (url_for("artists.picture", name=picture_thumb(store, artist)), False)
-        elif artist.discogs_artist_id in thumbs:
-            local = local_cover(thumbs[artist.discogs_artist_id])
-            if local != thumbs[artist.discogs_artist_id]:
-                found[artist.id] = (local, False)
+        elif stored := _stored(thumbs.get(artist.discogs_artist_id)):
+            found[artist.id] = (stored, False)
     for artist_id, named in names_inside(artists, unrelated_pairs(store)).items():
         if artist_id not in found:
             lender = next((other for other in named if other in found and not found[other][1]), None)
             if lender is not None:
                 found[artist_id] = (found[lender][0], True)
+    # A musician without an album is a point of its own, below zero: its Discogs id turned round.
+    for record in store.load(MusicianEnrichment):
+        if stored := _stored(record.thumb_url):
+            found[-record.discogs_artist_id] = (stored, False)
     return found
+
+
+def _stored(url: str | None) -> str | None:
+    """The address of the stored copy of an image at Discogs; None while it is not stored."""
+    local = local_cover(url)
+    return local if url and local != url else None

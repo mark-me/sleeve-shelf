@@ -132,9 +132,9 @@ class ArtistEnrichment:
 
 @dataclass(frozen=True, slots=True)
 class MusicianEnrichment(ArtistEnrichment):
-    """The same lookup for a musician without an album in the collection: only its bands are used.
+    """The same lookup for a musician without an album in the collection: its bands and its picture.
 
-    Kept apart from those of the artists, so that it bears on no family, cluster or picture.
+    Kept apart from those of the artists, so that it bears on no family, cluster or artist's picture.
     """
 
 

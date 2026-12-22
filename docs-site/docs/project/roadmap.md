@@ -7,7 +7,7 @@ What comes next, per release. Each line links to its design and its issue; ✅ m
 Working on a proposal with the whole collection in view. Nothing in it waits for measuring.
 
 - Drag a whole family or cluster in the proposal, with what stands behind moving on through all cabinets · [Design](features/drag-families-clusters.md) · [#83](https://github.com/mark-me/sleeve-shelf/issues/83)
-- Musicians in Connections with their picture · [Design](features/musician-pictures.md) · [#91](https://github.com/mark-me/sleeve-shelf/issues/91)
+- ✅ Musicians in Connections with their picture · [Design](features/musician-pictures.md) · [#91](https://github.com/mark-me/sleeve-shelf/issues/91)
 
 Known issues to settle in this release:
 

@@ -3,7 +3,7 @@
 from math import ceil
 
 from sleeve_shelf.domain import Album, Artist, ArtistEnrichment, MatchProposal, MusicianEnrichment, ReleaseEnrichment
-from sleeve_shelf.fetching.covers import image_paths, missing_images, stored_names
+from sleeve_shelf.fetching.covers import image_paths, missing_images, picture_records, stored_names
 from sleeve_shelf.fetching.enrichment import releases_to_fetch
 from sleeve_shelf.ingestion.discogs_api import SECONDS_BETWEEN_IMAGES, SECONDS_BETWEEN_REQUESTS
 from sleeve_shelf.persistence import JsonStore
@@ -33,8 +33,10 @@ def fetch_overview(store: JsonStore, musicians: frozenset[int] | set[int] = froz
     pictures = store.load(ArtistEnrichment)
     pictures_by_id = {p.discogs_artist_id: p for p in pictures}
     pictured = set(pictures_by_id)
-    images = image_paths(albums, pictures)
-    images_missing = len(missing_images(store, albums, pictures))
+    # The pictures of the musicians are stored and counted with those of the artists.
+    records = picture_records(store)
+    images = image_paths(albums, records)
+    images_missing = len(missing_images(store, albums, records))
     names = stored_names(store.data_dir)
     images_stored = sum(path in names for path in images.values())
     to_fetch_pictures = sum(

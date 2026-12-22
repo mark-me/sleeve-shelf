@@ -9,7 +9,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import fields, replace
 
 from sleeve_shelf.library.collection import ensure_cluster_order
-from sleeve_shelf.fetching.covers import download_images, image_urls, missing_images
+from sleeve_shelf.fetching.covers import download_images, image_urls, missing_images, picture_records
 from sleeve_shelf.domain import (
     Album,
     Artist,
@@ -145,17 +145,21 @@ def enrich_collection(
                 _save_cache(store, releases, masters, pictures)
                 saved = done
         _save_cache(store, releases, masters, pictures)
-        done += _fetch_musicians(
+        looked_up = _fetch_musicians(
             store, client, musicians(store), lambda count, total_: progress(done + count, total + total_),
             lambda count, total_: part("pictures", named_count + count, named_count + total_),
         )
+        # Counted in the total too, or the images that follow would run past it.
+        done += looked_up
+        total += looked_up
     finally:
         _save_cache(store, releases, masters, pictures)
     apply_enrichment(store)
     # Last of all: the images themselves, so the pages show them without Discogs.
-    urls = missing_images(store, albums, pictures.values())
+    records = picture_records(store)
+    urls = missing_images(store, albums, records)
     total += len(urls)
-    stored = len(image_urls(albums, pictures.values())) - len(urls)
+    stored = len(image_urls(albums, records)) - len(urls)
     part("covers", stored, stored + len(urls))
 
     def image_progress(count: int) -> None:
