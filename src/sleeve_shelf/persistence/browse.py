@@ -15,6 +15,7 @@ from sleeve_shelf.domain import (
     Placement,
     ReleaseEnrichment,
     Shelf,
+    shown_names,
 )
 from sleeve_shelf.persistence.store import JsonStore
 
@@ -287,8 +288,10 @@ class BrowseQueries:
             """,
             parameters,
         )
+        # The search goes by the name as Discogs has it, the row by the one shown.
+        names = self._store.remembered("shown names", lambda: shown_names(self._store.load(Artist)))
         return [
-            AlbumRow(*row[:-1], tracks=tuple(tuple(track) for track in row[-1] or ()))
+            AlbumRow(row[0], names[row[10]], *row[2:-1], tracks=tuple(tuple(track) for track in row[-1] or ()))
             for row in rows
         ]
 

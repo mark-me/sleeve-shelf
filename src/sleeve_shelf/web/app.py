@@ -45,7 +45,7 @@ from sleeve_shelf.web import (
 from sleeve_shelf.web import help as help_screen
 from sleeve_shelf.web import proposal as proposal_screen
 from sleeve_shelf.web.cluster_colours import cluster_style
-from sleeve_shelf.web.context import get_store, has_collection
+from sleeve_shelf.web.context import artist_name, get_store, has_collection
 from sleeve_shelf.web.help import help_url
 from sleeve_shelf.shelving.waiting import menu_counts
 
@@ -133,6 +133,7 @@ def create_app(data_dir: str | Path | None = None) -> Flask:
     app.register_blueprint(home.blueprint)
     app.register_blueprint(recognise.blueprint)
     app.register_blueprint(reorganising.blueprint)
+    app.add_template_filter(artist_name, "artist_name")
     app.add_template_filter(covers.local_cover, "local_cover")
     app.add_template_filter(language.decimal, "decimal")
     app.add_template_filter(language.editable, "editable")

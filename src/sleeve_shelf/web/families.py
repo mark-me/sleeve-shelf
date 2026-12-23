@@ -3,7 +3,7 @@
 from flask import Blueprint, redirect, render_template, request, url_for
 from flask_babel import gettext as _
 
-from sleeve_shelf.domain import Artist
+from sleeve_shelf.domain import Artist, find_by_name
 from sleeve_shelf.library import alias_groups
 from sleeve_shelf.web.context import get_store
 
@@ -109,8 +109,8 @@ def add_member(group_id: int):
         group_id: The family.
     """
     store = get_store()
-    name = request.form.get("artist", "").strip().casefold()
-    artist = next((a for a in store.load(Artist) if a.name.casefold() == name), None)
+    name = request.form.get("artist", "").strip()
+    artist = find_by_name(store.load(Artist), name)
     if artist is None:
         return _back(f"family-{group_id}", _("Choose an artist from the list."))
     alias_groups.set_family(store, artist.id, group_id)

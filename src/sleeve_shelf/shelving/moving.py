@@ -23,6 +23,7 @@ from sleeve_shelf.domain import (
     find_by_id,
     in_order,
     sort_name,
+    shown_names,
 )
 from sleeve_shelf.persistence import JsonStore
 from sleeve_shelf.shelving.placing import ShelvesChanged, proposal_edit
@@ -184,11 +185,11 @@ def selection(
         album = find_by_id(store.load(Album), item_id)
         if album is None:
             return None
-        artist = find_by_id(store.load(Artist), album.artist_id)
-        name = f"{artist.name} — {album.title}" if artist else album.title
+        artist = shown_names(store.load(Artist)).get(album.artist_id)
+        name = f"{artist} — {album.title}" if artist else album.title
         return Selection(kind, item_id, name, (item_id,))
     names = {
-        Kind.ARTIST: {artist.id: artist.name for artist in store.load(Artist)},
+        Kind.ARTIST: shown_names(store.load(Artist)),
         Kind.FAMILY: {group.id: group.label for group in store.load(AliasGroup)},
         Kind.CLUSTER: {cluster.id: cluster.name for cluster in store.load(Cluster)},
     }[kind]
@@ -278,7 +279,7 @@ def find(
         name = sort_name(name)
         return all(word in name for word in words)
 
-    artists = {artist.id: artist.name for artist in store.load(Artist)}
+    artists = shown_names(store.load(Artist))
     found: list[tuple[Kind, int, str, int]] = []
     # How many albums each would move, from one sorting of the collection for all of them.
     on_shelves = _sorted_on_shelves(store, layout)
@@ -469,7 +470,7 @@ def cluster_offer(store: JsonStore, chosen: Selection, next_to: int | None) -> d
     unit = next((u for u in sort_collection(store).units if moved.artist_id in u.artist_ids), None)
     if unit is not None and unit.cluster_id == theirs.cluster_id:
         return None
-    names = {artist.id: artist.name for artist in store.load(Artist)}
+    names = shown_names(store.load(Artist))
     clusters = {cluster.id: cluster.name for cluster in store.load(Cluster)}
     return {
         "artist_id": moved.artist_id,

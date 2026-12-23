@@ -12,6 +12,7 @@ from sleeve_shelf.domain import (
     LocationRule,
     LocationRuleTarget,
     in_order,
+    shown_names,
 )
 from sleeve_shelf.shelving.placing import remove_rule, set_rule
 from sleeve_shelf.shelving.rule_suggestions import (
@@ -26,7 +27,7 @@ blueprint = Blueprint("rules", __name__, url_prefix="/rules")
 
 def _targets(store) -> dict[LocationRuleTarget, dict[int, str]]:
     """Everything a rule can point at, by kind: id to the name it is shown and chosen by."""
-    artists = {artist.id: artist.name for artist in store.load(Artist)}
+    artists = shown_names(store.load(Artist))
     return {
         LocationRuleTarget.CLUSTER: {c.id: c.name for c in store.load(Cluster)},
         LocationRuleTarget.ALIAS_GROUP: {g.id: g.label for g in store.load(AliasGroup)},

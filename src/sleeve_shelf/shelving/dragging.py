@@ -21,6 +21,7 @@ from sleeve_shelf.domain import (
     ProposedPlacement,
     Shelf,
     clusters_in_order,
+    shown_names,
 )
 from sleeve_shelf.library.taking_part import usable_shelves
 from sleeve_shelf.persistence import JsonStore
@@ -79,12 +80,13 @@ def drag_groups(store: JsonStore, level: Level) -> dict:
     artist_of = {album.id: album.artist_id for album in store.load(Album)}
     artists = {artist.id: artist for artist in store.load(Artist)}
     if level is Level.FAMILY:
+        shown = shown_names(artists.values())
         labels = {group.id: group.label for group in store.load(AliasGroup)}
 
         def group(artist_id: int) -> tuple[str, str | None, str | None]:
             artist = artists.get(artist_id)
             if artist is None or artist.alias_group_id is None:
-                return f"artist-{artist_id}", artist.name if artist else None, None
+                return f"artist-{artist_id}", shown.get(artist_id), None
             family = artist.alias_group_id
             return f"family-{family}", labels.get(family), f"{LocationRuleTarget.ALIAS_GROUP}:{family}"
     else:

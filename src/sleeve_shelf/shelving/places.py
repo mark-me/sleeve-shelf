@@ -12,6 +12,7 @@ from sleeve_shelf.domain import (
     Shelf,
     in_order,
     sort_name,
+    shown_names,
 )
 from sleeve_shelf.persistence import JsonStore
 from sleeve_shelf.shelving.placing import applicable_rules
@@ -57,7 +58,7 @@ def albums_to_stand_next_to(
     words = sort_name(text).split()
     if not words:
         return []
-    artists = {artist.id: artist.name for artist in store.load(Artist)}
+    artists = shown_names(store.load(Artist))
     albums = {album.id: album for album in store.load(Album)}
     shelves = {option["id"]: (index, option) for index, option in enumerate(shelf_options(store))}
     found = []
@@ -92,7 +93,7 @@ def described_rules(store: JsonStore, artist_id: int, album_id: int | None = Non
         return []
     names = {
         LocationRuleTarget.ALBUM: {album.id: album.title for album in store.load(Album)},
-        LocationRuleTarget.ARTIST: {artist.id: artist.name for artist in store.load(Artist)},
+        LocationRuleTarget.ARTIST: shown_names(store.load(Artist)),
         LocationRuleTarget.ALIAS_GROUP: {group.id: group.label for group in store.load(AliasGroup)},
         LocationRuleTarget.CLUSTER: {cluster.id: cluster.name for cluster in store.load(Cluster)},
     }
@@ -150,7 +151,7 @@ def described_other_spots(store: JsonStore, album_id: int) -> list[dict]:
 def _describer(store: JsonStore):
     """What a template shows of a spot: names rather than ids."""
     albums = {album.id: album for album in store.load(Album)}
-    artists = {artist.id: artist.name for artist in store.load(Artist)}
+    artists = shown_names(store.load(Artist))
     clusters = {cluster.id: cluster.name for cluster in store.load(Cluster)}
 
     def named(album_id: int | None, shelf_id: int) -> dict | None:

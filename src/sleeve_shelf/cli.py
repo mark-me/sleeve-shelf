@@ -15,7 +15,7 @@ from sleeve_shelf.library.artists import set_picture
 from sleeve_shelf.library.collection import layout_preview, load_layout
 from sleeve_shelf.config import data_directory, load_settings
 from sleeve_shelf.fetching.discogs_import import import_discogs_collection
-from sleeve_shelf.domain import Album, Artist
+from sleeve_shelf.domain import Album, Artist, find_by_name
 from sleeve_shelf.fetching.enrichment import enrich_collection
 from sleeve_shelf.insights.connections import musicians_of
 from sleeve_shelf.ingestion.discogs_api import DiscogsClient, DiscogsError
@@ -117,8 +117,7 @@ def _image(parser, path: Path) -> bytes:
 
 
 def _set_picture(options, parser, data_dir, settings, store) -> None:
-    name = options.artist.casefold()
-    artist = next((a for a in store.load(Artist) if a.name.casefold() == name), None)
+    artist = find_by_name(store.load(Artist), options.artist)
     if artist is None:
         parser.exit(1, f"No artist is called {options.artist!r}\n")
     if not set_picture(store, artist.id, _image(parser, options.image)):

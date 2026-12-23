@@ -6,12 +6,6 @@ icon: lucide/bug
 
 Problems found and not fixed yet. **Decision** in the Issue column marks one that waits for the owner's choice. A choice made without asking stays here until the owner has looked at it. A fixed issue leaves this page.
 
-## Albums and artists
-
-| Issue | Risk | Impact | More |
-| ----- | ---- | ------ | ---- |
-| Artists are shown with the number Discogs puts behind a name it has more than once, such as *Morphine (2)*; the lists of musicians leave it out | Low | Cosmetic: it looks like a count | [#155](https://github.com/mark-me/sleeve-shelf/issues/155) |
-
 ## Discogs
 
 | Issue | Risk | Impact | More |

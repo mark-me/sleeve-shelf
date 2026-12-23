@@ -26,6 +26,7 @@ from sleeve_shelf.domain import (
     TargetPlacement,
     WidthConstants,
     in_order,
+    shown_names,
 )
 from sleeve_shelf.persistence import BrowseQueries, JsonStore
 from sleeve_shelf.sorting.order import OrderedAlbum, Unit, build_units, order_albums
@@ -382,7 +383,7 @@ def _moves_per_shelf(store: JsonStore) -> dict[int, dict]:
     """
     cabinet_names = {cabinet.id: cabinet.name for cabinet in store.load(Cabinet)}
     names = {shelf.id: f"{cabinet_names[shelf.cabinet_id]} › {shelf.name}" for shelf in store.load(Shelf)}
-    artist_names = {artist.id: artist.name for artist in store.load(Artist)}
+    artist_names = shown_names(store.load(Artist))
     albums = {album.id: album for album in store.load(Album)}
     now = sorted(store.load(Placement), key=lambda p: p.position)
     new = sorted(store.load(ProposedPlacement), key=lambda p: p.position)
@@ -420,7 +421,7 @@ def _left_out(store: JsonStore, albums: list[Album], placed_ids: set[int]) -> li
     if not albums:
         return []
     cabinet_of = mandatory_cabinets(store, sort_collection(store)) if store.load(LocationRule) else {}
-    artist_names = {artist.id: artist.name for artist in store.load(Artist)}
+    artist_names = shown_names(store.load(Artist))
     one_disc = load_settings(store.data_dir).width_constants.base_per_disc
     groups = []
     for cabinet_id, name in [(None, None), *((c.id, c.name) for c in in_order(store.load(Cabinet)))]:

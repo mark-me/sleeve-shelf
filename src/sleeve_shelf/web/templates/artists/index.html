@@ -52,7 +52,7 @@
             <td class="fw-semibold ss-wrap">
               <div class="d-flex align-items-center gap-2">
                 {{ cover(row.picture, pictures) }}
-                <a href="{{ url_for('artists.edit', artist_id=row.artist.id, tab='manage' if row.attention else none) }}">{{ row.artist.name }}</a>
+                <a href="{{ url_for('artists.edit', artist_id=row.artist.id, tab='manage' if row.attention else none) }}">{{ row.artist.name | artist_name }}</a>
               </div>
             </td>
             <td class="ss-wrap">

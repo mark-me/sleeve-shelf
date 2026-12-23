@@ -21,6 +21,7 @@ from sleeve_shelf.domain import (
     WidthConstants,
     in_order,
     settle_order,
+    shown_names,
 )
 from sleeve_shelf.ingestion.initial_load import InitialLoad
 from sleeve_shelf.persistence import BrowseQueries, JsonStore
@@ -239,7 +240,7 @@ def _layout_changes(store: JsonStore, load: InitialLoad) -> dict:
     merged = _Merged(store, load, list(stored_albums))
     placed = {placement.album_id for placement in load.placements}
     keeps_place = {merged.stored(loaded).id for loaded in load.albums if loaded.id in placed}
-    names = {artist.id: artist.name for artist in merged.artists}
+    names = shown_names(merged.artists)
     by_id = {album.id: album for album in merged.albums}
     losing = [p for p in store.load(Placement) if p.album_id not in keeps_place and p.album_id in by_id]
     return {

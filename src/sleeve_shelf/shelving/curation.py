@@ -17,6 +17,7 @@ from sleeve_shelf.domain import (
     clusters_in_order,
     find_by_id,
     sort_name,
+    shown_names,
 )
 from sleeve_shelf.library.alias_groups import cluster_hints
 from sleeve_shelf.library.artists import albums_per_artist
@@ -109,18 +110,18 @@ def artist_details(store: JsonStore, artist: Artist) -> dict:
     cluster_of = {a.artist_id: a.cluster_id for a in assignments}
     proposed_id = propose_cluster(sorted_albums, {style.id: style for style in store.load(Style)})
     all_artists = store.load(Artist)
+    names = shown_names(all_artists)
     connections = connections_of(artist_id, all_artists, store.load(ArtistEnrichment))
 
     def related(artist_ids: tuple[int, ...]) -> list[dict]:
         found = [a for a in all_artists if a.id in artist_ids]
         return [
-            {"id": a.id, "name": a.name, "cluster": cluster_names.get(cluster_of.get(a.id))}
+            {"id": a.id, "name": names[a.id], "cluster": cluster_names.get(cluster_of.get(a.id))}
             for a in sorted(found, key=lambda a: sort_name(a.name))
         ]
 
     # Whom Discogs connects the artist to goes before its styles, when the connection is close.
     hint = cluster_hints(store).get(artist_id)
-    names = {a.id: a.name for a in all_artists}
     located = {row.album_id: row for row in BrowseQueries(store).artist_albums(artist_id)}
     derived_year = _earliest_year(sorted_albums)
     shift = next((s for s in cluster_shifts(store) if s.artist_id == artist_id), None)

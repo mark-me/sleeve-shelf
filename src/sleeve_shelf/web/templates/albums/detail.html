@@ -8,13 +8,13 @@
 {% block content %}
 <div class="ss-page" style="max-width: 760px;">
   {% if artist %}
-  <p class="mb-1"><a href="{{ url_for('artists.edit', artist_id=artist.id) }}">&larr; {{ artist.name }}</a></p>
+  <p class="mb-1"><a href="{{ url_for('artists.edit', artist_id=artist.id) }}">&larr; {{ artist.name | artist_name }}</a></p>
   {% endif %}
   <div class="d-flex flex-wrap align-items-center gap-3">
     {{ zoomable(album.shown_cover, album.shown_large_cover, _('Show the cover larger')) }}
     <div>
       <h1>{{ album.title }}</h1>
-      <p class="ss-muted mb-0 mt-1">{{ artist.name if artist }}{% if album.original_release_year %} &middot; {{ album.original_release_year }}{% endif %}{% if artist %} &middot; <a href="{{ url_for('connections.index', artist=artist.id) }}">{{ _('Connections') }}</a>{% endif %}{% if album.release_id %} &middot; <a href="https://www.discogs.com/release/{{ album.release_id }}" target="_blank" rel="noopener" lang="en">Data provided by Discogs.</a>{% endif %}</p>
+      <p class="ss-muted mb-0 mt-1">{{ artist.name | artist_name if artist }}{% if album.original_release_year %} &middot; {{ album.original_release_year }}{% endif %}{% if artist %} &middot; <a href="{{ url_for('connections.index', artist=artist.id) }}">{{ _('Connections') }}</a>{% endif %}{% if album.release_id %} &middot; <a href="https://www.discogs.com/release/{{ album.release_id }}" target="_blank" rel="noopener" lang="en">Data provided by Discogs.</a>{% endif %}</p>
     </div>
   </div>
 

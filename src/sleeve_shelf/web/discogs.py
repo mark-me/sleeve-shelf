@@ -30,6 +30,7 @@ from sleeve_shelf.domain import (
     Placement,
     Shelf,
     find_by_id,
+    shown_names,
 )
 from sleeve_shelf.fetching.overview import fetch_overview
 from sleeve_shelf.insights.connections import musicians_of
@@ -293,7 +294,7 @@ def remove_gone(album_id: int):
     if request.method == "POST":
         remove_departed_album(store, album_id)
         return redirect(url_for("discogs.index") + "#gone")
-    artists = {artist.id: artist.name for artist in store.load(Artist)}
+    artists = shown_names(store.load(Artist))
     return render_template(
         "discogs/remove.html",
         album=album,

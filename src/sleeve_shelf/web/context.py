@@ -2,7 +2,7 @@
 
 from flask import current_app, g
 
-from sleeve_shelf.domain import Album
+from sleeve_shelf.domain import Album, Artist, plain_name, shown_names, sort_name
 from sleeve_shelf.persistence import JsonStore
 
 
@@ -15,6 +15,25 @@ def get_store() -> JsonStore:
     if "store" not in g:
         g.store = JsonStore(current_app.config["DATA_DIR"])
     return g.store
+
+
+def artist_name(name: str) -> str:
+    """The name of an artist as shown, for the templates: Discogs' number left out where it can be.
+
+    Args:
+        name: The name as Discogs has it, of an artist in the collection or of one it proposes.
+
+    Returns:
+        The name without the number, unless another artist of the collection is called that.
+    """
+    if "artist_names" not in g:
+        artists = get_store().load(Artist)
+        shown = shown_names(artists)
+        g.artist_names = {artist.name: shown[artist.id] for artist in artists}
+        g.artist_names_taken = {sort_name(artist.name) for artist in artists}
+    if name in g.artist_names:
+        return g.artist_names[name]
+    return name if sort_name(name) in g.artist_names_taken else plain_name(name)
 
 
 def has_collection() -> bool:

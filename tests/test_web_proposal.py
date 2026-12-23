@@ -8,7 +8,7 @@ from openpyxl import Workbook
 
 from sleeve_shelf.web.app import create_app
 from sleeve_shelf.config import load_settings, save_settings
-from sleeve_shelf.domain import Album, ProposedPlacement
+from sleeve_shelf.domain import Album, Artist, ProposedPlacement
 from sleeve_shelf.persistence import JsonStore
 
 HEADER = ["Locatie", "Vak", "Cluster", "Era-band (artiest)", "Jaar artiest", "Artiest", "Titel",
@@ -1117,3 +1117,29 @@ def test_an_albums_original_year_is_set_on_its_manage_tab(client):
 
     client.post("/albums/5/year", data={"original_year": ""})
     assert year() == (None, False)
+
+
+def test_the_screens_leave_out_the_number_discogs_puts_behind_a_name(client):
+    store = JsonStore(client.application.config["DATA_DIR"])
+    artists = store.load(Artist)
+    named = {artist.id: artist.name for artist in artists}
+    for artist in artists:
+        artist.name += " (2)"
+    store.save(Artist, artists)
+    client.post("/proposal/generate", data={"order": "strict"})
+
+    pages = ["/browse?shelf=1", "/artists/?show=attention", "/families/", "/rules/", "/layout/", "/proposal/",
+             "/albums/widths", "/move/?q=" + named[1], "/connections/", "/statistics/", "/dashboard/",
+             "/artists/1", "/artists/1?tab=manage", "/albums/1", "/albums/1?tab=manage"]
+    for page in pages:
+        answer = client.get(page)
+        assert answer.status_code == 200 and not any(f"{name} (2)" in answer.text for name in named.values()), page
+    assert named[1] in client.get("/artists/1").text
+    # Both names find the artist.
+    for typed in (named[1], f"{named[1]} (2)"):
+        assert "/artists/1" in client.get("/artists/", query_string={"q": typed}).text
+        assert 'href="/albums/1"' in client.get("/browse", query_string={"q": typed}).text
+
+    # Another artist of that name: then the number tells them apart.
+    store.save(Artist, [*artists, Artist(99, named[1])])
+    assert f"{named[1]} (2)" in client.get("/artists/1").text

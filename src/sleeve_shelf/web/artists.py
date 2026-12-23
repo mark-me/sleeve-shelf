@@ -33,7 +33,7 @@ from sleeve_shelf.domain import (
 from sleeve_shelf.persistence import BrowseQueries
 from sleeve_shelf.shelving.curation import artist_details, artist_rows
 from sleeve_shelf.shelving.shifts import cluster_shifts, keep_cluster
-from sleeve_shelf.web.context import get_store, parse_year
+from sleeve_shelf.web.context import artist_name, get_store, parse_year
 from sleeve_shelf.web.login import is_owner, redirect_within
 
 blueprint = Blueprint("artists", __name__, url_prefix="/artists")
@@ -91,7 +91,7 @@ def index():
         {**row, "picture": picture_of(row["artist"])}
         for row in artist_rows(store)
         if not (by_letter and initial(row["artist"].name) != letter)
-        and not (search and search not in row["artist"].name.casefold())
+        and not (search and search not in f"{row['artist'].name}\n{artist_name(row['artist'].name)}".casefold())
         and not (only_attention and not row["attention"])
         and not (cluster_filter is not None and row["cluster_id"] != cluster_filter)
     ]
