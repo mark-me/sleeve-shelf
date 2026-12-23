@@ -37,6 +37,7 @@
         <label for="surcharge_gatefold_cm" class="form-label fw-semibold">{{ _('Extra for a gatefold sleeve (cm)') }}</label>
         <input id="surcharge_gatefold_cm" class="form-control" style="max-width: 160px;" name="surcharge_gatefold_cm" inputmode="decimal" value="{{ values.surcharge_gatefold_cm }}" required>
         <div class="form-text">{{ _('Once per album, not per disc.') }}</div>
+        <div class="form-text">{{ _('The app can work these three out:') }} <a href="{{ url_for('albums.full_shelves') }}">{{ _('Widths from a full shelf') }}</a></div>
       </div>
     </div>
 

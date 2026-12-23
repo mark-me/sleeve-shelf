@@ -22,7 +22,7 @@ The **Settings** screen edits `config.yaml` in your data folder:
 
 **Labels that tie no artists** lists, one per line, the record labels that don't count for *Same label* under [Connections](connections.md#connections): labels that reissue others' records, or are a large company's name on them. It starts with a first list for you to check. Statistics still counts them.
 
-The width figures are explained under [Widths and measuring](widths.md). Saving them estimates every album's width again. Shelf widths are not touched — those are yours.
+The width figures are explained under [Widths and measuring](widths.md). The app can also [work them out from a full shelf](widths.md#widths-from-a-full-shelf). Saving them estimates every album's width again. Shelf widths are not touched — those are yours.
 
 At the top the screen shows how many centimetres your albums need, how many your shelves offer, and the difference: the quickest way to see whether the estimates add up.
 

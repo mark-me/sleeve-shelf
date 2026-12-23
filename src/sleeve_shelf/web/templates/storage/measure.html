@@ -35,6 +35,7 @@
   </section>
   {% endfor %}
 
+  <p class="mt-4 mb-0">{{ _('Is a shelf you measured really full? Then the app can work out how thick your records are:') }} <a href="{{ url_for('albums.full_shelves') }}">{{ _('Widths from a full shelf') }}</a></p>
   <section class="mt-4">
     <p class="mb-2">{{ _('Done measuring? A new proposal uses the widths as they are now.') }}</p>
     <a class="ss-button ss-button-primary" href="{{ url_for('proposal.index', _anchor='make') }}">{{ _('Make a new proposal') }}</a>

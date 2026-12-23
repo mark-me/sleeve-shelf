@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 11:13+0100\n"
+"POT-Creation-Date: 2026-12-23 11:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -227,6 +227,7 @@ msgid "Discogs sync"
 msgstr ""
 
 #: src/sleeve_shelf/web/navigation.py
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
 #: src/sleeve_shelf/web/templates/proposal/index.html
 #: src/sleeve_shelf/web/templates/settings/index.html
 msgid "Settings"
@@ -923,6 +924,119 @@ msgstr ""
 msgid "No previews at Deezer; there may be videos under Listen."
 msgstr ""
 
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+#: src/sleeve_shelf/web/templates/albums/widths.html
+#: src/sleeve_shelf/web/templates/settings/index.html
+#: src/sleeve_shelf/web/templates/storage/measure.html
+msgid "Widths from a full shelf"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+#: src/sleeve_shelf/web/templates/albums/widths.html
+#: src/sleeve_shelf/web/templates/storage/index.html
+msgid "Album widths"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+msgid "How thick records are differs per collection. Tick the shelves that are really full, and the app works out the figures it estimates album widths with. More shelves make them better. Nothing changes until you accept them."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+msgid "The figures are changed, and every album is estimated again."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+msgid "Your shelves or figures changed since you looked, so nothing was changed. Look at them again."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+#, python-format
+msgid "%(num)d album in the app"
+msgid_plural "%(num)d albums in the app"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+#, python-format
+msgid "estimated at %(filled)s of %(width)s cm"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+msgid "A showcase is never filled, so it says nothing about widths."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+msgid "A box set or bundle on it is not measured yet."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+msgid "No album on it is estimated."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+msgid "The albums you measured already take its whole width."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+msgid "Check the number of albums against the shelf: a layout that is behind gives wrong figures."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+msgid "Tick at least one shelf that is full."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+msgid "Work out the figures"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+msgid "No shelf has a measured width yet."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+#: src/sleeve_shelf/web/templates/storage/index.html
+#: src/sleeve_shelf/web/templates/storage/measure.html
+msgid "Measure shelves"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+msgid "What the figures become"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+#: src/sleeve_shelf/web/templates/browse/unplaced.html
+#: src/sleeve_shelf/web/templates/dashboard/index.html
+msgid "New"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "Now"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+#: src/sleeve_shelf/web/templates/settings/index.html
+msgid "Base width per disc (cm)"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+#: src/sleeve_shelf/web/templates/settings/index.html
+msgid "Extra per 180-gram disc (cm)"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+#: src/sleeve_shelf/web/templates/settings/index.html
+msgid "Extra for a gatefold sleeve (cm)"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+msgid "Use these figures"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/full_shelves.html
+msgid "Every estimate follows. Widths you measured stay as they are."
+msgstr ""
+
 #: src/sleeve_shelf/web/templates/albums/make_room.html
 msgid "Make room"
 msgstr ""
@@ -995,11 +1109,6 @@ msgid "To the sorting proposal"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/albums/widths.html
-#: src/sleeve_shelf/web/templates/storage/index.html
-msgid "Album widths"
-msgstr ""
-
-#: src/sleeve_shelf/web/templates/albums/widths.html
 #, python-format
 msgid "Estimate: %(width)s cm"
 msgstr ""
@@ -1011,6 +1120,10 @@ msgstr ""
 
 #: src/sleeve_shelf/web/templates/albums/widths.html
 msgid "Box sets and bundles differ too much to estimate from their format: they count as loose discs until you measure them. Enter the width of the spine in centimetres."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/widths.html
+msgid "Better figures for all other albums."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/albums/widths.html
@@ -1609,11 +1722,6 @@ msgstr ""
 #: src/sleeve_shelf/web/templates/dashboard/index.html
 #, python-format
 msgid "Added on %(date)s"
-msgstr ""
-
-#: src/sleeve_shelf/web/templates/browse/unplaced.html
-#: src/sleeve_shelf/web/templates/dashboard/index.html
-msgid "New"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/browse/unplaced.html
@@ -3355,10 +3463,6 @@ msgid "Accept at once"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
-msgid "Now"
-msgstr ""
-
-#: src/sleeve_shelf/web/templates/proposal/index.html
 msgid "Proposed"
 msgstr ""
 
@@ -3772,23 +3876,15 @@ msgid "Album width"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/settings/index.html
-msgid "Base width per disc (cm)"
-msgstr ""
-
-#: src/sleeve_shelf/web/templates/settings/index.html
 msgid "A single LP in a standard sleeve. A double album counts twice."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/settings/index.html
-msgid "Extra per 180-gram disc (cm)"
-msgstr ""
-
-#: src/sleeve_shelf/web/templates/settings/index.html
-msgid "Extra for a gatefold sleeve (cm)"
-msgstr ""
-
-#: src/sleeve_shelf/web/templates/settings/index.html
 msgid "Once per album, not per disc."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/settings/index.html
+msgid "The app can work these three out:"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/settings/index.html
@@ -4260,11 +4356,6 @@ msgid "Cabinets and shelves — width in cm determines how many records fit"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/storage/index.html
-#: src/sleeve_shelf/web/templates/storage/measure.html
-msgid "Measure shelves"
-msgstr ""
-
-#: src/sleeve_shelf/web/templates/storage/index.html
 msgid "There are no cabinets yet."
 msgstr ""
 
@@ -4360,6 +4451,10 @@ msgstr ""
 #: src/sleeve_shelf/web/templates/storage/measure.html
 #, python-format
 msgid "Inside width of %(shelf)s in cm"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/storage/measure.html
+msgid "Is a shelf you measured really full? Then the app can work out how thick your records are:"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/storage/measure.html
