@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Widths from a full shelf') }}{% endblock %}
+
+{% block content %}
+<div class="ss-page" style="max-width: 720px;">
+  <p class="mb-1"><a href="{{ url_for('albums.widths') }}">&larr; {{ _('Album widths') }}</a></p>
+  <h1>{{ _('Widths from a full shelf') }}</h1>
+  <p class="ss-muted mt-1">{{ _('How thick records are differs per collection. Tick the shelves that are really full, and the app works out the figures it estimates album widths with. More shelves make them better. Nothing changes until you accept them.') }}</p>
+  {% if done %}
+  <div class="ss-alert mt-3">{{ _('The figures are changed, and every album is estimated again.') }} <a href="{{ url_for('settings.index') }}">{{ _('Settings') }}</a></div>
+  {% endif %}
+  {% if changed %}
+  <div class="ss-alert mt-3">{{ _('Your shelves or figures changed since you looked, so nothing was changed. Look at them again.') }}</div>
+  {% endif %}
+
+  {% if shelves %}
+  <form method="get" action="{{ url_for('albums.full_shelves') }}">
+    <div class="ss-card mt-3">
+      {% for shelf in shelves %}
+      <label class="ss-row ss-choose-row">
+        <input class="form-check-input flex-shrink-0" type="checkbox" name="shelf" value="{{ shelf.shelf_id }}" {{ 'checked' if shelf.shelf_id in chosen }} {{ 'disabled' if shelf.refusal }}>
+        <span class="ss-row-text">
+          <span class="ss-row-artist">{{ shelf.cabinet }} &rsaquo; {{ shelf.name }}</span>
+          <span class="ss-row-title">{{ ngettext('%(num)d album in the app', '%(num)d albums in the app', shelf.album_count) }} &middot; {{ _('estimated at %(filled)s of %(width)s cm', filled=shelf.filled_cm | decimal, width=shelf.width_cm | decimal) }}</span>
+          {% if shelf.refusal %}
+          <span class="ss-row-title">{% if shelf.refusal == 'showcase' %}{{ _('A showcase is never filled, so it says nothing about widths.') }}{% elif shelf.refusal == 'unmeasured_box' %}{{ _('A box set or bundle on it is not measured yet.') }}{% elif shelf.refusal == 'nothing_estimated' %}{{ _('No album on it is estimated.') }}{% else %}{{ _('The albums you measured already take its whole width.') }}{% endif %}</span>
+          {% endif %}
+        </span>
+      </label>
+      {% endfor %}
+    </div>
+    <p class="ss-muted small mt-2">{{ _('Check the number of albums against the shelf: a layout that is behind gives wrong figures.') }}</p>
+    {% if nothing_ticked %}<div class="ss-alert mb-3" role="alert">{{ _('Tick at least one shelf that is full.') }}</div>{% endif %}
+    <button class="ss-button {{ 'ss-button-primary' if not new }}" type="submit" name="work" value="1">{{ _('Work out the figures') }}</button>
+  </form>
+  {% else %}
+  <div class="ss-card mt-3"><div class="ss-card-body"><p>{{ _('No shelf has a measured width yet.') }}</p><a class="ss-button" href="{{ url_for('storage.measure') }}">{{ _('Measure shelves') }}</a></div></div>
+  {% endif %}
+
+  {% if new %}
+  <section class="ss-card mt-4" id="figures">
+    <div class="ss-card-head"><h2>{{ _('What the figures become') }}</h2></div>
+    <div class="table-responsive">
+      <table class="table mb-0 align-middle">
+        <thead><tr><th></th><th class="text-end">{{ _('Now') }}</th><th class="text-end">{{ _('New') }}</th></tr></thead>
+        <tbody>
+          <tr><td>{{ _('Base width per disc (cm)') }}</td><td class="text-end">{{ now.base_per_disc | editable }}</td><td class="text-end fw-semibold">{{ new.base_per_disc | editable }}</td></tr>
+          <tr><td>{{ _('Extra per 180-gram disc (cm)') }}</td><td class="text-end">{{ now.surcharge_180_gram_per_disc | editable }}</td><td class="text-end fw-semibold">{{ new.surcharge_180_gram_per_disc | editable }}</td></tr>
+          <tr><td>{{ _('Extra for a gatefold sleeve (cm)') }}</td><td class="text-end">{{ now.surcharge_gatefold | editable }}</td><td class="text-end fw-semibold">{{ new.surcharge_gatefold | editable }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <form class="ss-card-body" method="post" action="{{ url_for('albums.accept_full_shelves') }}">
+      {% for shelf_id in chosen %}<input type="hidden" name="shelf" value="{{ shelf_id }}">{% endfor %}
+      <input type="hidden" name="shown" value="{{ key }}">
+      <button class="ss-button ss-button-primary" type="submit">{{ _('Use these figures') }}</button>
+      <span class="ss-muted small ms-2">{{ _('Every estimate follows. Widths you measured stay as they are.') }}</span>
+    </form>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

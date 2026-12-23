@@ -14,7 +14,8 @@ def estimate_widths(albums: list[Album], constants: WidthConstants) -> None:
     for album in albums:
         if album.format_tokens is None:
             continue
-        album.computed_width_cm = round(album.format_tokens.estimated_width_cm(constants), 2)
+        # To the thousandth, as the figures: a shelf of eighty albums adds up what is rounded off.
+        album.computed_width_cm = round(album.format_tokens.estimated_width_cm(constants), 3)
         album.width_confirmed = (
             not album.format_tokens.is_compound or album.manual_width_cm is not None
         )

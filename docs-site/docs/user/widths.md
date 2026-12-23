@@ -19,3 +19,14 @@ Only a measured shelf that is too full is marked in red and counted as waiting o
 ## 🧮 Album widths
 
 Album widths are estimated from their format, with the figures under [Settings](settings.md#settings). Box sets and bundles vary too much for that: they count as loose discs until you enter their real width under **Cabinets → Album widths**. An album you measured keeps that width; clearing it goes back to the estimate.
+
+### Widths from a full shelf
+
+How thick records are differs per collection. When a shelf you measured is really full, the app can work out better figures from it:
+
+1. Open **Widths from a full shelf**, from *Album widths*, *Measure shelves* or *Settings*.
+2. Tick each shelf that is really full. More shelves make the figures better. Check the number of albums the app has on it against the shelf itself: a layout that is behind gives wrong figures.
+3. Press **Work out the figures** and compare them with the ones you have now.
+4. Press **Use these figures** to accept them. Every estimate follows; widths you measured stay as they are.
+
+All three figures change by the same factor, as a full shelf cannot tell which of them was off. A shelf cannot be ticked when it is a showcase, when a box set or bundle on it is not measured yet, or when none of its albums is estimated. The app does not keep which shelves you ticked: a shelf stops being full once you move an album.

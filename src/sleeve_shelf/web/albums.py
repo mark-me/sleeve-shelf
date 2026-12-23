@@ -29,6 +29,7 @@ from sleeve_shelf.shelving.making_room import carry_out_room, described_room
 from sleeve_shelf.shelving.placing import ShelvesChanged
 from sleeve_shelf.shelving.spots import place_at_spot, place_in_cluster
 from sleeve_shelf.library.albums import OWN_COVER_DIR, album_details, remove_own_cover, set_own_cover
+from sleeve_shelf.library.full_shelves import FiguresChanged, accept_figures, described_figures
 from sleeve_shelf.library.taking_part import albums_taking_part
 from sleeve_shelf.web.context import get_store, parse_number
 from sleeve_shelf.web.login import is_owner, visitor_may_listen
@@ -261,6 +262,30 @@ def widths():
         measured=[row for row in rows if row["album"].manual_width_cm is not None],
         error=request.args.get("error"),
     )
+
+
+@blueprint.get("/widths/full-shelves")
+def full_shelves():
+    """The album-width figures as the shelves said to be full lead to them, to look at first."""
+    figures = described_figures(get_store(), request.args.getlist("shelf", type=int))
+    return render_template(
+        "albums/full_shelves.html",
+        nothing_ticked=request.args.get("work") and not figures["chosen"],
+        done=request.args.get("done"),
+        changed=request.args.get("changed"),
+        **figures,
+    )
+
+
+@blueprint.post("/widths/full-shelves")
+def accept_full_shelves():
+    """Use the figures as shown: they become the settings, and every album is estimated again."""
+    shelf_ids = request.form.getlist("shelf", type=int)
+    try:
+        accept_figures(get_store(), shelf_ids, request.form.get("shown", ""))
+    except FiguresChanged:
+        return redirect(url_for("albums.full_shelves", shelf=shelf_ids, changed=1))
+    return redirect(url_for("albums.full_shelves", done=1))
 
 
 @blueprint.post("/<int:album_id>/width")
