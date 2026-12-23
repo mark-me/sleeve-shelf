@@ -58,6 +58,8 @@ Manage:
 
 An artist's page is reached from Layout (the name on a block) and from Browse/Search (the name on a row); an album's page from its title in Browse/Search, in the Unplaced albums list, and on its artist's page (see [Detail](album-page.md)).
 
+**The foot of every page** says where the data comes from, for a visitor too: "Data provided by Discogs.", with a link, and the notice that the app is not affiliated with Discogs. The page of an album and of an artist has the first of these at the top as well, linked to that release or artist on Discogs. Both are the words the Discogs API terms ask for, so they stay in English in either language. The documentation, the help and the README have them too.
+
 ### Settled along the way
 
 - **The menu in two blocks**: only the upkeep has a heading, *Manage*, as the first block is what the menu always showed first; Settings stands in that block, at its end; Browse / Search, Connections and Statistics are sections of their own, without tabs, rather than tabs of one section; the Dashboard keeps its name as the first tab of the Worklist; the Discogs sync is a section of its own, named Discogs

@@ -265,6 +265,10 @@ details.ss-card:not([open]) > summary { border-bottom: none; }
 
 .ss-page { padding: 20px 16px 0; }
 
+/* The foot of every page: where the data comes from. */
+.ss-foot { max-width: 900px; margin-top: 40px; padding: 0 16px; color: var(--ss-muted); font-size: 0.75rem; }
+.ss-foot a { color: var(--ss-link); }
+
 @media (min-width: 992px) {
   .ss-shell { display: flex; min-height: 100vh; }
 
@@ -286,7 +290,7 @@ details.ss-card:not([open]) > summary { border-bottom: none; }
   .ss-nav a { height: 40px; flex-shrink: 0; }
   .ss-section-bar { margin: -16px 0 28px; padding: 0; }
   .ss-main { flex: 1; padding: 40px 48px; }
-  .ss-page { padding: 0; }
+  .ss-page, .ss-foot { padding: 0; }
 }
 
 /* Cards and lists. */

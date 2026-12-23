@@ -371,8 +371,8 @@ def test_an_album_and_an_artist_link_to_discogs_when_linked(tmp_path):
     client = create_app(tmp_path / "data").test_client()
 
     for tab in ("", "?tab=statistics", "?tab=manage"):
-        assert '<a href="https://www.discogs.com/release/2" target="_blank" rel="noopener">Discogs</a>' in client.get(f"/albums/2{tab}").text
-    assert '<a href="https://www.discogs.com/artist/101" target="_blank" rel="noopener">Discogs</a>' in client.get("/artists/1").text
+        assert '<a href="https://www.discogs.com/release/2" target="_blank" rel="noopener" lang="en">Data provided by Discogs.</a>' in client.get(f"/albums/2{tab}").text
+    assert '<a href="https://www.discogs.com/artist/101" target="_blank" rel="noopener" lang="en">Data provided by Discogs.</a>' in client.get("/artists/1").text
 
     store.save(Artist, [Artist(1, "Miles Davis"), Artist(2, "John Coltrane", discogs_artist_id=102)])
     albums = [Album(a.id, a.artist_id, a.title, original_release_year=a.original_release_year) for a in store.load(Album)]

@@ -109,6 +109,10 @@ the development of this project.
 
 See [AI_DISCLOSURE.md](./AI_DISCLOSURE.md) for details.
 
+## Discogs
+
+This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs. 'Discogs' is a trademark of Zink Media, LLC. The app shows data provided by [Discogs](https://www.discogs.com/).
+
 ## License
 
 Sleeve & Shelf is licensed under the [MIT License](LICENSE).
