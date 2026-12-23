@@ -98,7 +98,7 @@ Run the tests with `uv run python -m pytest`.
 - **Phase 2 — Ongoing use** (built): syncing with Discogs, album covers and artist pictures, a suggested spot for new purchases, a notice when a purchase would shift an artist's cluster, suggested families and location rules, and the showcase
 - **Phase 3 — Refinement** (built): song search, a Dutch translation, one screen for moving, the network of connections, statistics, and a calmer proposal carried out a table full at a time
 - **v0.12.0 — Seeing the whole** (released): dragging whole families and clusters in a proposal with all cabinets in view, location rules that no longer reserve their cabinet, and musicians with their picture in Connections
-- **v0.13.0 — Measured shelves** (next): measuring the shelves and tuning the width estimates to them
+- **v0.13.0 — Calmer proposals** (next): a choice between a strict and a calm proposal, and album widths worked out from a full shelf
 
 The [roadmap](https://mark-me.github.io/sleeve-shelf/project/roadmap/) has what comes next, the [changelog](https://mark-me.github.io/sleeve-shelf/project/changelog/) what each release brought, and the [ideas](https://mark-me.github.io/sleeve-shelf/project/ideas/) what is not planned yet.
 

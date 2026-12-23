@@ -20,13 +20,13 @@ A decision that a test checks names the test. The others are checked when a chan
 
 **Checked by:** `tests/test_access.py`, `test_a_visitor_may_look_the_collection_up_and_nothing_more`.
 
-### D2 · Sorting follows the real shelves {#d2}
+### D2 · Sorting follows the owner's layout {#d2}
 
-**Decided:** The sorting logic follows the layout the collection is actually sorted by: the owner's workbook. A cluster is a group of artists the owner put together by sound, not a Discogs style. When a rule is unclear, it is tested against the workbook and the loaded collection.
+**Decided:** The sorting follows the layout and the choices of the owner, whoever that is: their clusters, families, rules and the order on their shelves. A cluster is a group of artists the owner put together by sound, not a Discogs style. A rule has to make sense for any collection. When one is unclear, it is tried on real data, such as the example workbook and the collection the app was first made for; those show where a rule goes wrong, but are not the norm. No release waits for the state of one collection.
 
-**Why:** The rules were rewritten to match the workbook and checked against it. Reasoning from first principles gave a rule (the workbook's own 20-year rule) that its layout contradicts.
+**Why:** Reasoning from first principles alone gave a rule (the workbook's own 20-year rule) that its layout contradicts, so rules are tried on real shelves. The decision first said that the sorting follows the workbook of one owner. That was reconsidered on 2026-12-23: the app is for any collection, and measuring one owner's shelves is not development.
 
-**Rules out:** clusters made from Discogs styles; a sorting rule that is not checked against the real layout.
+**Rules out:** clusters made from Discogs styles; a sorting rule that is not tried on a real layout; a rule or a default figure that only suits one collection; a feature or release that waits for one owner to do something with their own shelves.
 
 ### D3 · Discogs data stays as Discogs has it {#d3}
 

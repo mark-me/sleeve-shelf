@@ -6,16 +6,16 @@ icon: lucide/map
 
 What comes next, per release. Each line links to its design and its issue; ✅ marks a line on the main branch. What has been released is in the [changelog](changelog.md), ideas not planned yet are under [ideas](ideas.md).
 
-## v0.13.0 · Measured shelves {#v0130}
+## v0.13.0 · Calmer proposals {#v0130}
 
-What the layout needs to work well on the real shelves, and more colour in the app. The work on the layout starts once the shelves are measured; the colours do not wait for that.
+A proposal that asks for no more moving than you want, album widths that fit your own records, and more colour in the app.
 
-- Measure the shelves and tune the width estimates to them · [Design](features/widths-tuned.md) · [#84](https://github.com/mark-me/sleeve-shelf/issues/84)
+- Choose between a strict and a calm proposal · [Design](features/strict-or-calm.md) · [#86](https://github.com/mark-me/sleeve-shelf/issues/86)
+- Work out the album widths from a full shelf · [Design](features/widths-full-shelf.md) · [#139](https://github.com/mark-me/sleeve-shelf/issues/139)
 - ✅ Colour in the app, after the banner and the icon · [Design](features/app-colours.md) · [#131](https://github.com/mark-me/sleeve-shelf/issues/131)
 
-Known issues to settle in this release:
+Known issues settled in this release:
 
-- Decision: the order a proposal gives, once the shelves are measured, and building what is chosen · [#86](https://github.com/mark-me/sleeve-shelf/issues/86)
 - ✅ The families from Discogs checked against the collection: a band called after its leader goes with that leader only · [#85](https://github.com/mark-me/sleeve-shelf/issues/85)
 
 ## v1.0.0 · Stable {#v100}
