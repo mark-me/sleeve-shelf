@@ -18,7 +18,7 @@ The [user guide](../../user/statistics.md) describes it as its user meets it.
 
 ## Rules
 
-Visitors may open it too. Each line is a bar with its number of albums and opens to those albums, each linking to its page and saying where it stands.
+Visitors may open it too. Each line is a bar with its number of albums and opens to those albums, each linking to its page and saying where it stands; the bars per decade and per cluster do not open.
 
 - **Who holds your collection together**: the ten artists with the most close ties — band, name, family or credit, not a shared song or label, which would tie nearly everyone — each leading to its connections; and **the longest way**, the two artists furthest apart along those ties, with a link to the way
 - **Most on your records**: the musicians and singers credited on the most albums of others, whether or not they have an album of their own; the twenty most, with their roles. Producers are left out, as they are not at the instrument, and so is anyone named on the record itself (Nick Cave on an album of Nick Cave & The Bad Seeds), any member Discogs lists of the album's band on that band's albums (after the list opened with the Bad Seeds and Paul Chambers stood fifth), and whoever is on a compilation. A musician with a point in the network leads to it

@@ -20,7 +20,7 @@ The user guide and the help say what the app does, and nothing it doesn't, with 
 
 - Every claim in the user guide is checked against the app: by a test where one covers it, otherwise by trying it.
 - What the app does differently is either put right in the guide, or, when the app is wrong, recorded as a known issue with its issue.
-- The feature pages under Functional design are checked the same way later, page by page, as they hold the rules the app follows. In this pass they were only searched for the mistakes found in the user guide.
+- The feature pages under Functional design are checked the same way, page by page, as they hold the rules the app follows ([#163](https://github.com/mark-me/sleeve-shelf/issues/163)). What they measured on the owner's collection stays as it was measured at the time.
 - The screenshots are taken again.
 
 ## Not included
@@ -33,3 +33,4 @@ The user guide and the help say what the app does, and nothing it doesn't, with 
 - [x] Every page of the user guide is checked against the app
 - [x] What differs is put right, or on known issues with its issue
 - [x] The screenshots are taken again
+- [x] Every feature page is checked against the app

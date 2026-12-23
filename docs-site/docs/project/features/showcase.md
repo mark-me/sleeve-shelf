@@ -30,7 +30,7 @@ A showcase is a top-loader that shows a sample of the well-represented artists, 
 
 ### Settled along the way
 
-- A showcase shows a sample of the artists that are well represented in the collection — a few albums of each, in proportion to how many the artist has, never all of them — while the rest stand on the artist's own shelf. Albums are exchanged between the two, one for one, and the selection is the user's own (see Showcase)
+- A showcase shows a sample of the artists that are well represented in the collection — a few albums of each, in proportion to how many the artist has, never all of them — while the rest stand on the artist's own shelf. Albums are exchanged between the two, one for one, and the selection is the user's own
 - **The showcase** suggests no sample size per artist: what stands on display is the owner's own choice
 - A showcase may be filled to 60% of its width, a setting
 - **Which artists are "well represented"** in a showcase is left to the user; the app sets no threshold
