@@ -11,6 +11,7 @@ What changed for the user, per release, the newest first. What is on the main br
 ### ✨ Added
 
 - **The user guide in the dark**: its screenshots show the app in the theme you read the guide in, and the help opened from the app has the theme of the app
+- **An album's original year** can be filled in or corrected on its **Manage** tab. A year you save is confirmed: a sync leaves it alone. Emptied, it goes back to the year from Discogs
 
 ### 🩹 Fixed
 

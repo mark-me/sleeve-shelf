@@ -3,7 +3,7 @@
 import hashlib
 from pathlib import Path
 
-from sleeve_shelf.domain import Album, Artist, Placement, ReleaseEnrichment, Style, find_by_id
+from sleeve_shelf.domain import Album, Artist, MasterEnrichment, Placement, ReleaseEnrichment, Style, find_by_id
 from sleeve_shelf.library.images import MAX_IMAGE_BYTES, image_extension, thumb_name, thumbnail
 from sleeve_shelf.library.taking_part import takes_part
 from sleeve_shelf.persistence import BrowseQueries, JsonStore
@@ -36,6 +36,40 @@ def album_details(store: JsonStore, album: Album, *, with_contents: bool = True)
         "takes_part": takes_part(album, placed),
         "is_placed": album.id in placed,
     }
+
+
+def discogs_year(store: JsonStore, album: Album) -> int | None:
+    """The original year of an album as Discogs has it, from what was fetched before.
+
+    Args:
+        store: The store of the collection.
+        album: The album.
+
+    Returns:
+        The year of its master, else that of the pressing; None when Discogs gave neither.
+    """
+    release = next((r for r in store.load(ReleaseEnrichment) if r.release_id == album.release_id), None)
+    if release is None:
+        return None
+    master = next((m for m in store.load(MasterEnrichment) if m.master_id == release.master_id), None)
+    return (master.original_release_year if master else None) or release.year
+
+
+def set_original_year(store: JsonStore, album_id: int, year: int | None) -> None:
+    """Confirm the original year of an album, so that a sync leaves it alone.
+
+    Args:
+        store: The store of the collection.
+        album_id: The album.
+        year: The year; None goes back to the one from Discogs, which a sync then keeps up to date.
+    """
+    albums = store.load(Album)
+    album = find_by_id(albums, album_id)
+    if album is None:
+        return
+    album.original_release_year = year if year is not None else discogs_year(store, album)
+    album.original_year_confirmed = year is not None
+    store.save(Album, albums)
 
 
 def set_own_cover(store: JsonStore, album_id: int, data: bytes) -> bool:

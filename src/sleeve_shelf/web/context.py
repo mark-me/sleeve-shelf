@@ -41,6 +41,20 @@ def shelf_fill(fill: dict[int, tuple[int, float]], shelf_id: int, digits: int | 
     return {"albums": albums, "filled_cm": filled_cm if digits is None else round(filled_cm, digits)}
 
 
+def parse_year(text: str) -> int | None:
+    """A year as typed in a form.
+
+    Args:
+        text: What was typed.
+
+    Returns:
+        The year, or None when it isn't one between 1000 and 2100.
+    """
+    text = text.strip()
+    year = int(text) if text.isdecimal() else 0
+    return year if 1000 <= year <= 2100 else None
+
+
 def parse_number(text: str) -> float | None:
     """A number as typed in a form, a decimal comma accepted.
 

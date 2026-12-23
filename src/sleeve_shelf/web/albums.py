@@ -28,10 +28,17 @@ from sleeve_shelf.persistence import BrowseQueries
 from sleeve_shelf.shelving.making_room import carry_out_room, described_room
 from sleeve_shelf.shelving.placing import ShelvesChanged
 from sleeve_shelf.shelving.spots import place_at_spot, place_in_cluster
-from sleeve_shelf.library.albums import OWN_COVER_DIR, album_details, remove_own_cover, set_own_cover
+from sleeve_shelf.library.albums import (
+    OWN_COVER_DIR,
+    album_details,
+    discogs_year,
+    remove_own_cover,
+    set_original_year,
+    set_own_cover,
+)
 from sleeve_shelf.library.full_shelves import FiguresChanged, accept_figures, described_figures
 from sleeve_shelf.library.taking_part import albums_taking_part
-from sleeve_shelf.web.context import get_store, parse_number
+from sleeve_shelf.web.context import get_store, parse_number, parse_year
 from sleeve_shelf.web.login import is_owner, visitor_may_listen
 from sleeve_shelf.shelving.places import described_other_spots, described_rules, described_spots
 from sleeve_shelf.library.widths import set_measured_width
@@ -80,6 +87,7 @@ def detail(album_id: int):
         other_spots=described_other_spots(store, album_id) if owner and spot and spot["cluster_proposed"] else [],
         placed=request.args.get("placed"),
         rules=described_rules(store, album.artist_id, album_id) if tab == "manage" else [],
+        discogs_year=discogs_year(store, album) if tab == "manage" else None,
         moved=request.args.get("moved"),
         error=error,
     )
@@ -91,6 +99,23 @@ def _albums_named(figures: AlbumFigures | None, elsewhere: list[tuple[str, tuple
     if figures is not None:
         named |= {figures.earlier, figures.later, *figures.same_year, *(album_id for album_id, _ in figures.alike)}
     return named - {None}
+
+
+@blueprint.post("/<int:album_id>/year")
+def set_year(album_id: int):
+    """Confirm an album's original year, or go back to the one from Discogs.
+
+    Args:
+        album_id: The album.
+    """
+    text = request.form.get("original_year", "").strip()
+    year = parse_year(text)
+    error = None
+    if text and year is None:
+        error = _("The original year has to be a year, like 1969.")
+    else:
+        set_original_year(get_store(), album_id, year)
+    return redirect(url_for("albums.detail", album_id=album_id, tab="manage", error=error))
 
 
 @blueprint.get("/covers/<name>")

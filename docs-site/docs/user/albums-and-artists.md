@@ -18,7 +18,7 @@ Under the title, on every tab, stands where the album is: a button to its shelf,
 **Album** shows:
 
 - what it is sorted under (cluster and era band)
-- its original release year — from Discogs or your pressing, or confirmed by hand in the workbook you loaded
+- its original release year — from Discogs or your pressing, or confirmed by hand, on **Manage** or in the workbook you loaded
 - its Discogs styles, and under **More details** its format and Discogs release
 - its **tracklist**: the songs with their place on the record and their length
 - **the same songs elsewhere**: the other albums in your collection with one of its songs, and where each stands — another version to pull from the shelf
@@ -26,7 +26,9 @@ Under the title, on every tab, stands where the album is: a button to its shelf,
 
 **Statistics** shows what your collection says about the album: how many songs and minutes it has, its place among the artist's albums by year with those before and after it, who is on it and on how many of your albums, other albums with several of the same people, who wrote the songs, how many of your albums share its styles and label, and what else you have from its year.
 
-**Manage** holds what can be changed: the suggested spot of an album without a place, its width, a cover of your own, the location rules that apply to it, and a way to put it on another shelf. The first tab says so when an album waits for a place.
+**Manage** holds what can be changed: the suggested spot of an album without a place, its width, its original year, a cover of your own, the location rules that apply to it, and a way to put it on another shelf. The first tab says so when an album waits for a place.
+
+When Discogs has the wrong **original year**, or none, fill in the right one and save it. A year you saved is confirmed: a sync leaves it alone. Empty the field to go back to the year from Discogs.
 
 ### Listen
 

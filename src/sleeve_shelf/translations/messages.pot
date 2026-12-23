@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 12:24+0100\n"
+"POT-Creation-Date: 2026-12-23 12:35+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,10 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
+
+#: src/sleeve_shelf/web/albums.py
+msgid "The original year has to be a year, like 1969."
+msgstr ""
 
 #: src/sleeve_shelf/web/albums.py src/sleeve_shelf/web/artists.py
 msgid "Choose an image to upload."
@@ -803,6 +807,31 @@ msgid "Leave empty to use the estimate."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/albums/detail.html
+msgid "Original year"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/detail.html
+msgid "Year the album first came out"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/detail.html
+#, python-format
+msgid "From Discogs: %(year)s."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/detail.html
+msgid "Confirmed by hand: a sync leaves it alone."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/detail.html
+msgid "Saving a year confirms it: a sync then leaves it alone."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/detail.html
+msgid "Leave empty to use the year from Discogs."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/detail.html
 msgid "Cover"
 msgstr ""
 
@@ -849,10 +878,6 @@ msgstr ""
 
 #: src/sleeve_shelf/web/templates/albums/detail.html
 msgid "Sorted under"
-msgstr ""
-
-#: src/sleeve_shelf/web/templates/albums/detail.html
-msgid "Original year"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/albums/detail.html

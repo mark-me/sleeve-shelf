@@ -1097,3 +1097,23 @@ def test_a_calm_proposal_leaves_an_album_in_its_cabinet_and_a_drag_does_too(clie
     client.post("/layout/drag?layout=proposal", json={"albums": [4], "shelf": 1, "following": [3]})
     a, b, x = _proposed(client)
     assert set(a + b) == {"M", "F"} and x == "BCS"
+
+
+def test_an_albums_original_year_is_set_on_its_manage_tab(client):
+    store = JsonStore(client.application.config["DATA_DIR"])
+
+    def year():
+        album = next(album for album in store.load(Album) if album.id == 5)
+        return album.original_release_year, album.original_year_confirmed
+
+    before = year()
+    for wrong in ("nineteen", "69", "²", "9999"):
+        page = client.post("/albums/5/year", data={"original_year": wrong}, follow_redirects=True).text
+        assert "has to be a year" in page and year() == before
+
+    page = client.post("/albums/5/year", data={"original_year": " 1969 "}, follow_redirects=True).text
+    assert 'value="1969"' in page and "Confirmed by hand" in page and year() == (1969, True)
+    assert "confirmed by hand" in client.get("/albums/5").text
+
+    client.post("/albums/5/year", data={"original_year": ""})
+    assert year() == (None, False)
