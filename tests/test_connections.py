@@ -800,7 +800,7 @@ def test_on_the_whole_collection_the_same_song_starts_switched_off(client):
 def test_the_network_comes_as_compact_lists(client):
     data = client.get("/connections/network.json").get_json()
 
-    assert data["clusters"] == [[1, "Jazz"], [2, "Songwriters"]]
+    assert data["clusters"] == [[1, "Jazz", "hsl(0, 62%, 38%)"], [2, "Songwriters", "hsl(138, 62%, 52%)"]]
     assert [1, "Miles Davis", 2, 1, None, False] in data["artists"]
     assert [1, 5, ["songs"], ["'Round Midnight"], [], []] in data["links"]
 

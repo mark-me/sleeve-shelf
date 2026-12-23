@@ -59,10 +59,10 @@
   {% set covers = albums | selectattr('cover_url') | list | length > 0 %}
   <div class="ss-card ss-album-rows">
     {% for album in albums %}
-    {% if loop.changed(album.cluster, album.era_band) %}
-    <div class="ss-group">{{ [album.cluster, album.era_band] | select | join(' · ') }}</div>
+    {% if loop.changed(album.cluster_id, album.era_band) %}
+    <div class="ss-group{{ ' ss-in-cluster' if album.cluster }}" style="{{ cluster_style(album.cluster_id) }}">{{ [album.cluster, album.era_band] | select | join(' · ') }}</div>
     {% endif %}
-    <div class="ss-row ss-row-opens" id="album-{{ album.album_id }}">
+    <div class="ss-row ss-row-opens{{ ' ss-in-cluster' if album.cluster }}" style="{{ cluster_style(album.cluster_id) }}" id="album-{{ album.album_id }}">
       {{ cover(album.cover_url, covers) }}
       <div class="ss-row-text">
         <a class="ss-row-artist" href="{{ url_for('artists.edit', artist_id=album.artist_id) }}">{{ album.artist }}</a>

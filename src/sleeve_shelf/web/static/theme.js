@@ -13,7 +13,14 @@
 
   function apply() {
     const theme = stored() || (system.matches ? "dark" : "light");
+    show(theme);
+  }
+
+  // The browser's bar takes the colour of the menu along.
+  function show(theme) {
     document.documentElement.setAttribute("data-bs-theme", theme);
+    const bar = document.querySelector('meta[name="theme-color"]');
+    if (bar) bar.content = bar.dataset[theme];
   }
 
   apply();
@@ -26,7 +33,7 @@
       localStorage.setItem(STORAGE_KEY, current === "dark" ? "light" : "dark");
     } catch (error) {
       // Without storage the choice only lasts for this page.
-      document.documentElement.setAttribute("data-bs-theme", current === "dark" ? "light" : "dark");
+      show(current === "dark" ? "light" : "dark");
       return;
     }
     apply();

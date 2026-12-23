@@ -12,6 +12,7 @@ from sleeve_shelf.insights.network import way
 from sleeve_shelf.insights.ties import Tie
 from sleeve_shelf.persistence import BrowseQueries
 from sleeve_shelf.sorting.families import names_inside
+from sleeve_shelf.web.cluster_colours import cluster_colours
 from sleeve_shelf.web.context import get_store
 from sleeve_shelf.web.covers import local_cover
 
@@ -123,9 +124,10 @@ def data():
     store = get_store()
     shown = network(store)
     pictures = _pictures(store)
+    colours = cluster_colours()
     return jsonify(
         {
-            "clusters": [[cluster_id, name] for cluster_id, name in shown.clusters],
+            "clusters": [[cluster_id, name, colours[cluster_id].colour] for cluster_id, name in shown.clusters],
             "artists": [
                 [p.artist_id, p.name, p.albums, p.cluster_id, *pictures.get(p.artist_id, (None, False))]
                 for p in shown.points

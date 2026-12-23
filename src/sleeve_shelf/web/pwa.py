@@ -5,7 +5,10 @@ from flask_babel import gettext as _
 
 blueprint = Blueprint("pwa", __name__)
 
-BACKGROUND = "#1E293B"
+# The colour of the menu in each theme, as app.css has it (--ss-sidebar).
+MENU_COLOURS = {"light": "#E8A33D", "dark": "#0B101A"}
+# An installed app has one colour, whichever the theme.
+BACKGROUND = MENU_COLOURS["light"]
 
 
 @blueprint.get("/manifest.webmanifest")

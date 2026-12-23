@@ -1,0 +1,2 @@
+{# A cluster's name as a label in its own colour (web/cluster_colours.py); the name says which it is. #}
+{% macro cluster_label(cluster_id, name) %}<span class="ss-chip ss-cluster" style="{{ cluster_style(cluster_id) }}">{{ name }}</span>{% endmacro %}

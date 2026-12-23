@@ -11,7 +11,7 @@ What comes next, per release. Each line links to its design and its issue; ✅ m
 What the layout needs to work well on the real shelves, and more colour in the app. The work on the layout starts once the shelves are measured; the colours do not wait for that.
 
 - Measure the shelves and tune the width estimates to them · [Design](features/widths-tuned.md) · [#84](https://github.com/mark-me/sleeve-shelf/issues/84)
-- Colour in the app, after the banner and the icon · [Design](features/app-colours.md) · [#131](https://github.com/mark-me/sleeve-shelf/issues/131)
+- ✅ Colour in the app, after the banner and the icon · [Design](features/app-colours.md) · [#131](https://github.com/mark-me/sleeve-shelf/issues/131)
 
 Known issues to settle in this release:
 

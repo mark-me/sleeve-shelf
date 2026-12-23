@@ -1,5 +1,6 @@
 """Tests for the Move screen: what moves, where it goes, and what is shown before it does."""
 
+import re
 import threading
 from contextlib import contextmanager
 from types import SimpleNamespace
@@ -382,8 +383,16 @@ def test_two_clusters_of_one_name_stay_two_at_a_glance(tmp_path):
     shelf_b = at_a_glance(store, CONSTANTS)["cabinets"][0]["shelves"][1]
 
     assert [(run["cluster"], run["cluster_id"]) for run in shelf_b["runs"]] == [("Jazz", 2), ("Jazz", 1)]
-    assert shelf_b["runs"][0]["index"] != shelf_b["runs"][1]["index"]
     fragment = create_app(tmp_path).test_client().get("/layout/glance").text
+    colours = dict(re.findall(r'--cluster: (hsl[^;]+);[^>]*data-cluster="(\d+)"', fragment))
+    assert set(colours.values()) == {"1", "2"} and len(colours) == 2
+    # Browse and Connections give each the same colour as Layout.
+    client = create_app(tmp_path).test_client()
+    shown = re.findall(r'class="ss-group ss-in-cluster" style="--cluster: ([^;]+);', client.get(f"/browse?shelf={shelf_b['shelf'].id}").text)
+    colour_of = {int(cluster_id): colour for colour, cluster_id in colours.items()}
+    assert shown == [colour_of[2], colour_of[1]]
+    network = client.get("/connections/network.json").get_json()
+    assert {cluster_id: colour for cluster_id, _name, colour in network["clusters"]} == colour_of
     assert 'data-cluster="1" data-cluster-name="Jazz"' in fragment and 'data-cluster="2" data-cluster-name="Jazz"' in fragment
 
 

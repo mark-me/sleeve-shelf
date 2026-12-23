@@ -96,6 +96,12 @@ Each tab also names the part of the user guide that explains its screen, as `hel
 
 Screens that need a collection are listed in `NEEDS_COLLECTION` in `src/sleeve_shelf/web/app.py`; without a collection they lead to the setup wizard.
 
+## 🎨 Colours
+
+The colours of both themes are custom properties at the top of `web/static/app.css`. Rules use those, never a colour of their own: `tests/test_colours.py` checks that each text can be read on what is behind it, with a contrast of at least 4.5 to 1. A new combination of text and background goes in its list `PAIRS`.
+
+A cluster's colour comes from `web/cluster_colours.py`, for every screen. A template puts it in a style attribute with `cluster_style(cluster_id)`; `cluster_label` in `_cluster.html` makes a label of the name. The menu's colour is also in `web/pwa.py`, for the browser's bar and the installed app.
+
 ## 🛡️ Visitors and the owner
 
 With a password set (`access.py`, kept hashed in `config.yaml`), `web/login.py` runs before every request. The owner — logged in, or anyone while there is no password — may do everything. A visitor may open only the endpoints in `VISITOR_PAGES`, and only with GET; what a visitor may send is the password, the language for the device, and a photo of a sleeve to recognise, which is never kept (`guard`). Any other page redirects to the login, any other POST gets a 403. A screen added later is therefore the owner's by default.

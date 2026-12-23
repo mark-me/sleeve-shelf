@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ _('Unplaced albums') }}{% endblock %}
 
+{% from "_cluster.html" import cluster_label %}
 {% from "_cover.html" import cover %}
 {% import "_spot.html" as spot_text %}
 {% block content %}
@@ -38,7 +39,7 @@
         <span class="ss-row-title mt-1">{{ _('No spot yet: the artist has no cluster.') }}</span>
         {% endif %}
       </div>
-      {% if spot %}{{ spot_text.place_button(album.album_id, 'list') }}{% elif album.cluster %}<span class="ss-chip">{{ album.cluster }}</span>{% endif %}
+      {% if spot %}{{ spot_text.place_button(album.album_id, 'list') }}{% elif album.cluster %}{{ cluster_label(album.cluster_id, album.cluster) }}{% endif %}
     </div>
     {% endfor %}
   </div>
