@@ -6,7 +6,7 @@ icon: lucide/book-check
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v1.0.0](../roadmap.md#v100) | Planned | [#97](https://github.com/mark-me/sleeve-shelf/issues/97) | [User guide](../../user/index.md), [Functional design](index.md) |
+| [v1.0.0](../roadmap.md#v100) | Done | [#97](https://github.com/mark-me/sleeve-shelf/issues/97) | [User guide](../../user/index.md), [Functional design](index.md) |
 
 ## Why
 
@@ -20,7 +20,7 @@ The user guide and the help say what the app does, and nothing it doesn't, with 
 
 - Every claim in the user guide is checked against the app: by a test where one covers it, otherwise by trying it.
 - What the app does differently is either put right in the guide, or, when the app is wrong, recorded as a known issue with its issue.
-- The feature pages under Functional design are checked the same way, as they hold the rules the app follows.
+- The feature pages under Functional design are checked the same way later, page by page, as they hold the rules the app follows. In this pass they were only searched for the mistakes found in the user guide.
 - The screenshots are taken again.
 
 ## Not included
@@ -28,12 +28,8 @@ The user guide and the help say what the app does, and nothing it doesn't, with 
 - Rewriting the guides: only what is wrong or missing changes.
 - The developer guide, which the tests already keep close to the code (`tests/test_docs.py`).
 
-## Open questions
-
-- Whether the feature pages' rules are checked in the same pass, or later, page by page.
-
 ## Done when
 
-- [ ] Every page of the user guide is checked against the app
-- [ ] What differs is put right, or on known issues with its issue
-- [ ] The screenshots are taken again
+- [x] Every page of the user guide is checked against the app
+- [x] What differs is put right, or on known issues with its issue
+- [x] The screenshots are taken again

@@ -17,14 +17,14 @@ flowchart TD
 
 ## 🧩 Clusters
 
-A **cluster** is a group of artists that belong together by sound. You name the clusters and set their order across the shelves on the **Clusters** screen; related clusters follow each other, such as the jazz clusters. Each artist belongs to exactly one cluster.
+A **cluster** is a group of artists that belong together by sound. You name the clusters and set their order across the shelves on the **Clusters** screen; related clusters follow each other, such as the jazz clusters. Each artist belongs to exactly one cluster. Two clusters that turn out to be one: tick them and press **Merge**, and their artists, styles and location rules come together in the one with the most albums.
 
 For a new artist the app **proposes** a cluster:
 
 1. the cluster of the artists Discogs closely connects it to — its other names, or a band of its own;
-2. otherwise the cluster most of its albums' Discogs styles point to.
+2. otherwise the cluster most of its albums' Discogs styles point to. A cluster's page lists the styles that point to it, and lets you point one to another cluster.
 
-A proposed cluster is marked *proposed* until you confirm it; the artists to check are listed under **Artists → To check**.
+A proposed cluster is marked *proposed* until you confirm it; the artists to check, also those without a start year of their own, are listed under **Artists → To check**.
 
 When a new purchase makes an artist's styles point to another cluster than the one it stands in, the app says so and waits: **Move** the artist, or **Keep** it where it is. Nothing moves by itself.
 
@@ -55,7 +55,7 @@ Where one shelf ends and the next begins is chosen so that **as many albums as p
 
 A **rule** binds a cluster, a family, an artist or a single album to a cabinet. A proposal places it there and nowhere else. The rule does not reserve the cabinet: the room left there is filled with the rest of your albums, in their order. A cabinet that should hold only what you put there is better kept outside the sorting, under Cabinets & shelves. The most specific rule wins: an album's own, then its artist's, its family's, its cluster's.
 
-The **Rules** screen also suggests rules from your layout as it stands: when everything of an artist stands in one cabinet where a proposal would not put it, it suggests binding it there. Nothing is added until you say so.
+The **Rules** screen also suggests rules from your layout as it stands: when everything of a cluster, family or artist stands in one cabinet where a proposal would not put it, it suggests binding it there; the same for an album kept apart from its artist's others. Nothing is added until you say so.
 
 ## 🆕 New purchases
 

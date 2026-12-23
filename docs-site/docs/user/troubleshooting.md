@@ -33,7 +33,7 @@ A shelf in **grey** is over its *estimated* width, which usually comes out too n
 
 ## 🪹 A proposal leaves albums out
 
-They found no room. Measure the shelves, or leave less room on each (*Room left on each shelf* under [Settings](settings.md#settings)). A shelf without a width, a showcase and a cabinet kept outside the sorting are not filled. A [location rule](sorting.md#location-rules) can be the cause too: everything bound to a cabinet goes there or nowhere, and nothing else may.
+They found no room. Measure the shelves, or leave less room on each (*Room left on each shelf* under [Settings](settings.md#settings)). A shelf without a width, a showcase and a cabinet kept outside the sorting are not filled. A [location rule](sorting.md#location-rules) can be the cause too: what it binds to a cabinet goes there or nowhere, also when there is room in another.
 
 ## 🧊 I changed something and don't see it
 
