@@ -15,6 +15,7 @@ What changed for the user, per release, the newest first. What is on the main br
 ### 🩹 Fixed
 
 - **The user guide says what the app does**, checked page by page. Put right, among others: a location rule does not keep other albums out of its cabinet, what **Different** does with a match, and when a version is saved. New in it: merging clusters
+- **Texts in the app** that said something else than it does: a rule does not keep other albums out of its cabinet, a workbook adds albums the app does not know yet, a bundle such as “CD + LP” counts in a sync too, when a version is saved, and that a proposal keeps the order your artists and albums stand in
 
 ## 📦 v0.13.0 {#v0130}
 

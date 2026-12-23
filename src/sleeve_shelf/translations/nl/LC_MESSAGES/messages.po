@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 11:25+0100\n"
+"POT-Creation-Date: 2026-12-23 12:24+0100\n"
 "PO-Revision-Date: 2026-10-18 19:20+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -2689,8 +2689,8 @@ msgid "Layout workbook"
 msgstr "Werkmap met de indeling"
 
 #: src/sleeve_shelf/web/templates/discogs/index.html
-msgid "A workbook only changes where the albums stand; it adds albums only on a first load."
-msgstr "Een werkmap verandert alleen waar de albums staan; alleen bij de eerste keer laden voegt hij albums toe."
+msgid "A workbook changes where the albums stand, and adds the albums you do not have in the app yet. You get a preview first."
+msgstr "Een werkmap verandert waar de albums staan, en voegt de albums toe die nog niet in de app zitten. Je krijgt eerst een voorbeeld te zien."
 
 #: src/sleeve_shelf/web/templates/discogs/index.html
 msgid "Import workbook"
@@ -3337,8 +3337,8 @@ msgid "Each album stays in its own cabinet, and is sorted within it. Fewer recor
 msgstr "Elk album blijft in zijn eigen kast en wordt daarbinnen gesorteerd. Er verhuizen minder platen; wat over kasten verspreid staat, blijft verspreid. Alleen wat een locatieregel ergens anders aan bindt, of wat niet meer past, gaat naar een andere kast."
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
-msgid "The app sorts your LPs by cluster, era band, artist family, year and title, and fills the shelves in the order set under Cabinets & shelves. Nothing changes on your shelves until you carry it out."
-msgstr "De app sorteert je LP’s op cluster, era-band, artiestenfamilie, jaar en titel, en vult de vakken in de volgorde die onder Kasten & vakken is ingesteld. Er verandert niets in je kasten tot je het uitvoert."
+msgid "The app sorts your LPs by cluster, era band and artist family, and fills the shelves in the order set under Cabinets & shelves. Within an era band, artists and their albums keep the order they stand in now; what stands nowhere yet goes in by name, year and title. Nothing changes on your shelves until you carry it out."
+msgstr "De app sorteert je LP’s op cluster, era-band en artiestenfamilie, en vult de vakken in de volgorde die onder Kasten & vakken is ingesteld. Binnen een era-band houden artiesten en hun albums de volgorde waarin ze nu staan; wat nog nergens staat, komt ertussen op naam, jaar en titel. Er verandert niets in je kasten tot je het uitvoert."
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
 msgid "albums to place"
@@ -3746,8 +3746,8 @@ msgid "What you ticked off stands; the rest stays where it is."
 msgstr "Wat je afvinkte blijft staan; de rest blijft waar het is."
 
 #: src/sleeve_shelf/web/templates/rules/index.html
-msgid "A rule binds a cluster, a family, an artist, or a single album to a cabinet. A sorting proposal then places it there and nowhere else — and keeps everything without a rule out of that cabinet."
-msgstr "Een regel bindt een cluster, een familie, een artiest of één album aan een kast. Een sorteervoorstel zet het dan daar en nergens anders — en houdt alles zonder regel uit die kast."
+msgid "A rule binds a cluster, a family, an artist, or a single album to a cabinet. A sorting proposal then places it there and nowhere else."
+msgstr "Een regel bindt een cluster, een familie, een artiest of één album aan een kast. Een sorteervoorstel zet het dan daar en nergens anders."
 
 #: src/sleeve_shelf/web/templates/rules/index.html
 #, python-format
@@ -3937,8 +3937,8 @@ msgid "Count a bundle such as “CD + LP” as vinyl"
 msgstr "Een bundel zoals “CD + LP” als vinyl tellen"
 
 #: src/sleeve_shelf/web/templates/settings/index.html
-msgid "Applies the next time a Discogs export is imported."
-msgstr "Geldt bij de volgende import van een Discogs-export."
+msgid "Applies from the next Discogs sync or import on."
+msgstr "Geldt vanaf de volgende synchronisatie met Discogs of import."
 
 #: src/sleeve_shelf/web/templates/settings/index.html
 msgid "No token is set yet."
@@ -4079,8 +4079,8 @@ msgid "An Excel workbook (.xlsx) with your cabinet layout. You get a preview bef
 msgstr "Een Excel-werkmap (.xlsx) met je kastindeling. Je krijgt een voorbeeld voordat er iets wordt geladen."
 
 #: src/sleeve_shelf/web/templates/setup/upload.html
-msgid "A collection is already loaded. A new workbook only changes the layout: where your albums stand."
-msgstr "Er is al een collectie geladen. Een nieuwe werkmap verandert alleen de indeling: waar je albums staan."
+msgid "A collection is already loaded. A new workbook changes where your albums stand, and adds the albums you do not have in the app yet."
+msgstr "Er is al een collectie geladen. Een nieuwe werkmap verandert waar je albums staan, en voegt de albums toe die nog niet in de app zitten."
 
 #: src/sleeve_shelf/web/templates/setup/upload.html
 msgid "Workbook"
@@ -4542,8 +4542,8 @@ msgid "No versions have been saved yet."
 msgstr "Er zijn nog geen versies opgeslagen."
 
 #: src/sleeve_shelf/web/templates/versions/index.html
-msgid "A version is saved when a workbook is loaded and when a proposal is accepted, and — at most once an hour — before you change the layout by hand."
-msgstr "Er wordt een versie opgeslagen als een werkmap wordt geladen en als een voorstel wordt geaccepteerd, en — hoogstens eens per uur — voordat je de indeling met de hand verandert."
+msgid "A version is saved when a workbook is loaded and when a proposal is accepted; before a move, a reorganisation, placing several albums at once, making room on a shelf, removing an album, or putting a version back; and — at most once an hour — before you change the layout by hand."
+msgstr "Er wordt een versie opgeslagen als een werkmap wordt geladen en als een voorstel wordt geaccepteerd; vóór een verplaatsing, een herindeling, meerdere albums tegelijk plaatsen, ruimte maken op een vak, een album verwijderen of een versie terugzetten; en — hoogstens eens per uur — voordat je de indeling met de hand verandert."
 
 #: src/sleeve_shelf/web/versions.py
 msgid "The version has been put back."

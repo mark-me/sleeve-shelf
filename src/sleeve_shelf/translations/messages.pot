@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 11:25+0100\n"
+"POT-Creation-Date: 2026-12-23 12:24+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2688,7 +2688,7 @@ msgid "Layout workbook"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/discogs/index.html
-msgid "A workbook only changes where the albums stand; it adds albums only on a first load."
+msgid "A workbook changes where the albums stand, and adds the albums you do not have in the app yet. You get a preview first."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/discogs/index.html
@@ -3336,7 +3336,7 @@ msgid "Each album stays in its own cabinet, and is sorted within it. Fewer recor
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
-msgid "The app sorts your LPs by cluster, era band, artist family, year and title, and fills the shelves in the order set under Cabinets & shelves. Nothing changes on your shelves until you carry it out."
+msgid "The app sorts your LPs by cluster, era band and artist family, and fills the shelves in the order set under Cabinets & shelves. Within an era band, artists and their albums keep the order they stand in now; what stands nowhere yet goes in by name, year and title. Nothing changes on your shelves until you carry it out."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
@@ -3745,7 +3745,7 @@ msgid "What you ticked off stands; the rest stays where it is."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/rules/index.html
-msgid "A rule binds a cluster, a family, an artist, or a single album to a cabinet. A sorting proposal then places it there and nowhere else — and keeps everything without a rule out of that cabinet."
+msgid "A rule binds a cluster, a family, an artist, or a single album to a cabinet. A sorting proposal then places it there and nowhere else."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/rules/index.html
@@ -3936,7 +3936,7 @@ msgid "Count a bundle such as “CD + LP” as vinyl"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/settings/index.html
-msgid "Applies the next time a Discogs export is imported."
+msgid "Applies from the next Discogs sync or import on."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/settings/index.html
@@ -4078,7 +4078,7 @@ msgid "An Excel workbook (.xlsx) with your cabinet layout. You get a preview bef
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/setup/upload.html
-msgid "A collection is already loaded. A new workbook only changes the layout: where your albums stand."
+msgid "A collection is already loaded. A new workbook changes where your albums stand, and adds the albums you do not have in the app yet."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/setup/upload.html
@@ -4541,7 +4541,7 @@ msgid "No versions have been saved yet."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/versions/index.html
-msgid "A version is saved when a workbook is loaded and when a proposal is accepted, and — at most once an hour — before you change the layout by hand."
+msgid "A version is saved when a workbook is loaded and when a proposal is accepted; before a move, a reorganisation, placing several albums at once, making room on a shelf, removing an album, or putting a version back; and — at most once an hour — before you change the layout by hand."
 msgstr ""
 
 #: src/sleeve_shelf/web/versions.py
