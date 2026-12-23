@@ -6,7 +6,7 @@ icon: lucide/scale-3d
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.13.0](../roadmap.md#v0130) | Done | [#86](https://github.com/mark-me/sleeve-shelf/issues/86) | [The sorting proposal](proposal.md), [The sorting](sorting.md), [Reorganising](reorganising.md) |
+| [v0.13.0](../changelog.md#v0130) | Released | [#86](https://github.com/mark-me/sleeve-shelf/issues/86) | [The sorting proposal](proposal.md), [The sorting](sorting.md), [Reorganising](reorganising.md) |
 
 ## Why
 
@@ -43,15 +43,3 @@ The first idea for calm was to let go of the era bands. That kept hardly any mor
 
 - A scale with steps between the two.
 - Two proposals next to each other: there is one at a time, as before.
-
-## Open questions
-
-None left: what calm does, and that the last choice is remembered but confirmed each time, was decided by Mark on 2026-12-23.
-
-## Done when
-
-- [x] What calm lets go of is decided
-- [x] A proposal can be made strict or calm, and says which it is
-- [x] On the example workbook, a calm proposal moves fewer albums than a strict one, and the difference is recorded
-- [x] Tests cover both, with clusters, families, location rules and albums that stand nowhere yet
-- [x] The user guide and the changelog describe it

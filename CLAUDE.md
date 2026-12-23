@@ -10,7 +10,7 @@ Follows the playbook, version 2.2 ([PLAYBOOK.md](https://github.com/mark-me/.git
 
 - Main branch: `main`. Project board: [Sleeve & Shelf](https://github.com/users/mark-me/projects/4).
 - What the app does, screen by screen, is the functional design: [docs-site/docs/project/features/](docs-site/docs/project/features/), one page per feature, Released or Planned. Read the page before changing behaviour.
-- The choices that shape the app are in [docs-site/docs/project/decisions.md](docs-site/docs/project/decisions.md); what comes next is on the [roadmap](docs-site/docs/project/roadmap.md) (v0.13.0, calmer proposals); problems and choices waiting for Mark are on [known-issues.md](docs-site/docs/project/known-issues.md).
+- The choices that shape the app are in [docs-site/docs/project/decisions.md](docs-site/docs/project/decisions.md); what comes next is on the [roadmap](docs-site/docs/project/roadmap.md) (v1.0.0, stable); problems and choices waiting for Mark are on [known-issues.md](docs-site/docs/project/known-issues.md).
 - The entities and their fields are in [docs-site/docs/developer/data-model.md](docs-site/docs/developer/data-model.md).
 
 ## Commands
