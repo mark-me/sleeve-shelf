@@ -30,7 +30,7 @@
           {% for row in rows %}
           <tr id="cluster-{{ row.cluster.id }}">
             <td class="d-none d-sm-table-cell"><input class="form-check-input" type="checkbox" name="cluster" value="{{ row.cluster.id }}" form="merge" aria-label="{{ _('Select %(name)s to merge', name=row.cluster.name) }}"></td>
-            <td class="fw-semibold ss-wrap"><a href="{{ url_for('clusters.edit', cluster_id=row.cluster.id) }}">{{ row.cluster.name }}</a></td>
+            <td class="fw-semibold ss-wrap ss-in-cluster" style="{{ cluster_style(row.cluster.id) }}"><a href="{{ url_for('clusters.edit', cluster_id=row.cluster.id) }}">{{ row.cluster.name }}</a></td>
             <td class="text-end"><a href="{{ url_for('artists.index', cluster=row.cluster.id) }}">{{ row.artists }}</a></td>
             <td class="text-end d-none d-md-table-cell">{{ row.albums }}</td>
             <td class="d-none d-lg-table-cell" style="white-space: normal; min-width: 220px;">

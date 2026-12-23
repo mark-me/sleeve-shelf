@@ -14,6 +14,8 @@ What changed for the user, per release, the newest first. What is on the main br
 - **The image**: `latest` and the tag such as `0.12` are built again every Monday from the newest release, so they get the security fixes of Debian, the image's base, between releases. A tag such as `0.12.0` stays the image it was released as
 - **Help**: the help in the app is the user guide alone, and the foot of each page says which version of the app it belongs to. The developer guide and the project pages are on [the documentation site](https://mark-me.github.io/sleeve-shelf/)
 - **App icon**: the record has a red label, so it stands out from the orange sleeve, also in a browser tab. A phone with the app on its home screen can show the old icon for a while
+- **Colours**: the app has the colours of its banner. The menu is orange in the light theme and black with an orange edge in the dark one; links and counts are red. Links and small text are easier to read in the light theme
+- **Clusters**: a cluster has its colour from Connections and Layout in Browse too, and wherever its name stands on the pages of artists, albums and clusters. Its name in the overview on Layout is black on a light colour
 
 ## 📦 v0.12.0 {#v0120}
 

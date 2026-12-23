@@ -458,7 +458,7 @@ def test_an_album_has_a_page_of_its_own(client):
     page = client.get("/albums/1").text
 
     assert "<h1>Chet</h1>" in page and "Chet Baker" in page
-    assert "Kast &middot; a" in page and "Jazz · voor 1960" in page
+    assert "Kast &middot; a" in page and re.search(r'ss-cluster" style="--cluster: [^"]+">Jazz</span> voor 1960', page)
     # A search result leads to it; the place beside it to the shelf.
     assert 'href="/albums/1">Chet &middot; 1959</a>' in client.get("/browse?q=chet").text
     assert "1959 &middot; confirmed by hand" in page

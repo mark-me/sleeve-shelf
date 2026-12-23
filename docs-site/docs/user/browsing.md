@@ -8,7 +8,7 @@ icon: lucide/search
 
 ![A shelf in Browse / Search, as a grid of covers](../images/screens/browse.png)
 
-**Browse** shows one shelf at a time, in the order the albums actually stand — crate digging on a screen. Step through the shelves with *Previous shelf* and *Next shelf*, or jump to one with the list of shelves. The albums are grouped by cluster and era band, so you see where one section ends and the next begins.
+**Browse** shows one shelf at a time, in the order the albums actually stand — crate digging on a screen. Step through the shelves with *Previous shelf* and *Next shelf*, or jump to one with the list of shelves. The albums are grouped by cluster and era band, so you see where one section ends and the next begins. Each cluster has its own colour, the same as in Layout and Connections.
 
 Every album has a **▶** button: it plays the album's 30-second previews from Deezer, one track after another, and shows the track playing under the title. Press it again to stop; pressing another album stops the first. When Deezer doesn't have the album, the row says so — its page may still have videos.
 

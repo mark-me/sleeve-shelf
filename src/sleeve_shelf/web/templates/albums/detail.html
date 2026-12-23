@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ album.title }}{% endblock %}
 
+{% from "_cluster.html" import cluster_label %}
 {% from "_cover.html" import zoomable, zoom_dialog %}
 {% import "_spot.html" as spots %}
 {% from "_play.html" import play_button, play_script %}
@@ -151,7 +152,7 @@
   <div class="ss-card mt-4">
     <div class="ss-row">
       <span class="ss-row-artist">{{ _('Sorted under') }}</span>
-      <span class="ss-row-place">{% if row and (row.cluster or row.era_band) %}{{ [row.cluster, row.era_band] | select | join(' · ') }}{% else %}&mdash;{% endif %}</span>
+      <span class="ss-row-place">{% if row and (row.cluster or row.era_band) %}{% if row.cluster %}{{ cluster_label(row.cluster_id, row.cluster) }}{% endif %}{% if row.era_band %} {{ row.era_band }}{% endif %}{% else %}&mdash;{% endif %}</span>
     </div>
     <div class="ss-row">
       <span class="ss-row-artist">{{ _('Original year') }}</span>

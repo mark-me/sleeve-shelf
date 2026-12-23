@@ -1,30 +1,70 @@
-/* Sleeve & Shelf palette, on top of Bootstrap's light/dark theming. */
+/* Sleeve & Shelf palette, on top of Bootstrap's light/dark theming: the colours of the banner and
+   the icon. The menu is the sleeve, links are the red of the label. Text goes by --ss-text,
+   --ss-muted, --ss-link or --ss-danger; --ss-accent, the orange, is for progress, edges and what
+   is chosen, never for text, as it cannot be read on a light page. tests/test_colours.py checks
+   the contrast of each pair. */
 :root,
 [data-bs-theme="light"] {
-  --ss-bg: #FAF7F2;
+  --ss-bg: #F3EDE2;
   --ss-surface: #FFFFFF;
-  --ss-border: #E4DFD6;
+  --ss-border: #DDD4C4;
   --ss-text: #211E1A;
-  --ss-muted: #847C6C;
-  --ss-sidebar: #1E293B;
+  --ss-muted: #655E50;
   --ss-accent: #E8A33D;
-  --ss-primary: #1E293B;
-  --ss-on-primary: #FFFFFF;
-  --ss-chip: rgba(30, 41, 59, 0.08);
-  --ss-chip-text: #1E293B;
+  --ss-on-accent: #0B101A;
+  --ss-link: #A83315;
+  --ss-on-link: #FFFFFF;
+  --ss-danger: #8E1230;
+  --ss-on-danger: #FFFFFF;
+  --ss-primary: #0B101A;
+  --ss-on-primary: #F3EDE2;
+  --ss-chip: rgba(11, 16, 26, 0.08);
+  --ss-chip-text: #0B101A;
+  --ss-bar: #C77D1E;
+  /* The menu. */
+  --ss-sidebar: #E8A33D;
+  --ss-sidebar-edge: #E8A33D;
+  --ss-sidebar-text: #0B101A;
+  --ss-sidebar-quiet: rgba(11, 16, 26, 0.8);
+  --ss-sidebar-line: rgba(11, 16, 26, 0.2);
+  --ss-sidebar-hover: rgba(11, 16, 26, 0.08);
+  --ss-sidebar-field: rgba(255, 255, 255, 0.55);
+  --ss-sidebar-button: #0B101A;
+  --ss-active: #0B101A;
+  --ss-on-active: #F3EDE2;
+  --ss-count: #0B101A;
+  --ss-on-count: #F3EDE2;
+  --ss-active-count: #D9502E;
+  --ss-on-active-count: #0B101A;
 }
 
 [data-bs-theme="dark"] {
-  --ss-bg: #171B24;
+  --ss-bg: #0F141D;
   --ss-surface: #20252F;
   --ss-border: #323847;
   --ss-text: #F3EFE7;
-  --ss-muted: #9B9284;
-  --ss-sidebar: #0F1319;
+  --ss-muted: #ADA596;
+  --ss-link: #F68768;
+  --ss-on-link: #0B101A;
+  --ss-danger: #FF9DB0;
+  --ss-on-danger: #0B101A;
   --ss-primary: #E8A33D;
-  --ss-on-primary: #171B24;
+  --ss-on-primary: #0B101A;
   --ss-chip: rgba(243, 239, 231, 0.1);
   --ss-chip-text: #F3EFE7;
+  --ss-bar: #B87A1E;
+  --ss-sidebar: #0B101A;
+  --ss-sidebar-edge: #E8A33D;
+  --ss-sidebar-text: #F3EFE7;
+  --ss-sidebar-quiet: rgba(243, 239, 231, 0.65);
+  --ss-sidebar-line: rgba(243, 239, 231, 0.12);
+  --ss-sidebar-hover: rgba(243, 239, 231, 0.08);
+  --ss-sidebar-field: rgba(243, 239, 231, 0.12);
+  --ss-sidebar-button: rgba(243, 239, 231, 0.12);
+  --ss-active: #E8A33D;
+  --ss-on-active: #0B101A;
+  --ss-count: #D9502E;
+  --ss-on-count: #0B101A;
 }
 
 body {
@@ -34,7 +74,11 @@ body {
   font-family: "IBM Plex Sans", system-ui, sans-serif;
   background: var(--ss-bg);
   color: var(--ss-text);
+  /* Tick boxes and the like that the browser draws itself. */
+  accent-color: var(--ss-primary);
 }
+
+::placeholder, .form-control::placeholder { color: var(--ss-muted); opacity: 1; }
 
 h1, h2, h3, .ss-brand {
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
@@ -49,6 +93,8 @@ h2 { font-size: 1.15rem; margin: 0; }
 /* Shell: top bar on a phone, sidebar from large screens up. */
 .ss-sidebar {
   background: var(--ss-sidebar);
+  border-bottom: 3px solid var(--ss-sidebar-edge);
+  color: var(--ss-sidebar-text);
   padding: 12px 16px;
 }
 
@@ -62,7 +108,7 @@ h2 { font-size: 1.15rem; margin: 0; }
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #fff;
+  color: inherit;
   font-size: 1.05rem;
   text-decoration: none;
 }
@@ -72,8 +118,8 @@ h2 { font-size: 1.15rem; margin: 0; }
   height: 44px;
   border: none;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: var(--ss-sidebar-button);
+  color: #F3EFE7;
 }
 
 .ss-nav {
@@ -88,18 +134,18 @@ h2 { font-size: 1.15rem; margin: 0; }
   height: 44px;
   padding: 0 20px;
   border-radius: 8px;
-  color: #CBD5E1;
+  color: inherit;
   font-size: 0.95rem;
   font-weight: 500;
   text-decoration: none;
 }
 
-.ss-nav a:hover { color: #fff; }
+.ss-nav a:hover { background: var(--ss-sidebar-hover); }
 .ss-nav a { gap: 12px; }
 /* The upkeep stands apart from looking things up, under a quiet heading. */
-.ss-nav-block { margin: 14px 0 2px; padding: 10px 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.5); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.ss-nav-block { margin: 14px 0 2px; padding: 10px 12px 0; border-top: 1px solid var(--ss-sidebar-line); color: var(--ss-sidebar-quiet); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 /* Help sits apart from the sections, at the end of the menu. */
-.ss-nav a.ss-nav-help { margin-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); border-radius: 0 0 8px 8px; }
+.ss-nav a.ss-nav-help { margin-top: 12px; border-top: 1px solid var(--ss-sidebar-line); border-radius: 0 0 8px 8px; }
 /* Icon, name, and the count pushed to the end. The icon takes the colour of the text. */
 .ss-nav a > span:not(.ss-nav-count) { flex: 1; }
 .ss-nav-icon { flex-shrink: 0; fill: currentColor; opacity: 0.85; }
@@ -122,9 +168,9 @@ h2 { font-size: 1.15rem; margin: 0; }
   line-height: 28px;
   text-align: center;
 }
-.ss-step-done { background: var(--ss-accent); color: #1E293B; }
+.ss-step-done { background: var(--ss-accent); color: var(--ss-on-accent); }
 /* A step of a round that runs: a ring that turns; one that stopped or failed. */
-.ss-step-now { position: relative; background: transparent; color: var(--ss-accent); }
+.ss-step-now { position: relative; background: transparent; color: var(--ss-text); }
 .ss-step-now::after {
   content: ""; position: absolute; inset: -2px; border-radius: 50%;
   border: 2px solid var(--ss-accent); border-right-color: transparent;
@@ -132,14 +178,14 @@ h2 { font-size: 1.15rem; margin: 0; }
 }
 @keyframes ss-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ss-step-now::after { animation: none; } }
-.ss-step-failed { background: #D9534F; color: #fff; }
+.ss-step-failed { background: var(--ss-danger); color: var(--ss-on-danger); }
 .ss-step-is-todo .ss-row-artist, .ss-step-is-skipped .ss-row-artist { color: var(--ss-muted); }
 .ss-step .ss-row-text { gap: 6px; }
 .ss-step-bar { max-width: 480px; }
 
 /* A screen of steps: the step that waits for the user stands out. */
 .ss-step-current { border-color: var(--ss-accent); box-shadow: 0 0 0 1px var(--ss-accent); }
-.ss-chip.ss-chip-now { background: var(--ss-accent); color: #1E293B; }
+.ss-chip.ss-chip-now { background: var(--ss-accent); color: var(--ss-on-accent); }
 details.ss-card > summary { cursor: pointer; list-style: revert; }
 details.ss-card > summary h2 { display: inline; }
 details.ss-card:not([open]) > summary { border-bottom: none; }
@@ -148,18 +194,21 @@ details.ss-card:not([open]) > summary { border-bottom: none; }
   min-width: 22px;
   padding: 1px 7px;
   border-radius: 999px;
-  background: rgba(232, 163, 61, 0.2);
-  color: var(--ss-accent);
+  background: var(--ss-count);
+  color: var(--ss-on-count);
   font-size: 0.72rem;
   font-weight: 600;
   text-align: center;
 }
 
 .ss-nav a.active {
-  background: rgba(232, 163, 61, 0.14);
-  color: var(--ss-accent);
+  background: var(--ss-active);
+  color: var(--ss-on-active);
   font-weight: 600;
 }
+.ss-nav a.active .ss-nav-count { background: var(--ss-active-count); color: var(--ss-on-active-count); }
+/* Beside the tabs above a page a count is on the page, not on the menu. */
+.ss-section-tabs .ss-nav-count { background: var(--ss-link); color: var(--ss-on-link); }
 
 /* The screens of a section, as tabs above the page; they scroll sideways on a phone. */
 /* Above the page: the section's tabs, and at the end the way to the page's part of the guide. */
@@ -188,7 +237,7 @@ details.ss-card:not([open]) > summary { border-bottom: none; }
   text-decoration: none;
 }
 .ss-help-link svg { fill: currentColor; }
-.ss-help-link:hover, .ss-help-link:focus-visible { color: var(--ss-accent); }
+.ss-help-link:hover, .ss-help-link:focus-visible { color: var(--ss-link); }
 .ss-section-tabs a {
   display: flex;
   align-items: center;
@@ -196,7 +245,7 @@ details.ss-card:not([open]) > summary { border-bottom: none; }
   flex-shrink: 0;
   padding: 12px 10px 10px;
   border-bottom: 2px solid transparent;
-  color: var(--ss-muted, #64748B);
+  color: var(--ss-muted);
   font-size: 0.9rem;
   font-weight: 500;
   text-decoration: none;
@@ -225,6 +274,8 @@ details.ss-card:not([open]) > summary { border-bottom: none; }
     width: 240px;
     min-width: 240px;
     height: 100vh;
+    border-right: 3px solid var(--ss-sidebar-edge);
+    border-bottom: 0;
     padding: 28px 16px;
     display: flex;
     flex-direction: column;
@@ -258,6 +309,11 @@ details.ss-card:not([open]) > summary { border-bottom: none; }
   letter-spacing: 0.04em;
 }
 
+/* What belongs to a cluster shows its colour, which its style attribute gives (cluster_style): a
+   stripe, and a tint behind the cluster's name. The name is always there too. */
+.ss-in-cluster { box-shadow: inset 6px 0 0 var(--cluster); }
+.ss-group.ss-in-cluster { background: color-mix(in srgb, var(--cluster) 16%, var(--ss-surface)); color: var(--ss-text); }
+
 .ss-row {
   display: flex;
   align-items: center;
@@ -273,7 +329,7 @@ details.ss-card:not([open]) > summary { border-bottom: none; }
 
 .ss-row:last-child { border-bottom: none; }
 .ss-row:target { box-shadow: inset 4px 0 0 var(--ss-accent); background: var(--ss-chip); }
-a.ss-row:hover .ss-row-artist { color: var(--ss-accent); }
+a.ss-row:hover .ss-row-artist { color: var(--ss-link); }
 
 .ss-row-text { display: flex; flex-direction: column; flex: 1; gap: 2px; min-width: 0; }
 
@@ -297,6 +353,14 @@ a.ss-row:hover .ss-row-artist { color: var(--ss-accent); }
   font-size: 0.7rem;
   font-weight: 600;
   text-align: center;
+}
+
+/* A cluster's name as a label. */
+.ss-chip.ss-cluster {
+  display: inline-block;
+  max-width: 100%;
+  background: color-mix(in srgb, var(--cluster) 22%, var(--ss-surface));
+  color: var(--ss-text);
 }
 
 /* Browse: search and shelf position stay reachable while scrolling. */
@@ -335,8 +399,8 @@ a.ss-row:hover .ss-row-artist { color: var(--ss-accent); }
 
 .ss-shelf-bar strong { color: var(--ss-text); }
 /* Links in the bar, not its buttons: the primary button keeps its own text colour. */
-.ss-shelf-bar a:not(.ss-button) { color: var(--ss-accent); font-weight: 600; }
-.ss-reach { color: var(--ss-accent); font-weight: 600; white-space: nowrap; }
+.ss-shelf-bar a:not(.ss-button) { color: var(--ss-link); font-weight: 600; }
+.ss-reach { color: var(--ss-link); font-weight: 600; white-space: nowrap; }
 
 .ss-shelf-nav { display: flex; gap: 10px; }
 
@@ -409,7 +473,7 @@ a.ss-row:hover .ss-row-artist { color: var(--ss-accent); }
 .ss-stat-label { font-size: 0.78rem; color: var(--ss-muted); }
 /* A tile that leads to its screen; the albums tile is wider, with how far the shelves are filled. */
 a.ss-stat-link { color: inherit; text-decoration: none; }
-a.ss-stat-link:hover, a.ss-stat-link:focus-visible { border-color: var(--ss-accent); }
+a.ss-stat-link:hover, a.ss-stat-link:focus-visible { border-color: var(--ss-link); }
 .ss-stat-wide { flex: 2 1 240px; }
 .ss-stat-wide .ss-meter { max-width: none; height: 6px; }
 .ss-stat-of { font-size: 1rem; font-weight: 500; color: var(--ss-muted); }
@@ -451,9 +515,9 @@ a.ss-stat-link:hover, a.ss-stat-link:focus-visible { border-color: var(--ss-acce
   .ss-table .ss-link-button { margin-left: 8px; }
   .ss-table td.ss-wrap-tight { white-space: normal; }
 }
-.ss-table a, .ss-link-button { color: var(--ss-accent); font-weight: 600; text-decoration: none; }
+.ss-table a, .ss-link-button { color: var(--ss-link); font-weight: 600; text-decoration: none; }
 .ss-link-button { margin-left: 12px; padding: 0; border: none; background: none; }
-.ss-over { color: #D9534F; font-weight: 600; }
+.ss-over { color: var(--ss-danger); font-weight: 600; }
 
 .form-control, .form-select {
   background-color: var(--ss-surface);
@@ -461,14 +525,20 @@ a.ss-stat-link:hover, a.ss-stat-link:focus-visible { border-color: var(--ss-acce
   color: var(--ss-text);
 }
 
+/* Ticks in the colours of the app rather than Bootstrap's blue. */
+.form-check-input:checked { border-color: var(--ss-primary); background-color: var(--ss-primary); }
+.form-check-input:focus, .form-control:focus, .form-select:focus { border-color: var(--ss-link); box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--ss-link) 25%, transparent); }
+[data-bs-theme="dark"] .form-check-input:checked[type="checkbox"] { --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%230B101A' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e"); }
+[data-bs-theme="dark"] .form-check-input:checked[type="radio"] { --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%230B101A'/%3e%3c/svg%3e"); }
+
 .progress { --bs-progress-bg: var(--ss-chip); --bs-progress-bar-bg: var(--ss-accent); height: 10px; }
 
 .ss-move { margin-left: 4px; padding: 2px 8px; font-size: 1rem; }
 .ss-button:disabled, .ss-link-button:disabled { opacity: 0.3; pointer-events: none; }
 
 a.ss-row-artist { color: inherit; text-decoration: none; }
-a.ss-row-artist:hover { color: var(--ss-accent); }
-.ss-page a:not(.ss-button):not(.ss-row):not(.ss-row-artist):not(.ss-stat-link):not(.ss-letter):not(.ss-row-link) { color: var(--ss-accent); }
+a.ss-row-artist:hover { color: var(--ss-link); }
+.ss-page a:not(.ss-button):not(.ss-row):not(.ss-row-artist):not(.ss-stat-link):not(.ss-letter):not(.ss-row-link) { color: var(--ss-link); }
 
 /* Layout: shelves with draggable blocks of albums. */
 .ss-shelf { padding: 14px 20px; border-top: 1px solid var(--ss-border); }
@@ -476,8 +546,8 @@ a.ss-row-artist:hover { color: var(--ss-accent); }
 .ss-shelf-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .ss-meter { flex: 1; max-width: 260px; height: 8px; border-radius: 999px; background: var(--ss-chip); overflow: hidden; }
 .ss-meter-fill { height: 100%; width: 0; background: var(--ss-accent); }
-.ss-shelf-over .ss-meter-fill { background: #D9534F; }
-.ss-shelf-over .ss-shelf-fill { color: #D9534F; font-weight: 600; }
+.ss-shelf-over .ss-meter-fill { background: var(--ss-danger); }
+.ss-shelf-over .ss-shelf-fill { color: var(--ss-danger); font-weight: 600; }
 /* Over an estimated width: worth measuring, not an alarm. */
 .ss-shelf-over-estimate .ss-meter-fill { background: var(--ss-muted); }
 .ss-estimate, .ss-over-estimate { color: var(--ss-muted); }
@@ -500,10 +570,10 @@ a.ss-row-artist:hover { color: var(--ss-accent); }
 }
 
 a.ss-block-name { color: inherit !important; text-decoration: none; }
-a.ss-block-name:hover { color: var(--ss-accent) !important; }
+a.ss-block-name:hover { color: var(--ss-link) !important; }
 .ss-block-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
 a.ss-block-title { color: var(--ss-muted) !important; text-decoration: none; }
-a.ss-block-title:hover { color: var(--ss-accent) !important; }
+a.ss-block-title:hover { color: var(--ss-link) !important; }
 .ss-block-title { color: var(--ss-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
 
 .ss-block-count {
@@ -569,7 +639,7 @@ a.ss-row-title { text-decoration: none; }
 
 /* Enlarging a cover: the small one is a button, the large one opens in a pop-up. */
 .ss-cover-zoom { padding: 0; border: none; background: none; line-height: 0; cursor: zoom-in; border-radius: 4px; }
-.ss-cover-zoom:focus-visible { outline: 3px solid var(--ss-accent); outline-offset: 2px; }
+.ss-cover-zoom:focus-visible { outline: 3px solid var(--ss-link); outline-offset: 2px; }
 .ss-cover-dialog { max-width: min(92vw, 640px); margin-left: auto; margin-right: auto; }
 .ss-cover-modal { position: relative; background: transparent; border: none; }
 .ss-cover-large {
@@ -597,7 +667,7 @@ a.ss-row-title { text-decoration: none; }
 .ss-brand-icon { display: block; flex-shrink: 0; }
 
 /* Explanation that is there when wanted: the first sentence shows, the rest opens. */
-.ss-help > summary { color: var(--ss-accent); cursor: pointer; font-size: 0.85rem; width: fit-content; }
+.ss-help > summary { color: var(--ss-link); cursor: pointer; font-size: 0.85rem; width: fit-content; }
 .ss-help > p { max-width: 70ch; }
 
 /* An artist's page: one column on a phone, settings first; side by side from a laptop up. */
@@ -645,9 +715,9 @@ a.ss-row-title { text-decoration: none; }
 .ss-track, .ss-video { justify-content: flex-start; gap: 12px; }
 .ss-play {
   flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%;
-  border: 1px solid var(--ss-border); background: var(--ss-surface); color: var(--ss-accent); font-size: 0.8rem;
+  border: 1px solid var(--ss-border); background: var(--ss-surface); color: var(--ss-link); font-size: 0.8rem;
 }
-.ss-play:hover:not(:disabled), .ss-play:focus-visible { border-color: var(--ss-accent); }
+.ss-play:hover:not(:disabled), .ss-play:focus-visible { border-color: var(--ss-link); }
 .ss-play:disabled { opacity: 0.3; }
 .ss-video-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 /* A video plays below its title, at the full width of the row. */
@@ -658,24 +728,22 @@ a.ss-row-title { text-decoration: none; }
 .ss-row-link { display: flex; flex: 1; min-width: 0; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
 .ss-row-link .ss-row-place { margin-left: auto; }
 /* What plays now, under the album's title in Browse. */
-.ss-now-playing { display: block; color: var(--ss-accent); font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ss-now-playing { display: block; color: var(--ss-link); font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ss-play.ss-playing { border-color: var(--ss-accent); }
 
 /* Logging in or out, at the very end of the menu. */
 .ss-nav .ss-nav-login {
   display: flex; align-items: center; gap: 8px; width: 100%; height: auto; padding: 6px 20px;
-  border: 0; background: none; color: #8B93A6; font-size: 0.82rem; text-align: left; text-decoration: none;
+  border: 0; background: none; color: var(--ss-sidebar-quiet); font-size: 0.82rem; text-align: left; text-decoration: none;
 }
 .ss-nav .ss-nav-login svg { flex: none; fill: currentColor; }
-.ss-nav .ss-nav-login:hover { color: #fff; }
+.ss-nav .ss-nav-login:hover { color: inherit; }
 
 /* Other albums under a song on an album's page: a short list with where each stands. */
 .ss-album-list { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; }
 .ss-album-list li { margin: 2px 0; }
 
 /* Figures: bars of one colour with their number beside them, and albums per year. */
-:root, [data-bs-theme="light"] { --ss-bar: #C77D1E; }
-[data-bs-theme="dark"] { --ss-bar: #B87A1E; }
 .ss-bars { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; align-items: center; gap: 6px 10px; font-size: 0.85rem; }
 .ss-bar-track { display: block; }
 .ss-bar { display: block; height: 8px; min-width: 4px; border-radius: 0 4px 4px 0; background: var(--ss-bar); }
@@ -694,11 +762,11 @@ a.ss-row-title { text-decoration: none; }
 /* Search from every page, in the menu's own colours. On a phone it takes the place of the name. */
 .ss-top-search { flex: 1; min-width: 0; margin: 0 10px; }
 .ss-top-search input {
-  width: 100%; height: 38px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;
-  background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 16px;
+  width: 100%; height: 38px; padding: 0 12px; border: 1px solid var(--ss-sidebar-line); border-radius: 10px;
+  background: var(--ss-sidebar-field); color: inherit; font-size: 16px;
 }
-.ss-top-search input::placeholder { color: rgba(255, 255, 255, 0.65); }
-.ss-top-search input:focus { outline: 2px solid var(--ss-accent); outline-offset: 1px; }
+.ss-top-search input::placeholder { color: var(--ss-sidebar-quiet); opacity: 1; }
+.ss-top-search input:focus { outline: 2px solid var(--ss-sidebar-text); outline-offset: 1px; }
 @media (max-width: 991.98px) {
   .ss-with-search .ss-brand-name { display: none; }
 }
@@ -755,7 +823,7 @@ html[data-browse-view="grid"] .ss-album-rows .ss-group:first-child { margin-top:
 html[data-browse-view="grid"] .ss-album-rows .ss-row { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; padding: 0; border: 0; border-radius: 6px; min-width: 0; }
 html[data-browse-view="grid"] .ss-album-rows .ss-row:hover { background: none; }
 html[data-browse-view="grid"] .ss-album-rows .ss-row:hover .ss-cover { outline: 2px solid var(--ss-accent); }
-html[data-browse-view="grid"] .ss-album-rows .ss-row:target { box-shadow: none; background: none; }
+html[data-browse-view="grid"] .ss-album-rows .ss-row, html[data-browse-view="grid"] .ss-album-rows .ss-row:target { box-shadow: none; background: none; }
 html[data-browse-view="grid"] .ss-album-rows .ss-row:target .ss-cover { outline: 3px solid var(--ss-accent); }
 /* An empty cover has its size in its style attribute. */
 html[data-browse-view="grid"] .ss-album-rows .ss-cover { display: block; width: 100% !important; height: auto !important; aspect-ratio: 1; margin: 0; border-radius: 6px; }
@@ -779,7 +847,7 @@ html[data-browse-view="grid"] .ss-album-rows .ss-play { position: absolute; top:
 .ss-measure { align-items: center; }
 .ss-measure-entry { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .ss-measure-entry input { width: 6.5em; }
-.ss-measure-error [data-measure-status] { color: #D9534F; }
+.ss-measure-error [data-measure-status] { color: var(--ss-danger); }
 
 /* All cabinets at a glance, on Layout: per shelf a strip of its clusters, to one scale. */
 .ss-glance { border: 1px solid var(--ss-border); border-radius: 8px; background: var(--ss-surface); padding: 8px 12px; }
@@ -792,16 +860,16 @@ html[data-browse-view="grid"] .ss-album-rows .ss-play { position: absolute; top:
 .ss-glance-track { position: relative; flex: 1; height: 18px; }
 .ss-glance-width { position: absolute; inset: 0 auto 0 0; background: var(--ss-chip); border-radius: 2px; }
 .ss-glance-runs { position: absolute; inset: 1px auto 1px 0; display: flex; width: 100%; }
-.ss-glance-run { flex: none; height: 100%; border-right: 1px solid var(--ss-surface); overflow: hidden; cursor: pointer; transition: opacity 0.15s; }
-.ss-glance-run-name { display: block; padding: 0 4px; font-size: 0.66rem; line-height: 16px; color: #fff; white-space: nowrap; text-shadow: 0 0 2px rgba(0, 0, 0, 0.6); }
+.ss-glance-run { flex: none; height: 100%; background: var(--cluster, var(--ss-muted)); color: var(--on-cluster, var(--ss-surface)); border-right: 1px solid var(--ss-surface); overflow: hidden; cursor: pointer; transition: opacity 0.15s; }
+.ss-glance-run-name { display: block; padding: 0 4px; font-size: 0.66rem; line-height: 16px; white-space: nowrap; }
 .ss-glance-run-name[hidden] { display: none; }
 .ss-glance-caption { margin: 8px 0 0; font-size: 0.8rem; color: var(--ss-muted); min-height: 1.3em; }
 .ss-glance-caption.is-chosen { color: var(--ss-text); font-weight: 600; }
 .ss-glance.is-choosing .ss-glance-run { opacity: 0.18; }
 .ss-glance.is-choosing .ss-glance-run.is-chosen { opacity: 1; }
-.ss-glance-shelf.is-over .ss-glance-label { color: #D9534F; font-weight: 600; }
-.ss-glance-shelf.is-over .ss-glance-width { box-shadow: inset -2px 0 0 #D9534F; }
+.ss-glance-shelf.is-over .ss-glance-label { color: var(--ss-danger); font-weight: 600; }
+.ss-glance-shelf.is-over .ss-glance-width { box-shadow: inset -2px 0 0 var(--ss-danger); }
 /* Over an estimated width says the shelf needs measuring, as elsewhere: grey, not red. */
 .ss-glance-shelf.is-over-estimate .ss-glance-width { box-shadow: inset -2px 0 0 var(--ss-muted); }
-.ss-glance-stale { margin: 8px 0 0; font-size: 0.8rem; color: #D9534F; }
+.ss-glance-stale { margin: 8px 0 0; font-size: 0.8rem; color: var(--ss-danger); }
 .ss-glance.is-stale [data-glance] { opacity: 0.45; }

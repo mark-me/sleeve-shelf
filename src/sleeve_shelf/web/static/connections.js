@@ -55,14 +55,11 @@
     return count === 1 ? box.dataset.albumsOne : box.dataset.albumsMany.replace("{n}", count);
   }
 
-  // Each cluster its own colour, whichever others stand beside it in a view. What is seen
-  // together mostly stands together on the shelves, so neighbours must differ most: each next
-  // cluster turns the hue by the golden angle, and lightness goes round in three steps.
+  // Each cluster its own colour, whichever others stand beside it in a view, and the same as on
+  // every other screen: the server gives it.
   function colourClusters() {
-    const LIGHTNESS = [38, 52, 66];
-    network.clusters.forEach(([id, name], index) => {
-      const hue = Math.round((index * 137.508) % 360);
-      clusterColours.set(id, "hsl(" + hue + ", 62%, " + LIGHTNESS[index % 3] + "%)");
+    network.clusters.forEach(([id, name, clusterColour]) => {
+      clusterColours.set(id, clusterColour);
       clusterNames.set(id, name);
     });
   }

@@ -26,7 +26,7 @@ Planned features first, then those released, in the order a user meets them.
 | Release | Feature | Status | Issue |
 | ------- | ------- | ------ | ----- |
 | [v0.13.0](../roadmap.md#v0130) | [Widths tuned to the real shelves](widths-tuned.md) | Planned | [#84](https://github.com/mark-me/sleeve-shelf/issues/84) |
-| [v0.13.0](../roadmap.md#v0130) | [Colour in the app](app-colours.md) | Planned | [#131](https://github.com/mark-me/sleeve-shelf/issues/131) |
+| [v0.13.0](../roadmap.md#v0130) | [Colour in the app](app-colours.md) | Done | [#131](https://github.com/mark-me/sleeve-shelf/issues/131) |
 | [v1.0.0](../roadmap.md#v100) | [Upgrading without losing anything](upgrade-test.md) | Planned | [#96](https://github.com/mark-me/sleeve-shelf/issues/96) |
 | [v1.0.0](../roadmap.md#v100) | [The guides describe what the app does](guides-checked.md) | Planned | [#97](https://github.com/mark-me/sleeve-shelf/issues/97) |
 | [v0.1.0](../changelog.md#v010) | [Starting: a workbook or an empty collection](getting-started.md) | Released | — |

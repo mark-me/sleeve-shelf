@@ -44,6 +44,7 @@ from sleeve_shelf.web import (
 )
 from sleeve_shelf.web import help as help_screen
 from sleeve_shelf.web import proposal as proposal_screen
+from sleeve_shelf.web.cluster_colours import cluster_style
 from sleeve_shelf.web.context import get_store, has_collection
 from sleeve_shelf.web.help import help_url
 from sleeve_shelf.shelving.waiting import menu_counts
@@ -143,6 +144,9 @@ def create_app(data_dir: str | Path | None = None) -> Flask:
     app.after_request(security.add_headers)
     # Every template, also a macro imported from another, can mark its inline script.
     app.jinja_env.globals["csp_nonce"] = security.csp_nonce
+    app.jinja_env.globals["cluster_style"] = cluster_style
+    # The colour of the menu, for the browser's bar.
+    app.jinja_env.globals["menu_colours"] = pwa.MENU_COLOURS
 
     @app.before_request
     def require_collection():
