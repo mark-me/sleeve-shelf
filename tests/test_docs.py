@@ -207,3 +207,12 @@ def test_docker_commands_keep_the_app_to_the_machine():
     commands = [c for p in pages for c in _docker_runs(p.read_text(encoding="utf-8"))]
     assert any("5077" in c for c in commands), "a command in an indented block"
     assert [c for c in commands if _open_to_the_network(c)] == []
+
+
+def test_the_newest_release_has_its_data_for_the_upgrade_test():
+    changelog = (DOCS / "project" / "changelog.md").read_text(encoding="utf-8")
+    release = re.search(r"^## 📦 (v[\d.]+) ", changelog, re.MULTILINE).group(1)
+
+    made = ROOT / "tests" / "upgrade" / release / "expected.json"
+
+    assert made.exists(), f"make it: uv run python tests/upgrade/make_data.py {release} HEAD"

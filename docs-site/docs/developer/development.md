@@ -47,6 +47,20 @@ uv run python -m pytest
 
 The tests live in `tests/`. They use real files in `tmp_path` rather than mocks, and drive the web layer through Flask's test client. Each service has its own test file next to the web tests: `test_placing.py`, `test_storage.py`, `test_widths.py`, `test_taking_part.py`, and so on. A feature comes with its tests.
 
+### The data of earlier releases
+
+An update must lose nothing. `tests/upgrade/` holds, for every release from v0.11.0 on, a data directory made by that release's own code, and what the release said was in it (`expected.json`). `tests/test_upgrade.py` opens a copy of each with the code as it is now: everything is still there, every screen opens, and the owner can go on where they were.
+
+When it fails, a change left the data of a release behind. Read the old form too (`renamed` in `persistence/store.py` does it for a field with a new name), or say under Update notes in the changelog what the owner has to do. Never make the data of a release again to get the test to pass.
+
+The pull request that prepares a release adds the data of that release, made with the code about to be released, on a commit of its own branch:
+
+```sh
+uv run python tests/upgrade/make_data.py v1.0.0 HEAD
+```
+
+Commit the folder it makes. `tests/test_docs.py` fails as long as the newest release in the changelog has no such folder. Without `HEAD`, the script takes the code from the release's tag. What it does in the app is in the script itself: a feature that keeps something new in the data directory gets a step there, and a line in `describe.py`, which says what the data holds.
+
 Every pull request runs these workflows; their checks are required to merge:
 
 | Workflow | Checks |
@@ -96,7 +110,8 @@ and build it with `uv run python -m zensical build --strict`. `tests/test_docs.p
 
 - every level-2 heading of the guides starts with an emoji, and no emoji is used twice across the site;
 - the navigation names every page;
-- every tab of the menu, environment variable, data file and service module is named in the guides.
+- every tab of the menu, environment variable, data file and service module is named in the guides;
+- the newest release in the changelog has its data in `tests/upgrade/`.
 
 Diagrams are written as Mermaid in a fenced block marked `mermaid`.
 

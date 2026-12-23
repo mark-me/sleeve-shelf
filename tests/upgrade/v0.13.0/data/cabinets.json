@@ -1,0 +1,5 @@
+[
+	{"id":1,"name":"Kast","location":null,"position":null,"outside_sorting":false},
+	{"id":2,"name":"Koffer","location":"Attic","position":null,"outside_sorting":true},
+	{"id":3,"name":"Toplader","location":null,"position":null,"outside_sorting":false}
+]

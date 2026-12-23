@@ -1,0 +1,8 @@
+[
+	{"artist_id":1,"cluster_id":1,"confirmed":true},
+	{"artist_id":2,"cluster_id":1,"confirmed":true},
+	{"artist_id":3,"cluster_id":1,"confirmed":true},
+	{"artist_id":4,"cluster_id":2,"confirmed":true},
+	{"artist_id":5,"cluster_id":2,"confirmed":true},
+	{"artist_id":6,"cluster_id":3,"confirmed":true}
+]

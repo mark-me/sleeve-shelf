@@ -222,6 +222,8 @@ docs-site/site
 # Sleeve & Shelf collection data and configuration
 /data/
 config.yaml
+# The data each release left behind, for the upgrade test: made up, without a login.
+!/tests/upgrade/*/data/config.yaml
 
 # The help build_help.py makes by default
 /help/
