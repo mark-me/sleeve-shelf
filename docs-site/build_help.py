@@ -48,7 +48,7 @@ def help_config(config: dict, docs_dir: Path, site_dir: Path, version: str) -> d
     project["docs_dir"] = docs_dir.name
     project["site_dir"] = site_dir.name
     project["site_description"] = "The Sleeve & Shelf user guide"
-    project["copyright"] = f"Sleeve &amp; Shelf · version {version}"
+    project["copyright"] = f"Sleeve &amp; Shelf · version {version}<br>{project['copyright']}"
     project.pop("site_url", None)
     project.pop("edit_uri", None)
     theme = dict(project.get("theme", {}))

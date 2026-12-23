@@ -6,7 +6,8 @@ docs_dir = "docs"
 site_dir = "site"
 # site_author = "Your name"
 
-# copyright = "Copyright &copy; 2026 Your name"
+# The words the Discogs API terms ask for; build_help.py puts the version before them.
+copyright = "<a href=\"https://www.discogs.com/\">Data provided by Discogs.</a> This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs. 'Discogs' is a trademark of Zink Media, LLC."
 
 repo_url = "https://github.com/mark-me/sleeve-shelf"
 repo_name = "mark-me/sleeve-shelf"

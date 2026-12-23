@@ -141,6 +141,7 @@ def test_the_images_help_is_the_user_guide_alone_with_its_version(tmp_path):
     assert not (help_dir / "project").exists()
     page = (help_dir / "user" / "shelves" / "index.html").read_text(encoding="utf-8")
     assert "Sleeve &amp; Shelf · version 0.12.0+test.1" in page
+    assert "Data provided by Discogs.</a>" in page and "not affiliated with" in page
     assert "md-tabs" not in page
     assert _build_help().outside_resources(help_dir) == []
 

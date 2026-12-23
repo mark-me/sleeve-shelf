@@ -18,7 +18,7 @@ A proposal that asks for no more moving than you want and shows what moves, room
 
 Known issues to settle in this release:
 
-- The notice and the attribution that the Discogs API terms ask for · [#143](https://github.com/mark-me/sleeve-shelf/issues/143)
+- ✅ The notice and the attribution that the Discogs API terms ask for · [#143](https://github.com/mark-me/sleeve-shelf/issues/143)
 - ✅ The families from Discogs checked against the collection: a band called after its leader goes with that leader only · [#85](https://github.com/mark-me/sleeve-shelf/issues/85)
 
 ## v1.0.0 · Stable {#v100}

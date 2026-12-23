@@ -101,6 +101,11 @@
     </div>
     {% endif %}
     {% block content %}{% endblock %}
+    {# The words the Discogs API terms ask for, as they give them: not translated. #}
+    <footer class="ss-foot" lang="en">
+      <a href="https://www.discogs.com/" target="_blank" rel="noopener">Data provided by Discogs.</a>
+      This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs. 'Discogs' is a trademark of Zink Media, LLC.
+    </footer>
   </main>
 </div>
 <script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
