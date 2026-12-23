@@ -20,74 +20,41 @@ This is the app now, the light theme above the dark one:
 
 ## What you see
 
-To be chosen from the proposals below. A and B exclude each other; C goes with either of them, or stands alone. The pictures are the app itself with changed colours, the covers left out.
+The app has the colours of its banner. The pictures are the app itself with changed colours, the covers left out; the light theme is above the dark one.
 
-### A · Red as a second colour
+**The menu is the sleeve.** In the light theme it is orange with black text, the item you are on is black, and the page is the cream of the banner. In the dark theme the menu is black with an orange line along its edge, and the item you are on is orange.
 
-The menu stays navy. Links, main buttons, play buttons and counts turn the red of the label; orange is left for where you are and for progress.
+**Main buttons** are black in the light theme and orange in the dark one. **Links, play buttons and counts** are the red of the record's label; on the orange menu a count is black, except on the item you are on. Progress stays orange.
 
-![Proposal A: the navy menu, with red links, a red main button and red counts](../../images/designs/app-colours-a.webp)
+![The Dashboard: an orange menu on a cream page, and a black menu with an orange edge in the dark theme](../../images/designs/app-colours-dash.webp)
 
-- **For**: the smallest change, and each colour gets one job.
-- **Against**: a red main button can look like a warning or like *Delete*. The app still looks much as it does now.
+**Clusters have their colour.** The colour a cluster already has in Connections and in Layout is also in Browse, as a tint behind the cluster's heading and a stripe along its albums, and on the cluster labels elsewhere.
 
-### B · The menu as the sleeve
-
-In the light theme the menu is the orange of the sleeve with black text, the item you are on is black, and the page is the cream of the banner. Main buttons are black; links and counts are red. In the dark theme the menu is black with an orange line along its edge, and the item you are on and the main buttons are orange.
-
-![Proposal B: an orange menu on a cream page, and a black menu with an orange edge in the dark theme](../../images/designs/app-colours-b.webp)
-
-- **For**: the app looks like its banner and icon at first sight. Red stays small, as on the record, so no main button looks like a warning.
-- **Against**: the largest change. The orange menu is always in view, and next to colourful covers that can be a lot. On the cream page the red of the picture falls just short of the contrast under Rules (4.45 to 1), so it becomes slightly darker when built.
-
-### C · Clusters in their colour
-
-Each cluster already has a colour of its own in Connections and in Layout. Browse and the cluster labels elsewhere get the same one: a tint behind the cluster's heading and a stripe along its albums.
-
-![Proposal C: cluster headings in Browse with their own tint and a stripe along the albums](../../images/designs/app-colours-c.webp)
-
-- **For**: the colour means something. It shows where one cluster ends and the next begins, and it is the same on every screen.
-- **Against**: screens without clusters stay as they are. With 37 clusters some colours are close to each other, so the name remains what tells them apart.
-
-### The letters
-
-A separate choice, possible with each proposal: headings, the name in the menu and the large figures in Anton, the letters of the banner.
-
-![The Dashboard with its headings and figures in the heavy, narrow letters of the banner](../../images/designs/app-colours-letters.webp)
-
-- **For**: a stronger tie with the banner.
-- **Against**: heavy, narrow letters read less easily, above all in long headings on a phone.
-
-### Recommended
-
-B with C, and the letters as they are. B gives the app the look of its banner, C puts colour where it helps to find a record, and the current headings read better than Anton.
+![Browse: cluster headings with their own tint and a stripe along the albums](../../images/designs/app-colours-browse.webp)
 
 ## Rules
-
-Whichever proposal is chosen:
 
 - Text has a contrast of at least 4.5 to 1 with what is behind it, in the light and the dark theme. That includes links and the smaller grey text.
 - Orange is never the colour of text on a light background.
 - Colour is never the only sign: a link in running text is underlined, a cluster has its name, a full shelf says so.
-- An error and an over-full shelf stay recognisable next to the new red: they always come with words.
+- An error and an over-full shelf always come with words. They keep a red of their own, darker than that of links in the light theme; the present one falls short of the contrast above.
 - A cluster has the same colour on every screen, the one it already has in Connections.
 - The colours of the installed app and of the browser's bar follow the menu.
 
 ## Not included
 
 - Choosing colours yourself, for the app or per cluster.
-- Another layout of the screens: only colours change, and the letters if chosen.
+- Another layout of the screens: only colours change.
+- Other letters: those of the banner are heavy and narrow, and read less easily in headings, above all on a phone.
+- Red main buttons: they can look like a warning or like *Delete*.
 - The colours of the documentation site.
 
 ## Open questions
 
-- **Which proposal**: A or B, with or without C, or C alone? With C alone, links still get a colour that can be read.
-- **The red of errors**: may it stay close to the red of links, or should errors get a darker red?
-- **The letters**: keep them, or use Anton for headings and figures? The app would carry Anton itself, as [D6](../decisions.md#d6) rules out fonts from elsewhere.
+None left: out of the proposals, Mark chose the menu as the sleeve together with the clusters in their colour, and the letters as they are, on 2026-12-23.
 
 ## Done when
 
-- [ ] The open questions are answered, and this page describes only what was chosen
 - [ ] Every screen uses the chosen colours, in the light and the dark theme, on a computer and on a phone
 - [ ] A test checks the contrast of each pair of text and background colour in both themes
 - [ ] The installed app and the browser's bar have the colour of the menu
