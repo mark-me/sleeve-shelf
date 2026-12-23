@@ -10,7 +10,7 @@ icon: lucide/languages
 
 ## Why
 
-The owner thinks of the collection in Dutch, with the terms of his own workbook; the app speaks English as well.
+The owner thinks of the collection in Dutch, with the terms of their own workbook; the app speaks English as well.
 
 ## What you see
 
@@ -22,5 +22,5 @@ The [user guide](../../user/settings.md) describes it as its user meets it.
 
 ### Settled along the way
 
-- **Dutch built**: the whole app is in Dutch as well as English; the help stays English for now. The pages follow the browser's language, and Settings can choose one for the device (see Language)
-- **Dutch**: the browser's language decides, with a choice per device under Settings; only the app is translated, not the help, as translating the help is much work for little gain; the terms come from his workbook (see Language).
+- **Dutch built**: the whole app is in Dutch as well as English; the help stays English for now. The pages follow the browser's language, and Settings can choose one for the device
+- **Dutch**: the browser's language decides, with a choice per device under Settings; only the app is translated, not the help, as translating the help is much work for little gain; the terms come from the owner's workbook.
