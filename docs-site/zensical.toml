@@ -67,6 +67,7 @@ nav = [
       { "Planned" = [
         "project/features/drag-families-clusters.md",
         "project/features/widths-tuned.md",
+        "project/features/app-colours.md",
         "project/features/upgrade-test.md",
         "project/features/guides-checked.md",
       ] },

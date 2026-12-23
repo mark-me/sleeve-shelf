@@ -1,7 +1,7 @@
 name: Build & Push Docker Image
 
 # Images are made for a release and for the test branch, not for a merge to main: :latest is
-# the newest release (decision D8).
+# the newest release (decision D9).
 on:
   push:
     branches: [ test ]
