@@ -113,7 +113,6 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ needs.target.outputs.ref }}
-          persist-credentials: false
           fetch-depth: 0
 
       # A release is only built from a commit that is on main, so it went through a pull
