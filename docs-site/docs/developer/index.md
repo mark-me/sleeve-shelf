@@ -23,8 +23,8 @@ Strict separation of concerns
 Nothing is moved or lost silently
 :   A proposal sits next to the current layout until accepted. A later workbook upload changes only the layout. A shelf can only be removed when empty. Changing the layout by hand keeps a version to go back to.
 
-Sorting follows the real shelves
-:   The sorting logic was written to match an actual collection, and checked against it. When a rule is unclear, test it against the data rather than reasoning from first principles.
+Sorting follows the owner's layout
+:   The sorting goes by the owner's clusters, families, rules and order, and has to make sense for any collection. When a rule is unclear, try it on real data rather than reasoning from first principles alone; one collection shows where a rule goes wrong, but is not the norm.
 
 Tests accompany every feature
 :   They live in `tests/`, use real files in `tmp_path`, and drive the web layer through Flask's test client.

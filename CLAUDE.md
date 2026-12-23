@@ -10,7 +10,7 @@ Follows the playbook, version 2.1 ([PLAYBOOK.md](https://github.com/mark-me/.git
 
 - Main branch: `main`. Project board: [Sleeve & Shelf](https://github.com/users/mark-me/projects/4).
 - What the app does, screen by screen, is the functional design: [docs-site/docs/project/features/](docs-site/docs/project/features/), one page per feature, Released or Planned. Read the page before changing behaviour.
-- The choices that shape the app are in [docs-site/docs/project/decisions.md](docs-site/docs/project/decisions.md); what comes next is on the [roadmap](docs-site/docs/project/roadmap.md) (v0.13.0, measured shelves); problems and choices waiting for Mark are on [known-issues.md](docs-site/docs/project/known-issues.md).
+- The choices that shape the app are in [docs-site/docs/project/decisions.md](docs-site/docs/project/decisions.md); what comes next is on the [roadmap](docs-site/docs/project/roadmap.md) (v0.13.0, calmer proposals); problems and choices waiting for Mark are on [known-issues.md](docs-site/docs/project/known-issues.md).
 - The entities and their fields are in [docs-site/docs/developer/data-model.md](docs-site/docs/developer/data-model.md).
 
 ## Commands
@@ -96,7 +96,7 @@ When trying something out on real data, work on a copy of `data/` (point `SLEEVE
 
 - **The docs move with the code.** Every change in behaviour is reflected in the same piece of work: the feature page's rules, the user guide where a screen changes, the data model if entities changed, and the changelog under Unreleased.
 - **Decisions are Mark's.** When a feature page leaves something open, say what the options are and recommend one, and record his decision on the page (and on `decisions.md` when it lasts). A choice made without asking is reported as such and goes on `known-issues.md` as a **Decision**, with its issue, until Mark has looked at it.
-- **Sorting follows Mark's real shelves** ([D2](docs-site/docs/project/decisions.md#d2)): when a rule is unclear, test it against `docs/import_example.xlsx` and the loaded collection. **Nothing is moved or lost silently** ([D4](docs-site/docs/project/decisions.md#d4)): keep new features in that spirit.
+- **Sorting follows the owner's layout, whoever that is** ([D2](docs-site/docs/project/decisions.md#d2)): a rule has to make sense for any collection. When one is unclear, try it on `docs/import_example.xlsx` and the loaded collection; they are a test case, not the norm, and nothing waits for Mark to measure or arrange his own shelves. **Nothing is moved or lost silently** ([D4](docs-site/docs/project/decisions.md#d4)): keep new features in that spirit.
 - **Tests accompany every feature.** They live in `tests/`, use real files in `tmp_path`, and drive the web layer through Flask's test client.
 - **Say what was and wasn't verified.** Report which screens were actually looked at and which are covered by tests only. Screenshots can be taken with headless Chrome against a server on a spare port; interactions such as dragging have not been exercised in a real browser.
 - **Mark commits himself**, on a feature branch. Commit messages are always in **English**, even though the conversation is in Dutch: a short subject line, and a body when the change needs explaining. Don't commit or push unless asked.
