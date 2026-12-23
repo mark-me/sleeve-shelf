@@ -25,9 +25,6 @@ Planned features first, then those released, in the order a user meets them.
 
 | Release | Feature | Status | Issue |
 | ------- | ------- | ------ | ----- |
-| [v1.0.0](../roadmap.md#v100) | [Upgrading without losing anything](upgrade-test.md) | Done | [#96](https://github.com/mark-me/sleeve-shelf/issues/96) |
-| [v1.0.0](../roadmap.md#v100) | [The guides describe what the app does](guides-checked.md) | Done | [#97](https://github.com/mark-me/sleeve-shelf/issues/97) |
-| [v1.0.0](../roadmap.md#v100) | [Screenshots and help that follow the theme](theme-in-the-guide.md) | Done | [#157](https://github.com/mark-me/sleeve-shelf/issues/157) |
 | [v0.1.0](../changelog.md#v010) | [Starting: a workbook or an empty collection](getting-started.md) | Released | — |
 | [v0.1.0](../changelog.md#v010) | [The menu, help and notices](navigation.md) | Released | — |
 | [v0.13.0](../changelog.md#v0130) | [Colour in the app](app-colours.md) | Released | [#131](https://github.com/mark-me/sleeve-shelf/issues/131) |
@@ -62,3 +59,6 @@ Planned features first, then those released, in the order a user meets them.
 | [v0.6.1](../changelog.md#v061) | [Visitors and the owner's login](visitors.md) | Released | — |
 | [v0.7.0](../changelog.md#v070) | [Language](language.md) | Released | — |
 | [v0.3.0](../changelog.md#v030) | [On a phone, installable, light and dark](app.md) | Released | — |
+| [v1.0.0](../changelog.md#v100) | [Upgrading without losing anything](upgrade-test.md) | Released | [#96](https://github.com/mark-me/sleeve-shelf/issues/96) |
+| [v1.0.0](../changelog.md#v100) | [The guides describe what the app does](guides-checked.md) | Released | [#97](https://github.com/mark-me/sleeve-shelf/issues/97) |
+| [v1.0.0](../changelog.md#v100) | [Screenshots and help that follow the theme](theme-in-the-guide.md) | Released | [#157](https://github.com/mark-me/sleeve-shelf/issues/157) |

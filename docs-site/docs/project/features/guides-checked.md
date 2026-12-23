@@ -6,7 +6,7 @@ icon: lucide/book-check
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v1.0.0](../roadmap.md#v100) | Done | [#97](https://github.com/mark-me/sleeve-shelf/issues/97) | [User guide](../../user/index.md), [Functional design](index.md) |
+| [v1.0.0](../changelog.md#v100) | Released | [#97](https://github.com/mark-me/sleeve-shelf/issues/97) | [User guide](../../user/index.md), [Functional design](index.md) |
 
 ## Why
 
@@ -27,10 +27,3 @@ The user guide and the help say what the app does, and nothing it doesn't, with 
 
 - Rewriting the guides: only what is wrong or missing changes.
 - The developer guide, which the tests already keep close to the code (`tests/test_docs.py`).
-
-## Done when
-
-- [x] Every page of the user guide is checked against the app
-- [x] What differs is put right, or on known issues with its issue
-- [x] The screenshots are taken again
-- [x] Every feature page is checked against the app

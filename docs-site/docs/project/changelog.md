@@ -8,21 +8,34 @@ What changed for the user, per release, the newest first. What is on the main br
 
 ## 🚧 Unreleased
 
+Nothing yet.
+
+## 📦 v1.0.0 {#v100}
+
+<span class="md-tag">Release</span>
+
+**🗓️** 2026-12-23
+
+### ⚠️ Update notes
+
+- **The image**: if you follow a tag such as `0.13`, it stays at that version. Change it to `latest`, or to `1` to follow every release up to 2.0.0. Your data needs nothing: it is read as it is
+
 ### ✨ Added
 
-- **The user guide in the dark**: its screenshots show the app in the theme you read the guide in, and the help opened from the app has the theme of the app
-- **An album's original year** can be filled in or corrected on its **Manage** tab. A year you save is confirmed: a sync leaves it alone. Emptied, it goes back to the year from Discogs
+- **Updating is tested**: before a release, the data of every release from v0.11.0 on is opened with the new version, to check that your albums, layout, versions, proposal and settings are all still there ([#96](https://github.com/mark-me/sleeve-shelf/issues/96))
+- **The user guide in the dark**: its screenshots show the app in the theme you read the guide in, and the help opened from the app has the theme of the app ([#157](https://github.com/mark-me/sleeve-shelf/issues/157))
+- **An album's original year** can be filled in or corrected on its **Manage** tab. A year you save is confirmed: a sync leaves it alone. Emptied, it goes back to the year from Discogs ([#154](https://github.com/mark-me/sleeve-shelf/issues/154))
 
 ### 🔄 Changed
 
-- **Visitors get covers and artist pictures straight from Discogs**, no longer the copies stored with your data, as Discogs licenses its images for personal use only. Pictures and covers you added yourself they see as before. In the network of Connections they see dots in place of Discogs' pictures
-- **The covers and pictures in the user guide's screenshots are blurred**, for the same reason
+- **Visitors get covers and artist pictures straight from Discogs**, no longer the copies stored with your data, as Discogs licenses its images for personal use only. Pictures and covers you added yourself they see as before. In the network of Connections they see dots in place of Discogs' pictures ([#101](https://github.com/mark-me/sleeve-shelf/issues/101))
+- **The covers and pictures in the user guide's screenshots are blurred**, for the same reason ([#101](https://github.com/mark-me/sleeve-shelf/issues/101))
 
 ### 🩹 Fixed
 
-- **The user guide says what the app does**, checked page by page. Put right, among others: a location rule does not keep other albums out of its cabinet, what **Different** does with a match, and when a version is saved. New in it: merging clusters
-- **Texts in the app** that said something else than it does: a rule does not keep other albums out of its cabinet, a workbook adds albums the app does not know yet, a bundle such as “CD + LP” counts in a sync too, when a version is saved, and that a proposal keeps the order your artists and albums stand in
-- **Artists are shown without the number** Discogs puts behind a name it has more than once: *Morphine*, not *Morphine (2)*. Only when two artists in your collection would then have the same name does the number stay. Searching finds them by either
+- **The user guide says what the app does**, checked page by page. Put right, among others: a location rule does not keep other albums out of its cabinet, what **Different** does with a match, and when a version is saved. New in it: merging clusters ([#97](https://github.com/mark-me/sleeve-shelf/issues/97))
+- **Texts in the app** that said something else than it does: a rule does not keep other albums out of its cabinet, a workbook adds albums the app does not know yet, a bundle such as “CD + LP” counts in a sync too, when a version is saved, and that a proposal keeps the order your artists and albums stand in ([#153](https://github.com/mark-me/sleeve-shelf/issues/153))
+- **Artists are shown without the number** Discogs puts behind a name it has more than once: *Morphine*, not *Morphine (2)*. Only when two artists in your collection would then have the same name does the number stay. Searching finds them by either ([#155](https://github.com/mark-me/sleeve-shelf/issues/155))
 
 ## 📦 v0.13.0 {#v0130}
 

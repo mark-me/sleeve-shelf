@@ -1,0 +1,13 @@
+[
+	{"album_id":1,"shelf_id":1,"position":0,"source":"algorithm"},
+	{"album_id":2,"shelf_id":1,"position":1,"source":"algorithm"},
+	{"album_id":3,"shelf_id":1,"position":2,"source":"algorithm"},
+	{"album_id":4,"shelf_id":1,"position":3,"source":"algorithm"},
+	{"album_id":8,"shelf_id":1,"position":4,"source":"algorithm"},
+	{"album_id":13,"shelf_id":1,"position":5,"source":"algorithm"},
+	{"album_id":5,"shelf_id":2,"position":0,"source":"algorithm"},
+	{"album_id":6,"shelf_id":2,"position":1,"source":"algorithm"},
+	{"album_id":7,"shelf_id":2,"position":2,"source":"algorithm"},
+	{"album_id":9,"shelf_id":3,"position":0,"source":"algorithm"},
+	{"album_id":12,"shelf_id":3,"position":1,"source":"algorithm"}
+]

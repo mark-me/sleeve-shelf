@@ -6,7 +6,7 @@ icon: lucide/circle-arrow-up
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v1.0.0](../roadmap.md#v100) | Done | [#96](https://github.com/mark-me/sleeve-shelf/issues/96) | [Backup and updating](../../user/backup.md), [Data model](../../developer/data-model.md), [D5](../decisions.md#d5) |
+| [v1.0.0](../changelog.md#v100) | Released | [#96](https://github.com/mark-me/sleeve-shelf/issues/96) | [Backup and updating](../../user/backup.md), [Data model](../../developer/data-model.md), [D5](../decisions.md#d5) |
 
 ## Why
 
@@ -31,10 +31,3 @@ Nothing, as long as it works: after updating the app, the collection, the layout
 - The Discogs token and the key that signs a login: a secret has no place in a repository, not even a made-up one.
 - Data of releases before v0.11.0.
 - Going back to an older release with data a newer one wrote.
-
-## Done when
-
-- [x] A script makes the data directory of a release from its tag
-- [x] The data of every release from v0.11.0 on is in the repository
-- [x] A test opens each with the current code and checks the screens and what they hold
-- [x] The developer guide says how to add the data of a new release

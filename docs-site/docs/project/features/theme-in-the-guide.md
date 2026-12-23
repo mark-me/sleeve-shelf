@@ -6,7 +6,7 @@ icon: lucide/sun-moon
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v1.0.0](../roadmap.md#v100) | Done | [#157](https://github.com/mark-me/sleeve-shelf/issues/157) | [Light or dark](../../user/settings.md#light-or-dark), [The guides describe what the app does](guides-checked.md) |
+| [v1.0.0](../changelog.md#v100) | Released | [#157](https://github.com/mark-me/sleeve-shelf/issues/157) | [Light or dark](../../user/settings.md#light-or-dark), [The guides describe what the app does](guides-checked.md) |
 
 ## Why
 
@@ -25,10 +25,3 @@ Read in the dark theme, the user guide shows the app in the dark; in the light t
 ## Not included
 
 - Screenshots in Dutch: the guide is in English only.
-
-## Done when
-
-- [x] The script takes every screenshot in both themes
-- [x] The user guide shows the screenshot of the theme it is read in, enlarged too
-- [x] The help in the app follows the app's theme
-- [x] A test checks that every screenshot has its light and its dark version
