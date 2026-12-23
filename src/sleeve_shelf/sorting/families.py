@@ -1,6 +1,7 @@
 """Artist families: suggesting which artists are billings or projects of the same artist."""
 
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 from sleeve_shelf.domain import Artist, ArtistEnrichment, artists_by_discogs_id, sort_name
@@ -8,6 +9,10 @@ from sleeve_shelf.domain import Artist, ArtistEnrichment, artists_by_discogs_id,
 # A person in more bands of the collection than this is a sideman: those bands do not
 # belong together because of that one person. A setting (sideman_bands); this is its default.
 MAX_BANDS = 4
+
+# How a band is called after the one who leads it: "The Oscar Peterson Trio", "Artie Shaw And His
+# Orchestra". A plain "Orchestra" is left out: such a band can be named after nobody.
+_LED = re.compile(r"\b(?:trio|quartet|quintet|sextet|septet|octet|nonet|big band)\b|(?:\band|&) (?:his|her) ")
 
 
 @dataclass(frozen=True, slots=True)
@@ -67,6 +72,25 @@ def names_inside(
     return named
 
 
+def is_led_by_another(band: str, own_names: Iterable[str]) -> bool:
+    """Whether the band is called after a leader, and that is not this person.
+
+    Barney Kessel played in The Oscar Peterson Trio, which is Oscar Peterson's band and not his,
+    also when Oscar Peterson has no album of his own in the collection.
+
+    Args:
+        band: The name of the band.
+        own_names: The person's names.
+
+    Returns:
+        True when the band belongs to someone else.
+    """
+    name = sort_name(band)
+    return bool(_LED.search(name)) and not any(
+        re.search(r"(?<!\w)" + re.escape(sort_name(own)) + r"(?!\w)", name) for own in own_names
+    )
+
+
 def suggest_families(
     artists: list[Artist],
     dismissed_ids: frozenset[int] | set[int] = frozenset(),
@@ -82,7 +106,7 @@ def suggest_families(
     counted with its family, and on a tie to the one named first; the others are kept with the
     suggestion, for the user to choose. One already in a family is suggested to move when another
     family it names has more albums. From Discogs: the other names of one artist, and a person with
-    the bands that person is in.
+    the bands that person is in, other than a band called after another leader.
 
     Args:
         artists: All artists.
@@ -220,18 +244,25 @@ def _families_from_names(
 def _read_circles(
     by_did: dict[int, Artist], enrichments: list[ArtistEnrichment], max_bands: int
 ) -> tuple[dict[int, set[int]], dict[int, set[int]]]:
-    """Per artist all its names, and per band who it belongs to: the artists in it, no sidemen."""
+    """Per artist all its names, and per band who it belongs to.
+
+    That is the artists in it, without sidemen and without who plays in a band led by another.
+    """
     same_as, bands_of = _read_names_and_bands(by_did, enrichments)
     names_of: dict[int, set[int]] = {}
     for artist_id in same_as:
         names_of.setdefault(_same_artist(same_as, artist_id), set()).add(artist_id)
 
+    called = {a.id: a.name for a in by_did.values()}
     claimed_by: dict[int, set[int]] = {}
     for artist_id, band_ids in bands_of.items():
         band_ids.discard(artist_id)
         if len(band_ids) <= max_bands:
+            person = _same_artist(same_as, artist_id)
+            own_names = [called[i] for i in names_of[person]]
             for band_id in band_ids:
-                claimed_by.setdefault(band_id, set()).add(_same_artist(same_as, artist_id))
+                if not is_led_by_another(called[band_id], own_names):
+                    claimed_by.setdefault(band_id, set()).add(person)
     return names_of, claimed_by
 
 
@@ -276,8 +307,8 @@ def _families_from_discogs(
     """Families that names cannot reveal: who Discogs lists as member, group or other name.
 
     Nothing is chained: a family is one artist under all its names, with the bands that
-    artist is in. A band of two artists in the collection belongs to neither, and a
-    sideman draws no band in.
+    artist is in. A band of two artists in the collection belongs to neither, a sideman
+    draws no band in, and a band called after its leader is drawn in by that leader only.
     """
     by_did = artists_by_discogs_id(artists)
     name_of = {a.id: sort_name(a.name) for a in artists}

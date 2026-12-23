@@ -21,7 +21,7 @@ from sleeve_shelf.sorting.connections import (
     connections_of,
 )
 from sleeve_shelf.sorting.eras import band_of
-from sleeve_shelf.sorting.families import suggest_families
+from sleeve_shelf.sorting.families import is_led_by_another, suggest_families
 from sleeve_shelf.sorting.order import (
     OrderedAlbum,
     Unit,
@@ -100,6 +100,36 @@ def test_families_are_suggested_from_discogs_membership_groups_and_aliases():
     # With room for four bands, the person in four is no sideman and gathers his bands.
     wider = suggest_families(artists, enrichments=enrichments, album_counts={5: 3, 4: 1})
     assert {s.anchor_id: set(s.member_ids) for s in wider}[6] == {7, 8, 9, 10}
+
+
+@pytest.mark.parametrize(
+    ("band", "own_name", "led"),
+    [("The Oscar Peterson Trio", "Barney Kessel", True),
+     ("Artie Shaw And His Orchestra", "Barney Kessel", True),
+     ("Shelly Manne & His Men", "Art Pepper", True),
+     ("Bill Evans Trio (2)", "Bill Evans (3)", False),
+     ("Woody Herman And The Las Vegas Herd", "Woody Herman And His Orchestra", False),
+     ("Electric Light Orchestra", "Jeff Lynne", False),
+     ("Grinderman", "Nick Cave", False)],
+)
+def test_a_band_called_after_its_leader_is_not_another_member_s(band, own_name, led):
+    assert is_led_by_another(band, [own_name]) is led
+
+
+def test_a_band_led_by_another_joins_no_family_and_only_hints_at_a_cluster():
+    artists = [
+        Artist(1, "Barney Kessel", discogs_artist_id=101),
+        Artist(2, "The Oscar Peterson Trio", discogs_artist_id=102),
+        Artist(3, "The Poll Winners", discogs_artist_id=103),
+    ]
+    enrichments = [_enrichment(101, groups=(102, 103))]
+
+    suggestions = suggest_families(artists, enrichments=enrichments)
+    hints = clusters_by_connection(artists, [ArtistClusterAssignment(1, 7, True)], enrichments, {1: 1})
+
+    # His own band still goes with him; the trio is Peterson's, who is not in the collection.
+    assert [(s.anchor_id, s.member_ids) for s in suggestions] == [(1, (3,))]
+    assert hints == {2: ClusterHint(7, (1,), decisive=False), 3: ClusterHint(7, (1,))}
 
 
 def test_discogs_adds_to_an_existing_family_and_leaves_what_names_suggest():

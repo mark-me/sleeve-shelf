@@ -28,14 +28,14 @@ flowchart LR
 
 An artist without a confirmed cluster gets a proposed one:
 
-- **`sorting/connections.py`** looks at whom Discogs directly connects the artist to — its other names, a band of its own — and proposes their confirmed cluster. Loose connections (a band several artists share, a sideman's bands) only indicate; they don't decide.
+- **`sorting/connections.py`** looks at whom Discogs directly connects the artist to — its other names, a band of its own — and proposes their confirmed cluster. Loose connections (a band several artists share, a sideman's bands, a band called after another leader) only indicate; they don't decide.
 - Without a close connection, **`order.propose_cluster`** takes the cluster most of the artist's albums' styles point to; on a tie, the cluster of its earliest album.
 
 A style is mapped to the cluster most of the artists carrying it were curated into.
 
 ## 🤝 Families
 
-**`sorting/families.py`** suggests families in two ways. From the names, an artist whose name appears inside others' names gathers them; a name naming several goes to the place — a family, or an artist with every name that leads to it — with the most albums, on a tie the one named first, and keeps the others in `FamilySuggestion.others`. A name already in a family is suggested to move (an addition to the other family) when a family it names has more albums. `alias_groups.join` puts a joint billing with another artist it names. From Discogs membership, an artist is joined with its other names and with the bands it is in — but nothing is chained through fellow members, a band shared by two artists in the collection belongs to neither, and a person in more of the collection's bands than the setting `sideman_bands` (default 4) counts as a sideman. Both modules take the limit as `max_bands`; `alias_groups.py` reads it from the settings. An existing family is only ever extended.
+**`sorting/families.py`** suggests families in two ways. From the names, an artist whose name appears inside others' names gathers them; a name naming several goes to the place — a family, or an artist with every name that leads to it — with the most albums, on a tie the one named first, and keeps the others in `FamilySuggestion.others`. A name already in a family is suggested to move (an addition to the other family) when a family it names has more albums. `alias_groups.join` puts a joint billing with another artist it names. From Discogs membership, an artist is joined with its other names and with the bands it is in — but nothing is chained through fellow members, a band shared by two artists in the collection belongs to neither, and a person in more of the collection's bands than the setting `sideman_bands` (default 4) counts as a sideman. A band called after its leader (`is_led_by_another`: a trio, a quintet, "And His Orchestra") is joined only with an artist whose name is in it. Both modules take the limit as `max_bands`; `alias_groups.py` reads it from the settings. An existing family is only ever extended.
 
 ## 🎯 A spot for a new purchase
 

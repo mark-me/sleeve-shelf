@@ -20,10 +20,7 @@ What changed for the user, per release, the newest first. What is on the main br
 ### 🐛 Fixed
 
 - **Letters**: the app carries its own letters instead of loading them from Google. It looks the same without an internet connection, and the browser no longer contacts Google
-
-### 🐛 Fixed
-
-- **Letters**: the app carries its own letters instead of loading them from Google. It looks the same without an internet connection, and the browser no longer contacts Google
+- **Families**: a band named after its leader, such as The Oscar Peterson Trio, is no longer suggested as the family of someone else who played in it, and no longer decides the cluster proposed for them ([#85](https://github.com/mark-me/sleeve-shelf/issues/85))
 
 ## 📦 v0.12.0 {#v0120}
 

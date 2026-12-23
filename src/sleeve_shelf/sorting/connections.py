@@ -4,7 +4,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 from sleeve_shelf.domain import Artist, artist_ids_by_discogs_id, ArtistClusterAssignment, ArtistEnrichment
-from sleeve_shelf.sorting.families import MAX_BANDS
+from sleeve_shelf.sorting.families import is_led_by_another, MAX_BANDS
 
 
 @dataclass(frozen=True, slots=True)
@@ -141,6 +141,28 @@ def _hint(
     return ClusterHint(cluster_id, tuple(via), decisive)
 
 
+def _band_owners(
+    artists: list[Artist], bands_of: dict[int, set[int]], same_as: dict[int, int], max_bands: int
+) -> dict[int, set[int]]:
+    """Who each band belongs to, each under one name.
+
+    The artists in it that are no sidemen, and not in a band that is called after another.
+    """
+    called = {artist.id: artist.name for artist in artists}
+    names_of: dict[int, list[str]] = {}
+    for artist_id in same_as:
+        names_of.setdefault(_root(same_as, artist_id), []).append(called[artist_id])
+
+    owners: dict[int, set[int]] = {}
+    for person, bands in bands_of.items():
+        if len(bands) <= max_bands:
+            root = _root(same_as, person)
+            for band in bands:
+                if not is_led_by_another(called[band], names_of[root]):
+                    owners.setdefault(band, set()).add(root)
+    return owners
+
+
 def clusters_by_connection(
     artists: list[Artist],
     assignments: list[ArtistClusterAssignment],
@@ -156,8 +178,9 @@ def clusters_by_connection(
 
     The close connections are the ones a family is suggested from: other names, and a person with a
     band that no other artist in the collection is in, unless the person is a sideman (in more than
-    max_bands bands of the collection). With any of those the hint is decisive and goes by them
-    alone. Otherwise it goes by the loose ones — a band several artists share, a sideman's bands —
+    max_bands bands of the collection) or the band is called after another leader. With any of those the hint is decisive and goes by them
+    alone. Otherwise it goes by the loose ones — a band several artists share, a sideman's bands,
+    a band led by another —
     and is no more than an indication: measured against the curated collection those are right about
     as often as the styles are.
 
@@ -176,12 +199,7 @@ def clusters_by_connection(
     """
     aliases, bands_of, same_as = _read_records(artists, enrichments)
 
-    # Who a band belongs to: the artists in it that are no sidemen, each under one name.
-    owners: dict[int, set[int]] = {}
-    for person, bands in bands_of.items():
-        if len(bands) <= max_bands:
-            for band in bands:
-                owners.setdefault(band, set()).add(_root(same_as, person))
+    owners = _band_owners(artists, bands_of, same_as, max_bands)
 
     close: dict[int, set[int]] = {}
     loose: dict[int, set[int]] = {}
