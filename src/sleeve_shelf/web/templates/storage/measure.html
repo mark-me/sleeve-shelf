@@ -37,9 +37,7 @@
 
   <section class="mt-4">
     <p class="mb-2">{{ _('Done measuring? A new proposal uses the widths as they are now.') }}</p>
-    <form method="post" action="{{ url_for('proposal.generate') }}">
-      <button class="ss-button ss-button-primary" type="submit">{{ _('Make a new proposal') }}</button>
-    </form>
+    <a class="ss-button ss-button-primary" href="{{ url_for('proposal.index', _anchor='make') }}">{{ _('Make a new proposal') }}</a>
   </section>
 </div>
 <script src="{{ url_for('static', filename='measure.js') }}"></script>

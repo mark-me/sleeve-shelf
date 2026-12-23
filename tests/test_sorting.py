@@ -30,6 +30,7 @@ from sleeve_shelf.sorting.order import (
     order_albums,
     propose_cluster,
 )
+from sleeve_shelf.sorting.placement import own_cabinets, place_in_own_cabinet
 from sleeve_shelf.sorting.spots import SuggestedSpot, suggest_spots
 
 NOW = datetime(2026, 10, 12)
@@ -615,3 +616,57 @@ def test_a_name_is_compared_without_its_discogs_number_and_in_time_whatever_its_
     started = time.monotonic()
     sort_name(" " * 100_000 + "x")
     assert time.monotonic() - started < 0.5
+
+
+def test_a_calm_proposal_keeps_each_album_in_its_own_cabinet():
+    # Two cabinets of 1.5 cm; album 4 is bound to the second, album 5 has no cabinet of its own.
+    albums = [(1, 0.5, None), (2, 0.5, None), (3, 0.5, None), (4, 0.5, 9), (5, 0.5, None)]
+    shelves = [(10, 7, 1.5), (20, 9, 1.0), (30, 9, 0.5)]
+    homes = {1: 9, 2: 7, 3: 9, 4: 7}
+
+    spots, left_out = place_in_own_cabinet(albums, shelves, homes, {1: 20, 2: 10, 3: 30, 4: 10})
+
+    # Sorted within the cabinet; what is bound goes there, and the rest where there is room.
+    assert {(s.album_id, s.shelf_id) for s in spots} == {(2, 10), (5, 10), (1, 20), (3, 20), (4, 30)}
+    assert left_out == []
+
+
+def test_in_a_calm_proposal_a_rule_goes_first_and_what_does_not_fit_goes_elsewhere():
+    shelves = [(10, 7, 0.5), (20, 9, 1.0)]
+    homes = {1: 7, 2: 7, 3: 9, 4: 7}
+    # Cabinet 7 holds one album: the one bound to it, though it comes last.
+    albums = [(1, 0.5, None), (2, 0.5, None), (3, 0.5, None), (4, 0.5, 7), (5, 0.5, 7), (6, 0.5, 99)]
+
+    spots, left_out = place_in_own_cabinet(albums, shelves, homes, {1: 10, 2: 10, 3: 20, 4: 10})
+
+    assert {(s.album_id, s.shelf_id) for s in spots} == {(4, 10), (1, 20), (3, 20)}
+    # Bound to a full cabinet or to one without a shelf to fill, or no room anywhere.
+    assert sorted(left_out) == [2, 5, 6]
+
+
+def test_a_new_purchase_pushes_nothing_out_of_its_cabinet_in_a_calm_proposal():
+    albums = [(1, 0.5, None), (2, 0.5, None)]
+
+    spots, left_out = place_in_own_cabinet(albums, [(10, 7, 0.5)], {1: 7, 2: 7}, {2: 10})
+
+    # Album 1 sorts first, but stands nowhere yet.
+    assert [s.album_id for s in spots] == [2] and left_out == [1]
+
+
+def test_an_album_that_stands_nowhere_is_at_home_with_its_artist_its_era_or_its_cluster():
+    def row(album_id, cluster, band, unit):
+        return OrderedAlbum(album_id, cluster, band, unit)
+
+    ordered = [
+        row(1, 1, "1960s", "a"), row(2, 1, "1960s", "a"), row(3, 1, "1960s", "a"), row(4, 1, "1960s", "a"),
+        row(5, 1, "1960s", "b"), row(6, 1, "1970s", "c"), row(7, 1, "1980s", "d"), row(8, 2, "1960s", "e"),
+        row(9, None, "1960s", "f"),
+    ]
+    homes = own_cabinets(ordered, {1: 7, 2: 7, 3: 9, 6: 9})
+
+    # Its artist, mostly in 7; its era, the same; another era of its cluster: a tie, the first.
+    assert homes[4] == 7 and homes[5] == 7 and homes[7] == 7
+    # What stands is at home where it stands, apart from its artist or not.
+    assert homes[3] == 9 and homes[6] == 9
+    # Nothing of its cluster stands anywhere, or it has none.
+    assert 8 not in homes and 9 not in homes

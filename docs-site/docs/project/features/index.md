@@ -25,7 +25,7 @@ Planned features first, then those released, in the order a user meets them.
 
 | Release | Feature | Status | Issue |
 | ------- | ------- | ------ | ----- |
-| [v0.13.0](../roadmap.md#v0130) | [A strict or a calm proposal](strict-or-calm.md) | Planned | [#86](https://github.com/mark-me/sleeve-shelf/issues/86) |
+| [v0.13.0](../roadmap.md#v0130) | [A strict or a calm proposal](strict-or-calm.md) | Done | [#86](https://github.com/mark-me/sleeve-shelf/issues/86) |
 | [v0.13.0](../roadmap.md#v0130) | [What moves in a proposal](proposal-moves.md) | Done | [#141](https://github.com/mark-me/sleeve-shelf/issues/141) |
 | [v0.13.0](../roadmap.md#v0130) | [Making room on a full shelf](make-room.md) | Planned | [#142](https://github.com/mark-me/sleeve-shelf/issues/142) |
 | [v0.13.0](../roadmap.md#v0130) | [Widths from a full shelf](widths-full-shelf.md) | Planned | [#139](https://github.com/mark-me/sleeve-shelf/issues/139) |

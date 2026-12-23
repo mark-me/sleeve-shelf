@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 10:52+0100\n"
+"POT-Creation-Date: 2026-12-23 11:01+0100\n"
 "PO-Revision-Date: 2026-10-18 19:20+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -3147,6 +3147,26 @@ msgid "does not fit"
 msgstr "past niet"
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "How closely does it keep to your shelves?"
+msgstr "Hoe dicht blijft het bij je kasten?"
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "Strict"
+msgstr "Strak"
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "The whole collection in sorting order, over all cabinets. Clusters, families and artists come together; more records move."
+msgstr "De hele collectie op volgorde, over alle kasten. Clusters, families en artiesten komen bij elkaar; er verhuizen meer platen."
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "Calm"
+msgstr "Rustig"
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "Each album stays in its own cabinet, and is sorted within it. Fewer records move; what is spread over cabinets stays spread. Only what a location rule binds elsewhere, or what no longer fits, goes to another cabinet."
+msgstr "Elk album blijft in zijn eigen kast en wordt daarbinnen gesorteerd. Er verhuizen minder platen; wat over kasten verspreid staat, blijft verspreid. Alleen wat een locatieregel ergens anders aan bindt, of wat niet meer past, gaat naar een andere kast."
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
 msgid "The app sorts your LPs by cluster, era band, artist family, year and title, and fills the shelves in the order set under Cabinets & shelves. Nothing changes on your shelves until you carry it out."
 msgstr "De app sorteert je LP’s op cluster, era-band, artiestenfamilie, jaar en titel, en vult de vakken in de volgorde die onder Kasten & vakken is ingesteld. Er verandert niets in je kasten tot je het uitvoert."
 
@@ -3184,6 +3204,14 @@ msgstr "Er kan geen vak worden gevuld: geef onder Kasten & vakken minstens één
 #: src/sleeve_shelf/web/templates/proposal/index.html
 msgid "Look at it"
 msgstr "Bekijk het"
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "This is a calm proposal: each album stays in its own cabinet where it can, sorted within it."
+msgstr "Dit is een rustig voorstel: elk album blijft waar het kan in zijn eigen kast, en is daarbinnen gesorteerd."
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "This is a strict proposal: the whole collection in sorting order, over all cabinets."
+msgstr "Dit is een strak voorstel: de hele collectie op volgorde, over alle kasten."
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
 msgid "albums placed"

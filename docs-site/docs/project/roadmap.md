@@ -11,7 +11,7 @@ What comes next, per release. Each line links to its design and its issue; ✅ m
 A proposal that asks for no more moving than you want and shows what moves, room for a new record without one, album widths that fit your own records, and more colour in the app.
 
 - ✅ See which albums move in a proposal · [Design](features/proposal-moves.md) · [#141](https://github.com/mark-me/sleeve-shelf/issues/141)
-- Choose between a strict and a calm proposal · [Design](features/strict-or-calm.md) · [#86](https://github.com/mark-me/sleeve-shelf/issues/86)
+- ✅ Choose between a strict and a calm proposal · [Design](features/strict-or-calm.md) · [#86](https://github.com/mark-me/sleeve-shelf/issues/86)
 - Make room on a full shelf for a new album · [Design](features/make-room.md) · [#142](https://github.com/mark-me/sleeve-shelf/issues/142)
 - Work out the album widths from a full shelf · [Design](features/widths-full-shelf.md) · [#139](https://github.com/mark-me/sleeve-shelf/issues/139)
 - ✅ Colour in the app, after the banner and the icon · [Design](features/app-colours.md) · [#131](https://github.com/mark-me/sleeve-shelf/issues/131)

@@ -46,7 +46,7 @@ Without a camera: type the artist or title in the search field on Home. The plac
 ![The proposal on a phone: look at it, adjust it, carry it out](../images/screens/phone-proposal.png){ width="300" }
 ![Reorganise on a phone: one step, with the albums to take out](../images/screens/phone-reorganise.png){ width="300" }
 
-1. Open **Shelves → Proposal** and press **Generate a proposal**. Nothing on your shelves changes.
+1. Open **Shelves → Proposal**, choose **Strict** or **Calm**, and press **Generate a proposal**. Nothing on your shelves changes.
 2. **Browse the proposal** and, if you like, adjust it or generate it again.
 3. Press **Reorganise: carry it out step by step**. Each step says which albums to take out or put where; tap **Done** once you did.
 4. Stop after any round: your table is empty then, and the app knows how your shelves stand.

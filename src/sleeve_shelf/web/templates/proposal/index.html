@@ -15,6 +15,21 @@
 {% endif %}
 {% endmacro %}
 
+{# Strict or calm: the last choice is ticked, and pressing the button confirms it. #}
+{% macro order_choice() %}
+<fieldset class="d-flex flex-column gap-2 mb-3">
+  <legend class="fs-6 fw-semibold mb-1">{{ _('How closely does it keep to your shelves?') }}</legend>
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="order" id="order-strict" value="strict" {{ 'checked' if not calm }}>
+    <label class="form-check-label" for="order-strict"><span class="fw-semibold">{{ _('Strict') }}</span><br><span class="ss-muted small">{{ _('The whole collection in sorting order, over all cabinets. Clusters, families and artists come together; more records move.') }}</span></label>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="order" id="order-calm" value="calm" {{ 'checked' if calm }}>
+    <label class="form-check-label" for="order-calm"><span class="fw-semibold">{{ _('Calm') }}</span><br><span class="ss-muted small">{{ _('Each album stays in its own cabinet, and is sorted within it. Fewer records move; what is spread over cabinets stays spread. Only what a location rule binds elsewhere, or what no longer fits, goes to another cabinet.') }}</span></label>
+  </div>
+</fieldset>
+{% endmacro %}
+
 {% block content %}
 <div class="ss-page" style="max-width: 900px;">
   <h1>{{ _('Sorting proposal') }}</h1>
@@ -31,7 +46,8 @@
   <div class="ss-alert mt-3">{{ ngettext('%(num)d suggested artist family has not been looked at yet.', '%(num)d suggested artist families have not been looked at yet.', suggestion_count) }} {{ _('Families decide which artists stand together.') }} <a href="{{ url_for('families.index') }}">{{ _('Review them first') }}</a></div>
   {% endif %}
 
-  <form class="mt-3" method="post" action="{{ url_for('proposal.generate') }}">
+  <form class="mt-3" id="make" method="post" action="{{ url_for('proposal.generate') }}">
+    {{ order_choice() }}
     <button class="ss-button ss-button-primary {{ 'disabled' if not usable_count }}" type="submit" {{ 'disabled' if not usable_count }}>{{ _('Generate a proposal') }}</button>
   </form>
   {% if not usable_count %}
@@ -43,6 +59,7 @@
   <section class="ss-card mt-4" id="look">
     <div class="ss-card-head"><h2>1 &middot; {{ _('Look at it') }}</h2></div>
     <div class="ss-card-body">
+      <p class="mb-3">{% if calm %}{{ _('This is a calm proposal: each album stays in its own cabinet where it can, sorted within it.') }}{% else %}{{ _('This is a strict proposal: the whole collection in sorting order, over all cabinets.') }}{% endif %}</p>
       <div class="ss-stats">
         <div class="ss-stat"><div class="ss-stat-number">{{ placed_count }}</div><div class="ss-stat-label">{{ _('albums placed') }}</div></div>
         <div class="ss-stat"><div class="ss-stat-number">{{ moved_count }}</div><div class="ss-stat-label">{{ _('go to another shelf') }}</div></div>
@@ -66,13 +83,14 @@
       <div class="d-flex flex-wrap gap-2">
         <a class="ss-button" href="{{ url_for('layout.index', layout='proposal') }}">{{ _('Adjust by hand in Layout') }}</a>
         <a class="ss-button" href="{{ url_for('moving.index', layout='proposal') }}">{{ _('Move a cluster, family or artist') }}</a>
-        <form method="post" action="{{ url_for('proposal.generate') }}">
-          <button class="ss-button" type="submit">{{ _('Generate again') }}</button>
-        </form>
         <form method="post" action="{{ url_for('proposal.discard') }}">
           <button class="ss-button" type="submit">{{ _('Discard') }}</button>
         </form>
       </div>
+      <form class="mt-4" id="make" method="post" action="{{ url_for('proposal.generate') }}">
+        {{ order_choice() }}
+        <button class="ss-button" type="submit">{{ _('Generate again') }}</button>
+      </form>
       <p class="ss-muted small mt-2 mb-0">{{ _('Generating again starts from your shelves as they are, so changes made by hand to the proposal are lost.') }}</p>
     </div>
   </section>

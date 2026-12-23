@@ -62,7 +62,7 @@ def test_the_screen_lists_every_shelf_top_loaders_too(client):
     assert page.index('id="shelf-1"') < page.index('id="shelf-2"') < page.index('id="shelf-3"')
     assert "Top-loader" in page and "outside the sorting" in page
     assert "1.0 cm too full" in page and "measured" in page
-    assert 'action="/proposal/generate"' in page
+    assert 'href="/proposal/#make"' in page
     assert "/storage/measure" in client.get("/storage/").text
 
 

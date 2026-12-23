@@ -10,18 +10,18 @@ What changed for the user, per release, the newest first. What is on the main br
 
 ### ✨ Added
 
+- **Proposal**: choose between a strict and a calm one. Strict sorts the whole collection over all cabinets, as before; calm leaves each album in its own cabinet and sorts within it, so far fewer records move. Your last choice is ticked the next time ([#86](https://github.com/mark-me/sleeve-shelf/issues/86))
 - **Proposal**: each shelf says how many albums stay, come and leave, and opens to which ones, from where and to where. For the albums that do not fit it says how wide they are together, and it lists those a location rule binds to a full cabinet apart ([#141](https://github.com/mark-me/sleeve-shelf/issues/141))
 
 ### 🔄 Changed
 
-- **The image**: `latest` is the newest release, no longer the newest code on the main branch, and the tag `main` is no longer updated. Each release also gets the tag of its version without the patch number, such as `0.12`, which then follows the fixes of that version
-- **The image**: `latest` and the tag such as `0.12` are built again every Monday from the newest release, so they get the security fixes of Debian, the image's base, between releases. A tag such as `0.12.0` stays the image it was released as
+- **The image**: `latest` is the newest release, no longer the newest code on the main branch, and the tag `main` is no longer updated. Each release also gets the tag of its version without the patch number, such as `0.12`, which follows the fixes of that version. Both are built again every Monday, so they get the security fixes of Debian, the image's base, between releases; a tag such as `0.12.0` stays the image it was released as
 - **Help**: the help in the app is the user guide alone, and the foot of each page says which version of the app it belongs to. The developer guide and the project pages are on [the documentation site](https://mark-me.github.io/sleeve-shelf/)
 - **App icon**: the record has a red label, so it stands out from the orange sleeve, also in a browser tab. A phone with the app on its home screen can show the old icon for a while
 - **Colours**: the app has the colours of its banner. The menu is orange in the light theme and black with an orange edge in the dark one; links and counts are red. Links and small text are easier to read in the light theme
 - **Clusters**: a cluster has its colour from Connections and Layout in Browse too, and wherever its name stands on the pages of artists, albums and clusters. Its name in the overview on Layout is black on a light colour
 
-### 🐛 Fixed
+### 🔄 Fixed
 
 - **Discogs**: every page says at its foot that the data is provided by Discogs and that the app is not affiliated with it, as the terms of the Discogs API ask. On the page of an album or artist the link to Discogs says so too ([#143](https://github.com/mark-me/sleeve-shelf/issues/143))
 - **Letters**: the app carries its own letters instead of loading them from Google. It looks the same without an internet connection, and the browser no longer contacts Google
@@ -43,7 +43,7 @@ What changed for the user, per release, the newest first. What is on the main br
 - **Location rules** no longer reserve their cabinet: a proposal puts what a rule binds in its cabinet and fills the room left there with the rest of the albums. A cabinet that should hold only what you put in it is kept outside the sorting instead.
 - **The user guide** follows the menu of the app, in four parts (Start, Looking things up, Managing the collection, Keeping it running), with a page of their own for Home and the Worklist.
 
-### 🐛 Fixed
+### 🔄 Fixed
 
 - The `load` command, loading a workbook over a collection, names the albums that lost their place, with where each stood, and those that were added.
 - Loading a workbook over a collection: the preview names the albums that would lose their place, with where each stands now, and those that would be added, before anything is loaded.
@@ -68,7 +68,7 @@ What changed for the user, per release, the newest first. What is on the main br
 - In Connections, a musician is tied to the bands they are a member of, and to a band their own records name.
 - The user guide explains the Dashboard, the tasks, backing up and updating, and what to do when something goes wrong.
 
-### 🐛 Fixed
+### 🔄 Fixed
 
 - A failed backup, restore or change no longer loses other data, and a move is saved together with the cluster it confirms, or not at all.
 - Move says when a chosen album has no place yet, and a move meant for a proposal that is gone is refused.
@@ -100,7 +100,7 @@ What changed for the user, per release, the newest first. What is on the main br
 - The help works offline, and the user guide shows the screens.
 - Logging out leads to Home.
 
-### 🐛 Fixed
+### 🔄 Fixed
 
 - Visitors no longer see links that only lead to the login.
 - Placing an album in another cluster accepts only the spots the page offers.
@@ -243,7 +243,7 @@ No changes: the same code as v0.5.0.
 - Artist pictures, on the Artists list and an artist's page.
 - Clearer progress while fetching from Discogs, and taking a sync over.
 
-### 🐛 Fixed
+### 🔄 Fixed
 
 - Album ids were used again after a Discogs sync.
 - The app could not start without a workbook.

@@ -892,3 +892,5 @@ html[data-browse-view="grid"] .ss-album-rows .ss-play { position: absolute; top:
   .ss-moves { position: sticky; left: 8px; width: calc(100vw - 52px); }
   .ss-moves-lists { grid-template-columns: 1fr; }
 }
+/* The choice between strict and calm: the one not chosen has to be seen as a choice too. */
+#make .form-check-input:not(:checked) { border-color: var(--ss-muted); }

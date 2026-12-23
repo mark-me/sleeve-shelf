@@ -623,7 +623,7 @@ def test_from_discogs_to_an_accepted_layout_without_a_workbook(client):
     unplaced = client.get("/unplaced").text
     assert "Bleach" in unplaced and "Nevermind" in unplaced
 
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     assert "Do not fit (0)" in client.get("/proposal/").text
     client.post("/proposal/accept")
 

@@ -8,7 +8,7 @@ from openpyxl import Workbook
 
 from sleeve_shelf.web.app import create_app
 from sleeve_shelf.config import load_settings, save_settings
-from sleeve_shelf.domain import Album
+from sleeve_shelf.domain import Album, ProposedPlacement
 from sleeve_shelf.persistence import JsonStore
 
 HEADER = ["Locatie", "Vak", "Cluster", "Era-band (artiest)", "Jaar artiest", "Artiest", "Titel",
@@ -54,7 +54,7 @@ def test_proposal_is_kept_next_to_the_layout_until_accepted(client):
     before = _shelf_page(client, 1)
     assert "Generate a proposal" in client.get("/proposal/").text
 
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
 
     page = client.get("/proposal/").text
     # Each shelf is 1.5 cm wide: three LPs a shelf; the box set (3 cm) fits nowhere.
@@ -71,7 +71,7 @@ def test_proposal_is_kept_next_to_the_layout_until_accepted(client):
 
 
 def test_accepting_makes_the_proposal_the_layout(client):
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
 
     assert client.post("/proposal/accept").headers["Location"] == "/browse"
 
@@ -84,7 +84,7 @@ def test_accepting_makes_the_proposal_the_layout(client):
 
 def test_discarding_leaves_everything_as_it_was(client):
     before = _shelf_page(client, 1)
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
 
     client.post("/proposal/discard")
 
@@ -101,7 +101,7 @@ def test_showcase_shelves_and_shelves_without_width_are_skipped(client):
     page = client.get("/proposal/").text
     assert "showcase" in page and "no width set" in page
 
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
 
     page = client.get("/proposal/").text
     assert "showcase, kept as it is" in page and "no width, not filled" in page
@@ -154,7 +154,7 @@ def test_start_year_and_cluster_can_be_set_for_an_artist(client):
     assert "Era band: 1960s" in page and 'value="1968"' in page
     assert "New Band" not in client.get("/artists/?show=attention").text
     # The new band now sorts into Rock, in the 1960s band, after The Stooges? No: before, by name.
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     shelf = client.get("/browse?layout=proposal&shelf=2").text
     assert shelf.index("Debut") < shelf.index("Fun House")
 
@@ -177,7 +177,7 @@ def test_a_proposed_cluster_can_be_confirmed_from_the_list(client):
     albums = store.load(Album)
     albums[-1].style_ids = [1]
     store.save(Album, albums)
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     client.post("/proposal/accept")
 
     listed = client.get("/artists/?show=attention").text
@@ -203,7 +203,7 @@ def test_settings_change_the_album_widths(client):
     page = client.get("/settings/").text
     assert 'value="0.4"' in page and "••••1234" in page and "abcd" not in page
     # Narrower albums: more of them fit on a 1.5 cm shelf (three at 0.5, now 0.4 each).
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     assert "Albums proposed" in client.get("/proposal/").text
     from sleeve_shelf.domain import Album
     from sleeve_shelf.persistence import JsonStore
@@ -227,7 +227,7 @@ def test_a_location_rule_sends_a_cluster_to_its_cabinet(client):
     page = client.get("/rules/").text
     assert "Rules (2)" in page and "other room" in page and "Rock &rarr; Extern" in page
 
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
 
     extern = client.get("/browse?layout=proposal&shelf=4").text
     # The whole Rock cluster, box set included now that there is room, and the one Jazz album.
@@ -276,7 +276,7 @@ def test_a_move_that_would_lose_or_invent_albums_is_refused(client):
 
 
 def test_the_proposal_is_adjusted_without_touching_the_shelves(client):
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     before = _shelf_page(client, 1)
 
     page = client.get("/layout/?layout=proposal").text
@@ -341,7 +341,7 @@ def test_clusters_can_be_reordered_renamed_and_merged(client):
     page = client.get("/clusters/").text
     assert page.index(">Rock<") < page.index(">Jazz<")
     # The proposal follows the new order: Rock now comes first on the shelves.
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     assert "Fun House" in client.get("/browse?layout=proposal&shelf=1").text
 
     client.post("/clusters/1", data={"name": "Jazz: Cool"})
@@ -396,7 +396,7 @@ def test_dashboard_sums_up_and_lists_what_is_waiting(client):
               "Measure your shelves", "Pin what has to stand", "Generate a proposal"]
     assert [steps.index(title) for title in titles] == sorted(steps.index(title) for title in titles)
     assert "1 to do" in steps and "done" in steps and "not generated" in steps
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     assert "waiting for you" in client.get("/dashboard/").text
     client.post("/proposal/discard")
 
@@ -424,7 +424,7 @@ def test_a_box_set_gets_its_measured_width(client):
     assert "To measure (0)" in page and "Measured (1)" in page and 'value="1.4"' in page
     assert "rough width" not in client.get("/dashboard/").text
     # At 1.4 cm the box set fits on a 1.5 cm shelf, where 3 cm fitted nowhere.
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     assert "Do not fit (0)" in client.get("/proposal/").text
     # The measured width survives a change of the width settings.
     client.post("/settings/", data={"base_width_cm": "0.5", "surcharge_180_gram_cm": "0.15",
@@ -602,7 +602,7 @@ def test_exchanging_keeps_as_many_albums_on_both_shelves(client):
 def test_a_proposal_leaves_the_showcase_as_it_is(client):
     _make_showcase(client)
 
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
 
     page = client.get("/proposal/").text
     assert "showcase, kept as it is" in page
@@ -682,7 +682,7 @@ def test_a_cabinet_outside_the_sorting_is_left_as_it_is(client):
     # Fun House stays where it is, so four albums are left to place.
     assert "outside the sorting, kept as it is" in client.get("/proposal/").text
 
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
 
     page = client.get("/proposal/").text
     assert "outside the sorting, kept as it is" in page
@@ -698,7 +698,7 @@ def test_the_switch_can_be_turned_off_again(client):
     _set_cabinet_aside(client)
 
     client.post("/storage/cabinets/2", data={"name": "Overflow", "location": ""})
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
 
     page = client.get("/proposal/").text
     assert "outside the sorting" not in page and "Do not fit (0)" in page
@@ -742,7 +742,7 @@ def test_a_new_artist_is_proposed_the_cluster_of_whom_discogs_connects_it_to(cli
     # The styles say something else, and are still shown next to it.
     assert "Going by the Discogs styles of the albums: Jazz." in page
 
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     client.post("/proposal/accept")
 
     proposed = next(a for a in store.load(ArtistClusterAssignment) if a.artist_id == 4)
@@ -769,7 +769,7 @@ def test_a_band_shared_by_two_artists_is_an_indication_and_the_styles_decide(cli
     assert "Related artists" not in client.get("/artists/1").text
     assert "Going by the Discogs styles of the albums: Jazz." in page
 
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     client.post("/proposal/accept")
 
     proposed = next(a for a in store.load(ArtistClusterAssignment) if a.artist_id == 4)
@@ -960,7 +960,7 @@ def test_go_to_cabinet_leads_to_the_cabinet_on_the_tab_of_its_room(client):
 
     assert client.get("/layout/go?to=2").headers["Location"] == "/layout/?room=Attic#cabinet-2"
     assert client.get("/layout/go?to=tray&room=Attic").headers["Location"] == "/layout/?room=Attic#tray"
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     assert client.get("/layout/go?to=1&layout=proposal").headers["Location"] == (
         "/layout/?layout=proposal&room=Living+room#cabinet-1"
     )
@@ -970,7 +970,7 @@ def test_go_to_cabinet_leads_to_the_cabinet_on_the_tab_of_its_room(client):
 
 
 def test_sending_a_block_in_the_proposal_leaves_the_shelves_alone(client):
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     before = _shelf_page(client, 1)
 
     sent = client.post("/layout/send?layout=proposal", json={"albums": [3], "shelf": 3})
@@ -987,7 +987,7 @@ def test_a_proposal_keeps_room_on_each_shelf_and_says_what_carrying_it_out_takes
     assert client.post("/settings/", data={**form, "table_records": "0"}).status_code == 400
     client.post("/settings/", data={**form, "shelf_room_percent": "0", "table_records": "2"})
 
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     page = client.get("/proposal/").text
 
     moved = int(re.search(r'ss-stat-number">(\d+)</div><div class="ss-stat-label">go to another shelf', page).group(1))
@@ -1005,7 +1005,7 @@ def _per_shelf(client):
 def test_a_proposal_says_per_shelf_which_albums_come_and_leave(client):
     _add_new_artist(client)
     client.post("/artists/4", data={"start_year": "2020", "cluster_id": "2"})
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
 
     a, b, c = _per_shelf(client)
 
@@ -1014,7 +1014,7 @@ def test_a_proposal_says_per_shelf_which_albums_come_and_leave(client):
     # The box set (3 cm) fits nowhere; the purchase had no place yet.
     assert "The Stooges — Box does not fit" in b and "1 leaves" in b
     assert "New Band — Debut without a place now" in b + c
-    assert "together" not in client.get("/proposal/").text
+    assert "together ≈" not in client.get("/proposal/").text
     assert "No shelf had room left for 1 album: ≈ 3.0 cm wide." in client.get("/proposal/").text
 
     client.post("/albums/5/width", data={"width_cm": "4"})
@@ -1022,7 +1022,7 @@ def test_a_proposal_says_per_shelf_which_albums_come_and_leave(client):
 
 
 def test_the_moves_follow_a_proposal_adjusted_by_hand(client):
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     client.post("/layout/move?layout=proposal", json={"shelves": {"1": [3, 2], "2": [4, 1]}})
 
     a, b, _c = _per_shelf(client)
@@ -1035,10 +1035,65 @@ def test_albums_a_location_rule_keeps_out_are_counted_apart(client):
     client.post("/storage/cabinets/new", data={"name": "Extern"})
     client.post("/storage/cabinets/2/shelves/new", data={"name": "x", "width_cm": "0.5", "type": "", "layer": ""})
     client.post("/rules/new", data={"target_type": "artist", "target": "Chet Baker", "cabinet_id": "2"})
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
 
     page = client.get("/proposal/").text
 
     assert "Do not fit (2)" in page
     assert "No shelf had room left for 1 album: ≈ 3.0 cm wide." in page
     assert "A location rule binds 1 album to Extern, where no shelf had room left for it: ≈ 0.5 cm wide." in page
+
+
+def _ticked(client):
+    page = client.get("/proposal/").text
+    return re.findall(r'name="order" id="order-(\w+)" value="\w+" checked', page)
+
+
+def test_strict_or_calm_is_chosen_each_time_and_the_last_choice_is_offered(client):
+    assert _ticked(client) == ["strict"]
+
+    # Without the choice no proposal is made.
+    assert client.post("/proposal/generate").headers["Location"] == "/proposal/#make"
+    assert "This is a" not in client.get("/proposal/").text
+
+    client.post("/proposal/generate", data={"order": "calm"})
+    assert "This is a calm proposal" in client.get("/proposal/").text and _ticked(client) == ["calm"]
+
+    # Offered again after discarding, and not lost when the settings are saved.
+    client.post("/proposal/discard")
+    client.post("/settings/", data={"base_width_cm": "0.5", "surcharge_180_gram_cm": "0", "surcharge_gatefold_cm": "0"})
+    assert _ticked(client) == ["calm"]
+
+    client.post("/proposal/generate", data={"order": "strict"})
+    assert "This is a strict proposal" in client.get("/proposal/").text and _ticked(client) == ["strict"]
+
+
+def _proposed(client):
+    """The proposal as the first letters of its albums, for shelves a and b and the one added."""
+    letters = dict(zip((1, 2, 3, 4, 5), "CSMFB", strict=True))
+    placed = JsonStore(client.application.config["DATA_DIR"]).load(ProposedPlacement)
+    return ["".join(sorted(letters[p.album_id] for p in placed if p.shelf_id == shelf)) for shelf in (1, 2, 4)]
+
+
+def test_a_calm_proposal_leaves_an_album_in_its_cabinet_and_a_drag_does_too(client):
+    client.post("/storage/cabinets/new", data={"name": "Extern"})
+    client.post("/storage/cabinets/2/shelves/new", data={"name": "x", "width_cm": "5", "type": "", "layer": ""})
+    # Sings stands apart from Chet Baker's other album, in the other cabinet.
+    client.post("/layout/move", json={"shelves": {"1": [1, 3], "4": [2]}})
+
+    client.post("/proposal/generate", data={"order": "strict"})
+    assert _proposed(client)[0] == "CMS"
+
+    client.post("/proposal/generate", data={"order": "calm"})
+    # The box set fits on no shelf of its own cabinet, and goes where there is room.
+    assert _proposed(client) == ["CM", "F", "BS"]
+
+    # A rule goes before staying put; it binds the other two to where Sings stands.
+    client.post("/rules/new", data={"target_type": "artist", "target": "Chet Baker", "cabinet_id": "2"})
+    client.post("/proposal/generate", data={"order": "calm"})
+    assert _proposed(client) == ["M", "F", "BCS"]
+
+    # Dragging within one cabinet takes nothing out of the other, though it has room.
+    client.post("/layout/drag?layout=proposal", json={"albums": [4], "shelf": 1, "following": [3]})
+    a, b, x = _proposed(client)
+    assert set(a + b) == {"M", "F"} and x == "BCS"

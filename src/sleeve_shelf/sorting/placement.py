@@ -1,6 +1,9 @@
 """Physical placement: filling the shelves with the albums in shelf order."""
 
+from collections import Counter
 from dataclasses import dataclass
+
+from sleeve_shelf.sorting.order import OrderedAlbum
 
 # Widths are estimates in tenths of a millimetre at best; don't let rounding refuse an album.
 TOLERANCE_CM = 0.001
@@ -78,6 +81,84 @@ def place(
     placed = {spot.album_id for spot in spots} | set(left_out)
     left_out += [album_id for album_id, _, _ in albums if album_id not in placed]
     return spots, left_out
+
+
+def place_in_own_cabinet(
+    albums: list[tuple[int, float, int | None]],
+    shelves: list[tuple[int, int, float]],
+    homes: dict[int, int],
+    standing: dict[int, int],
+) -> tuple[list[Spot], list[int]]:
+    """Fill the shelves with each album in its own cabinet, sorted within it: a calm proposal.
+
+    What a location rule binds to a cabinet goes first, and nowhere else. Then each album goes in
+    its own cabinet, in the order given, while there is room: first those that stand on a shelf, so a
+    new purchase pushes none of them out. One that does not fit there, or has no cabinet of its own,
+    goes to the first cabinet that has room for it.
+
+    Args:
+        albums: As (id, width, mandatory cabinet or None) in shelf order.
+        shelves: As (id, cabinet, width) in walking order.
+        homes: Each album's own cabinet.
+        standing: The shelf each album stands on now, to keep as many as possible on it.
+
+    Returns:
+        The spots, and the ids of the albums left out.
+    """
+    rank = {album_id: index for index, (album_id, _, _) in enumerate(albums)}
+    width_of = {album_id: width for album_id, width, _ in albums}
+    cabinets = dict(_cabinets(shelves))
+    rows: dict[int, list[int]] = {cabinet: [] for cabinet in cabinets}
+
+    def takes(cabinet: int | None, album_id: int) -> bool:
+        if cabinet not in cabinets:
+            return False
+        row = sorted([*rows[cabinet], album_id], key=rank.__getitem__)
+        if fill_shelves([(a, width_of[a]) for a in row], cabinets[cabinet])[1]:
+            return False
+        rows[cabinet] = row
+        return True
+
+    left_out = [a for a, _, bound in albums if bound is not None and not takes(bound, a)]
+    # What stands on a shelf goes before what stands nowhere yet, which takes the room left.
+    free = sorted((a for a, _, bound in albums if bound is None), key=lambda a: a not in standing)
+    loose = [a for a in free if not takes(homes.get(a), a)]
+    left_out += [a for a in loose if not any(takes(cabinet, a) for cabinet in cabinets)]
+    spots: list[Spot] = []
+    for cabinet, shelf_widths in cabinets.items():
+        spots += fill_shelves_keeping([(a, width_of[a]) for a in rows[cabinet]], shelf_widths, standing)[0]
+    return spots, left_out
+
+
+def own_cabinets(ordered: list[OrderedAlbum], cabinet_of: dict[int, int]) -> dict[int, int]:
+    """The cabinet each album belongs in when every album stays where it is.
+
+    One that stands is at home where it stands. One that stands nowhere goes where most albums of
+    its artist or family stand, else most of its era in its cluster, else most of its cluster.
+
+    Args:
+        ordered: The albums in shelf order.
+        cabinet_of: The cabinet of the albums that stand on a shelf to be filled.
+
+    Returns:
+        The cabinet by album id, without the albums nothing points to a cabinet for.
+    """
+
+    def groups(o: OrderedAlbum) -> list[tuple]:
+        unit = ("unit", o.cluster_id, o.unit_name)
+        return [unit] if o.cluster_id is None else [unit, ("era", o.cluster_id, o.band), ("cluster", o.cluster_id)]
+
+    standing: dict[tuple, Counter[int]] = {}
+    for o in ordered:
+        if o.album_id in cabinet_of:
+            for group in groups(o):
+                standing.setdefault(group, Counter())[cabinet_of[o.album_id]] += 1
+    homes = dict(cabinet_of)
+    for o in ordered:
+        found = next((standing[group] for group in groups(o) if group in standing), None)
+        if o.album_id not in homes and found:
+            homes[o.album_id] = found.most_common(1)[0][0]
+    return homes
 
 
 def _cabinets(shelves: list[tuple[int, int, float]]) -> list[tuple[int, list[tuple[int, float]]]]:

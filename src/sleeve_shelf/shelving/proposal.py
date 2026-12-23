@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from math import ceil
 
-from sleeve_shelf.config import load_settings
+from sleeve_shelf.config import load_settings, save_settings
 from sleeve_shelf.library.alias_groups import cluster_hints, family_suggestions
 from sleeve_shelf.library.collection import ensure_cluster_order
 from sleeve_shelf.domain import (
@@ -29,7 +29,7 @@ from sleeve_shelf.domain import (
 )
 from sleeve_shelf.persistence import BrowseQueries, JsonStore
 from sleeve_shelf.sorting.order import OrderedAlbum, Unit, build_units, order_albums
-from sleeve_shelf.sorting.placement import place
+from sleeve_shelf.sorting.placement import own_cabinets, place, place_in_own_cabinet
 from sleeve_shelf.library.taking_part import albums_taking_part, kept_shelf_ids, takes_part, usable_shelves
 from sleeve_shelf.library.versions import save_if_unsaved, save_version
 from sleeve_shelf.shelving.placing import proposal_changes
@@ -122,7 +122,23 @@ def _standing(store: JsonStore) -> dict[int, int]:
     return {p.album_id: index for index, p in enumerate(standing)}
 
 
-def generate_proposal(store: JsonStore, constants: WidthConstants, room_percent: int = 0) -> None:
+def make_proposal(store: JsonStore, calm: bool) -> None:
+    """Make a proposal with the settings as they are, and remember whether it is a calm one.
+
+    Args:
+        store: The store of the collection.
+        calm: Whether each album stays in its own cabinet (see generate_proposal).
+    """
+    with proposal_changes():
+        settings = load_settings(store.data_dir)
+        generate_proposal(store, settings.width_constants, settings.shelf_room_percent, calm)
+        settings.calm_proposal = calm
+        save_settings(store.data_dir, settings)
+
+
+def generate_proposal(
+    store: JsonStore, constants: WidthConstants, room_percent: int = 0, calm: bool = False
+) -> None:
     """Sort the collection and fill the shelves, saved as a proposal next to the current layout.
 
     The boundaries between the shelves are chosen so as many albums as possible stay on the shelf
@@ -133,6 +149,8 @@ def generate_proposal(store: JsonStore, constants: WidthConstants, room_percent:
         store: The store of the collection.
         constants: The width figures.
         room_percent: Each shelf is filled to at most (100 - room_percent)% of its width.
+        calm: Each album stays in the cabinet it stands in, and is sorted within it; without, the
+            whole collection is sorted over all cabinets.
     """
     with proposal_changes():
         result = sort_collection(store)
@@ -155,11 +173,14 @@ def generate_proposal(store: JsonStore, constants: WidthConstants, room_percent:
         ]
         share = (100 - room_percent) / 100
         standing = {p.album_id: p.shelf_id for p in store.load(Placement)}
-        spots, _left_out = place(
-            albums,
-            [(shelf.id, shelf.cabinet_id, shelf.width_cm * share) for shelf in usable],
-            standing,
-        )
+        shelves = [(shelf.id, shelf.cabinet_id, shelf.width_cm * share) for shelf in usable]
+        if calm:
+            cabinet_by_shelf = {shelf.id: shelf.cabinet_id for shelf in store.load(Shelf) if shelf.id not in kept_ids}
+            stands_in = {a: cabinet_by_shelf[s] for a, s in standing.items() if s in cabinet_by_shelf}
+            homes = own_cabinets(result.ordered, stands_in)
+            spots, _left_out = place_in_own_cabinet(albums, shelves, homes, standing)
+        else:
+            spots, _left_out = place(albums, shelves, standing)
         store.save(
             ProposedPlacement,
             [
@@ -305,6 +326,8 @@ def proposal_overview(store: JsonStore) -> dict:
         ],
         "suggestion_count": len(family_suggestions(store)),
         "has_proposal": has_proposal(store),
+        # The way the last proposal was made: the waiting one, and what is offered for the next.
+        "calm": load_settings(store.data_dir).calm_proposal,
     }
     if not context["has_proposal"]:
         return context
