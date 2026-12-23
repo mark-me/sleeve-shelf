@@ -16,7 +16,7 @@ What the layout needs to work well on the real shelves, and more colour in the a
 Known issues to settle in this release:
 
 - Decision: the order a proposal gives, once the shelves are measured, and building what is chosen · [#86](https://github.com/mark-me/sleeve-shelf/issues/86)
-- The families from Discogs checked against the collection, after a new Discogs round · [#85](https://github.com/mark-me/sleeve-shelf/issues/85)
+- ✅ The families from Discogs checked against the collection: a band called after its leader goes with that leader only · [#85](https://github.com/mark-me/sleeve-shelf/issues/85)
 
 ## v1.0.0 · Stable {#v100}
 
