@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 10:42+0100\n"
+"POT-Creation-Date: 2026-12-23 10:52+0100\n"
 "PO-Revision-Date: 2026-10-18 19:20+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -3129,6 +3129,24 @@ msgid "Nothing would change: it stands there already."
 msgstr "Er zou niets veranderen: het staat er al."
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
+#, python-format
+msgid "from %(shelf)s"
+msgstr "van %(shelf)s"
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "without a place now"
+msgstr "nu zonder plaats"
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+#, python-format
+msgid "to %(shelf)s"
+msgstr "naar %(shelf)s"
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "does not fit"
+msgstr "past niet"
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
 msgid "The app sorts your LPs by cluster, era band, artist family, year and title, and fills the shelves in the order set under Cabinets & shelves. Nothing changes on your shelves until you carry it out."
 msgstr "De app sorteert je LP’s op cluster, era-band, artiestenfamilie, jaar en titel, en vult de vakken in de volgorde die onder Kasten & vakken is ingesteld. Er verandert niets in je kasten tot je het uitvoert."
 
@@ -3276,12 +3294,55 @@ msgid "View"
 msgstr "Bekijken"
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
+#, python-format
+msgid "%(num)d stays"
+msgid_plural "%(num)d stay"
+msgstr[0] "%(num)d blijft"
+msgstr[1] "%(num)d blijven"
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+#, python-format
+msgid "%(num)d comes"
+msgid_plural "%(num)d come"
+msgstr[0] "%(num)d komt erbij"
+msgstr[1] "%(num)d komen erbij"
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+#, python-format
+msgid "%(num)d leaves"
+msgid_plural "%(num)d leave"
+msgstr[0] "%(num)d gaat weg"
+msgstr[1] "%(num)d gaan weg"
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "Come to this shelf"
+msgstr "Komen naar dit vak"
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "Leave this shelf"
+msgstr "Gaan weg van dit vak"
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
 msgid "Do not fit"
 msgstr "Passen niet"
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
-msgid "No shelf had room left for these albums. Carried out, the proposal leaves them without a place."
-msgstr "Geen vak had nog ruimte voor deze albums. Als het voorstel wordt uitgevoerd, komen ze zonder plek."
+msgid "Carried out, the proposal leaves these albums without a place."
+msgstr "Als je het voorstel uitvoert, houden deze albums geen plaats."
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+#, python-format
+msgid "A location rule binds %(num)d album to %(cabinet)s, where no shelf had room left for it: %(width)s cm wide. Room in another cabinet would not help."
+msgid_plural "A location rule binds %(num)d albums to %(cabinet)s, where no shelf had room left for them: together %(width)s cm wide. Room in another cabinet would not help."
+msgstr[0] "Een locatieregel bindt %(num)d album aan %(cabinet)s, waar geen vak er plaats voor had: %(width)s cm breed. Ruimte in een andere kast helpt niet."
+msgstr[1] "Een locatieregel bindt %(num)d albums aan %(cabinet)s, waar geen vak er plaats voor had: samen %(width)s cm breed. Ruimte in een andere kast helpt niet."
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+#, python-format
+msgid "No shelf had room left for %(num)d album: %(width)s cm wide."
+msgid_plural "No shelf had room left for %(num)d albums: together %(width)s cm wide."
+msgstr[0] "Geen vak had nog plaats voor %(num)d album: %(width)s cm breed."
+msgstr[1] "Geen vak had nog plaats voor %(num)d albums: samen %(width)s cm breed."
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
 msgid "on a shelf now"

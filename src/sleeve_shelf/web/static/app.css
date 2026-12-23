@@ -877,3 +877,18 @@ html[data-browse-view="grid"] .ss-album-rows .ss-play { position: absolute; top:
 .ss-glance-shelf.is-over-estimate .ss-glance-width { box-shadow: inset -2px 0 0 var(--ss-muted); }
 .ss-glance-stale { margin: 8px 0 0; font-size: 0.8rem; color: var(--ss-danger); }
 .ss-glance.is-stale [data-glance] { opacity: 0.45; }
+
+/* What moves per shelf in a proposal: under the shelf's own row, opened to see which albums. */
+.ss-table tr:has(+ .ss-moves-row) > td { padding-bottom: 2px; }
+.ss-table .ss-moves-row > td { padding-top: 0; border-top: none; font-size: 0.85rem; white-space: normal; }
+.ss-moves a { font-weight: 400; }
+.ss-moves > summary { width: fit-content; padding: 6px 0; color: var(--ss-link); cursor: pointer; }
+.ss-moves-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 28px; padding: 4px 0 10px; }
+.ss-moves-lists h3 { margin: 0 0 4px; font-size: 0.85rem; }
+.ss-moves-lists ul { margin: 0; padding-left: 18px; }
+.ss-moves-lists li { padding: 2px 0; overflow-wrap: anywhere; }
+/* On a phone the table scrolls sideways; the lists stay in view, one under the other. */
+@media (max-width: 575.98px) {
+  .ss-moves { position: sticky; left: 8px; width: calc(100vw - 52px); }
+  .ss-moves-lists { grid-template-columns: 1fr; }
+}

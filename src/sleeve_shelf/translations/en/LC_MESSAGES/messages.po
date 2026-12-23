@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 10:42+0100\n"
+"POT-Creation-Date: 2026-12-23 10:52+0100\n"
 "PO-Revision-Date: 2026-10-08 23:54+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -3129,6 +3129,24 @@ msgid "Nothing would change: it stands there already."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
+#, python-format
+msgid "from %(shelf)s"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "without a place now"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+#, python-format
+msgid "to %(shelf)s"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "does not fit"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
 msgid "The app sorts your LPs by cluster, era band, artist family, year and title, and fills the shelves in the order set under Cabinets & shelves. Nothing changes on your shelves until you carry it out."
 msgstr ""
 
@@ -3276,12 +3294,55 @@ msgid "View"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
+#, python-format
+msgid "%(num)d stays"
+msgid_plural "%(num)d stay"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+#, python-format
+msgid "%(num)d comes"
+msgid_plural "%(num)d come"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+#, python-format
+msgid "%(num)d leaves"
+msgid_plural "%(num)d leave"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "Come to this shelf"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "Leave this shelf"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
 msgid "Do not fit"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
-msgid "No shelf had room left for these albums. Carried out, the proposal leaves them without a place."
+msgid "Carried out, the proposal leaves these albums without a place."
 msgstr ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+#, python-format
+msgid "A location rule binds %(num)d album to %(cabinet)s, where no shelf had room left for it: %(width)s cm wide. Room in another cabinet would not help."
+msgid_plural "A location rule binds %(num)d albums to %(cabinet)s, where no shelf had room left for them: together %(width)s cm wide. Room in another cabinet would not help."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+#, python-format
+msgid "No shelf had room left for %(num)d album: %(width)s cm wide."
+msgid_plural "No shelf had room left for %(num)d albums: together %(width)s cm wide."
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
 msgid "on a shelf now"

@@ -993,3 +993,52 @@ def test_a_proposal_keeps_room_on_each_shelf_and_says_what_carrying_it_out_takes
     moved = int(re.search(r'ss-stat-number">(\d+)</div><div class="ss-stat-label">go to another shelf', page).group(1))
     assert f"&asymp; {-(-moved // 2)}</div>" in page and "rounds of a table full (2 records)" in page
     assert "keeps 0% of its width free" in page
+
+
+def _per_shelf(client):
+    """What the proposal says of each shelf: the text of its line, and of its lists when it has them."""
+    page = client.get("/proposal/").text
+    rows = re.findall(r'<tr class="ss-moves-row">(.*?)</tr>', page, flags=re.S)
+    return [" ".join(re.sub(r"<[^>]+>", " ", row).replace("&middot;", "·").replace("&mdash;", "—").split()) for row in rows]
+
+
+def test_a_proposal_says_per_shelf_which_albums_come_and_leave(client):
+    _add_new_artist(client)
+    client.post("/artists/4", data={"start_year": "2020", "cluster_id": "2"})
+    client.post("/proposal/generate")
+
+    a, b, c = _per_shelf(client)
+
+    # Kept as it was: a line without a list to open.
+    assert a == "3 stay"
+    # The box set (3 cm) fits nowhere; the purchase had no place yet.
+    assert "The Stooges — Box does not fit" in b and "1 leaves" in b
+    assert "New Band — Debut without a place now" in b + c
+    assert "together" not in client.get("/proposal/").text
+    assert "No shelf had room left for 1 album: ≈ 3.0 cm wide." in client.get("/proposal/").text
+
+    client.post("/albums/5/width", data={"width_cm": "4"})
+    assert "for 1 album: 4.0 cm wide." in client.get("/proposal/").text
+
+
+def test_the_moves_follow_a_proposal_adjusted_by_hand(client):
+    client.post("/proposal/generate")
+    client.post("/layout/move?layout=proposal", json={"shelves": {"1": [3, 2], "2": [4, 1]}})
+
+    a, b, _c = _per_shelf(client)
+
+    assert a.startswith("2 stay · 0 come · 1 leaves") and "Chet Baker — Chet to Kast › b" in a
+    assert b.startswith("1 stays · 1 comes · 1 leaves") and "Chet Baker — Chet from Kast › a" in b
+
+
+def test_albums_a_location_rule_keeps_out_are_counted_apart(client):
+    client.post("/storage/cabinets/new", data={"name": "Extern"})
+    client.post("/storage/cabinets/2/shelves/new", data={"name": "x", "width_cm": "0.5", "type": "", "layer": ""})
+    client.post("/rules/new", data={"target_type": "artist", "target": "Chet Baker", "cabinet_id": "2"})
+    client.post("/proposal/generate")
+
+    page = client.get("/proposal/").text
+
+    assert "Do not fit (2)" in page
+    assert "No shelf had room left for 1 album: ≈ 3.0 cm wide." in page
+    assert "A location rule binds 1 album to Extern, where no shelf had room left for it: ≈ 0.5 cm wide." in page
