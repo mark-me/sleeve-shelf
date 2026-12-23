@@ -4,11 +4,12 @@ A self-hosted, single-user Flask app that organizes a vinyl collection across ca
 
 The owner, Mark, writes in Dutch; reply in Dutch. Code, comments, UI copy and the documentation are in English.
 
-Follows the playbook, version 2.2 ([PLAYBOOK.md](https://github.com/mark-me/.github/blob/main/PLAYBOOK.md)). Read it before you change anything: it holds the docs, the roadmap and functional design, the known issues and decisions, the issues and the project board, and how to work here. What follows is particular to this repository.
+Follows the playbook, version 2.3 ([PLAYBOOK.md](https://github.com/mark-me/.github/blob/main/PLAYBOOK.md)). Read it before you change anything: it holds the docs, the roadmap and functional design, the known issues and decisions, the issues and the project board, and how to work here. What follows is particular to this repository.
 
 ## Where things stand
 
 - Main branch: `main`. Project board: [Sleeve & Shelf](https://github.com/users/mark-me/projects/4).
+- Branches that stay: `main` and `test` (its push builds the `test` image). Others go once merged, as the playbook says.
 - What the app does, screen by screen, is the functional design: [docs-site/docs/project/features/](docs-site/docs/project/features/), one page per feature, Released or Planned. Read the page before changing behaviour.
 - The choices that shape the app are in [docs-site/docs/project/decisions.md](docs-site/docs/project/decisions.md); what comes next is on the [roadmap](docs-site/docs/project/roadmap.md) (no release planned yet); problems and choices waiting for Mark are on [known-issues.md](docs-site/docs/project/known-issues.md).
 - The entities and their fields are in [docs-site/docs/developer/data-model.md](docs-site/docs/developer/data-model.md).
