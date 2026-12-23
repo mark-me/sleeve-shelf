@@ -28,7 +28,7 @@ The menu has two blocks. The first is for looking things up and finding somethin
 | **Shelves** | Layout · Move · Proposal · Reorganise · Showcase · Versions · Cabinets | Rearrange the shelves, move an album, artist, family or cluster at once, let the app propose a layout, carry it out step by step, manage top-loaders, go back to an earlier layout, describe your cabinets | [Your shelves](shelves.md), [The proposal and reorganising](proposal.md), [Widths and measuring](widths.md) |
 | **Organise** | Artists · Families · Clusters · Rules | Decide what belongs together and where: an artist's cluster and start year, which artists stand together, the order of the clusters, and fixed places | [How the sorting works](sorting.md) |
 | **Discogs** | Discogs sync | Bring the collection in from Discogs, and fetch styles, years and covers | [Discogs](discogs.md) |
-| **Settings** | Settings | Width estimates, the Discogs token, light or dark | [Settings](settings.md) |
+| **Settings** | Settings | Width estimates, room and table size, the Discogs token, your password, light or dark, the language | [Settings](settings.md) |
 
 A number next to a section or tab tells you how many things wait there for a decision — matches to confirm, suggested families, albums without a place, shelves that are too full.
 

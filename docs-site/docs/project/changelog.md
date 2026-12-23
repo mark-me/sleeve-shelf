@@ -8,7 +8,9 @@ What changed for the user, per release, the newest first. What is on the main br
 
 ## 🚧 Unreleased
 
-Nothing yet.
+### 🩹 Fixed
+
+- **The user guide says what the app does**, checked page by page. Put right, among others: a location rule does not keep other albums out of its cabinet, what **Different** does with a match, and when a version is saved. New in it: merging clusters
 
 ## 📦 v0.13.0 {#v0130}
 

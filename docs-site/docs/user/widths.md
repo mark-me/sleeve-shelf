@@ -29,4 +29,4 @@ How thick records are differs per collection. When a shelf you measured is reall
 3. Press **Work out the figures** and compare them with the ones you have now.
 4. Press **Use these figures** to accept them. Every estimate follows; widths you measured stay as they are.
 
-All three figures change by the same factor, as a full shelf cannot tell which of them was off. A shelf cannot be ticked when it is a showcase, when a box set or bundle on it is not measured yet, or when none of its albums is estimated. The app does not keep which shelves you ticked: a shelf stops being full once you move an album.
+All three figures change by the same factor, as a full shelf cannot tell which of them was off. A shelf cannot be ticked when it is a showcase, when a box set or bundle on it is not measured yet, when none of its albums is estimated, or when its measured albums alone take its width. The app does not keep which shelves you ticked: a shelf stops being full once you move an album.

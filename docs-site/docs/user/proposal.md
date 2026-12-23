@@ -42,4 +42,4 @@ A new layout can mean taking hundreds of records out. **Reorganise** (under Shel
 - **Albums that already stand right are left alone**: only those that change shelf, or stand out of order on their shelf, pass over the table.
 - **Changes meanwhile are fine**: place a new purchase or move an album by hand, and the next steps are worked out from the shelves as they stand. A step shown before such a change is not done; the screen says so and shows the plan as it is now.
 - **When the table is not enough**, a step asks you to set some albums aside for now — a crate or an empty shelf — and a later step takes them back. Albums the new layout has no room for are kept apart and end up without a place.
-- **End the reorganisation** at any time: what you ticked off stands, the rest stays where it is.
+- **End the reorganisation** at any time: what you ticked off stands, the rest stays where it is. Albums on the table then have no place, so end it after a round if you can.

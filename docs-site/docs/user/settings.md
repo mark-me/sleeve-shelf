@@ -17,7 +17,7 @@ The **Settings** screen edits `config.yaml` in your data folder:
 | Room left on each shelf | 10 % | How much of each shelf's width a proposal leaves free, so a few purchases later don't set a whole cabinet moving |
 | Records on the table | 50 | How many records you can have out of the cabinets at once while reorganising; the proposal says how many rounds of a table full it takes |
 | Bands before counting as a sideman | 4 | Someone in more bands of your collection than this plays along rather than leads: those bands are not suggested as their family, and only hint at a cluster |
-| Count a bundle such as "CD + LP" as vinyl | on | Applies the next time a Discogs export is imported |
+| Count a bundle such as "CD + LP" as vinyl | on | Applies from the next sync or import on |
 | Discogs personal access token | — | Shown masked; paste a new one to replace it |
 
 **Labels that tie no artists** lists, one per line, the record labels that don't count for *Same label* under [Connections](connections.md#connections): labels that reissue others' records, or are a large company's name on them. It starts with a first list for you to check. Statistics still counts them.

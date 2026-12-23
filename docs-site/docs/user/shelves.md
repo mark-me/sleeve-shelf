@@ -60,4 +60,4 @@ A proposal leaves a showcase exactly as it is.
 
 ## ⏪ Versions
 
-Every layout you had can be brought back. A version is saved when you load a workbook, when you accept a proposal (before and after), before a reorganisation starts, before a move on the Move screen, before you remove an album that left Discogs, before you drag, place or exchange albums by hand (at most once an hour), and whenever you choose to. **Put back** restores where your albums stood — nothing else — after saving the layout you have now, so you can always return.
+Every layout you had can be brought back. A version is saved when you load a workbook (before and after), when you accept a proposal (before and after), before a reorganisation starts, before a move on the Move screen, before you place several albums at once or make room on a full shelf, before you remove an album that left Discogs, before you drag, place or exchange albums by hand (at most once an hour), and whenever you choose to. **Put back** restores where your albums stood — nothing else — after saving the layout you have now, so you can always return.
