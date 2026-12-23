@@ -88,7 +88,7 @@ Run the tests with `uv run python -m pytest`.
 ## Tech stack
 
 - **Backend**: Python, Flask (served by Waitress in the Docker image)
-- **Frontend**: server-rendered templates with Bootstrap and vanilla JavaScript; drag-and-drop with SortableJS, the network with Cytoscape.js (all vendored, no CDN)
+- **Frontend**: server-rendered templates with Bootstrap and vanilla JavaScript; drag-and-drop with SortableJS, the network with Cytoscape.js (all vendored, as are the fonts; no CDN)
 - **Storage**: flat JSON files read and written through DuckDB (no database server) — single-user, self-hosted
 - **Deployment**: Docker
 

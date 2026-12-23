@@ -66,13 +66,13 @@ A decision that a test checks names the test. The others are checked when a chan
 
 ### D6 · The app carries what it needs {#d6}
 
-**Decided:** Bootstrap, SortableJS, Cytoscape.js and the menu icons are part of the app, and the help carries its own scripts and uses the system fonts. Covers and pictures are stored in the data directory once fetched.
+**Decided:** Bootstrap, SortableJS, Cytoscape.js, the menu icons and the letters are part of the app, and the help carries its own scripts and uses the system fonts. Covers and pictures are stored in the data directory once fetched.
 
 **Why:** The app and its help work without an internet connection, and without depending on Discogs keeping its image addresses alive.
 
 **Rules out:** scripts, styles, fonts or icons from a CDN; a page that does not work without its covers.
 
-**Checked by:** `tests/test_docs.py`, `test_the_help_fetches_nothing_from_outside`.
+**Checked by:** `tests/test_docs.py`, `test_the_help_fetches_nothing_from_outside`, and `tests/test_security.py`, `test_the_app_carries_its_own_styles_and_letters`.
 
 ### D7 · Every page comes from the server {#d7}
 

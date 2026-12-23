@@ -15,6 +15,10 @@ What changed for the user, per release, the newest first. What is on the main br
 - **Help**: the help in the app is the user guide alone, and the foot of each page says which version of the app it belongs to. The developer guide and the project pages are on [the documentation site](https://mark-me.github.io/sleeve-shelf/)
 - **App icon**: the record has a red label, so it stands out from the orange sleeve, also in a browser tab. A phone with the app on its home screen can show the old icon for a while
 
+### 🐛 Fixed
+
+- **Letters**: the app carries its own letters instead of loading them from Google. It looks the same without an internet connection, and the browser no longer contacts Google
+
 ## 📦 v0.12.0 {#v0120}
 
 <span class="md-tag">Release</span>
