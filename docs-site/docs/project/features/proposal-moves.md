@@ -24,6 +24,7 @@ Under *What changes per shelf*, each shelf opens to a list of the albums that co
 - An album that stays on its shelf but stands elsewhere on it is counted as staying, as the figures on the screen do now.
 - The lists follow the proposal as it is, also after it was adjusted by hand.
 - The centimetres short are the widths of the albums that do not fit, added up. When a width in that is an estimate, the figure is marked as one.
+- Albums that do not fit because a location rule binds them to a full cabinet are counted apart, with the name of the cabinet: more shelves elsewhere would not help them.
 
 ## Not included
 
@@ -32,7 +33,7 @@ Under *What changes per shelf*, each shelf opens to a list of the albums that co
 
 ## Open questions
 
-- **Are albums that a location rule keeps out counted apart?** An album bound to a cabinet that is full does not fit although there may be room elsewhere. Recommended: yes, with the name of the cabinet, as more shelves elsewhere would not help it.
+None left: counting the albums a location rule keeps out apart was decided by Mark on 2026-12-23.
 
 ## Done when
 

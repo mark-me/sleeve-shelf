@@ -20,6 +20,8 @@ With a suggested spot on a full shelf, the app offers to make room: it names the
 
 - Only albums at the start or the end of a shelf move, to the end or the start of the neighbouring shelf in the row, so the order of the albums stays the same.
 - When the neighbour has no room either, its albums move on in the same way, until a shelf has room.
+- It moves at most as many albums as fit on the table, the setting for reorganising. Beyond that the app offers a proposal instead.
+- A shelf may be filled to its full width: the room a proposal leaves free on each shelf is there for new purchases, and is not kept here.
 - Of the ways there are, the one that moves the fewest albums is offered.
 - A shelf without a width takes no part. A showcase and a cabinet kept outside the sorting are left alone.
 - An album bound to a cabinet by a location rule does not leave it.
@@ -34,9 +36,7 @@ With a suggested spot on a full shelf, the app offers to make room: it names the
 
 ## Open questions
 
-- **It turns an earlier choice around.** The page on [the sorting](sorting.md#confirmation) says that the app does not offer to make room, as moving albums is what a proposal is for. The reason to reconsider: one record should not take a proposal for the whole collection. That page changes once this is built.
-- **How many albums may it move at most?** Recommended: as many as fit on the table, the setting for reorganising. Beyond that a proposal is the better way.
-- **Is the room a proposal leaves free on each shelf kept here too?** Recommended: no, that room is there for new purchases.
+None left. Decided by Mark on 2026-12-23: the limit of a table full, and using the room a proposal leaves free. The feature turns an earlier choice around: [the sorting](sorting.md#confirmation) says that the app does not offer to make room, as moving albums is what a proposal is for. One record should not take a proposal for the whole collection. That page changes once this is built.
 
 ## Done when
 
