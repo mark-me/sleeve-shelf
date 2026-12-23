@@ -65,7 +65,7 @@ def _post(client, address, **form):
 
 
 def test_there_is_data_of_the_releases_since_v0_11_0():
-    assert {"v0.11.0", "v0.12.0", "v0.13.0"} <= set(RELEASES)
+    assert {"v0.11.0", "v0.12.0", "v0.13.0", "v1.0.0"} <= set(RELEASES)
 
 
 def test_everything_is_still_there(upgraded):
