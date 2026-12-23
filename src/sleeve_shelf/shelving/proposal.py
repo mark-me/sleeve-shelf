@@ -310,7 +310,7 @@ def proposal_overview(store: JsonStore) -> dict:
         return context
 
     proposed = {p.album_id: p.shelf_id for p in store.load(ProposedPlacement)}
-    artist_names = {artist.id: artist.name for artist in store.load(Artist)}
+    moves = _moves_per_shelf(store)
     now_fill = BrowseQueries(store).shelf_fill()
     new_fill = BrowseQueries(store, ProposedPlacement).shelf_fill()
     shelves = usable + skipped
@@ -325,28 +325,22 @@ def proposal_overview(store: JsonStore) -> dict:
                     "outside": shelf.cabinet_id in outside,
                     "now": now_fill.get(shelf.id, (0, 0.0)),
                     "new": new_fill.get(shelf.id, (0, 0.0)),
+                    **moves[shelf.id],
                 }
                 for shelf in in_order([s for s in shelves if s.cabinet_id == cabinet.id])
             ],
         }
         for cabinet in in_order(store.load(Cabinet))
     ]
-    left_out = sorted(
-        (
-            {"album_id": album.id, "artist": artist_names[album.artist_id], "title": album.title,
-             "was_placed": album.id in current}
-            for album in albums
-            if album.id not in proposed
-        ),
-        key=lambda row: (row["artist"].casefold(), row["title"].casefold()),
-    )
+    left_out = [album for album in albums if album.id not in proposed]
     moved_count = sum(1 for album_id, shelf_id in proposed.items() if current.get(album_id) != shelf_id)
     settings = load_settings(store.data_dir)
     return {
         **context,
         "cabinets": cabinets,
         "placed_count": len(proposed),
-        "left_out": left_out,
+        "left_out_count": len(left_out),
+        "left_out": _left_out(store, left_out, set(current)),
         "moved_count": moved_count,
         "staying_count": sum(1 for album_id, shelf_id in proposed.items() if current.get(album_id) == shelf_id),
         # What carrying it out takes: every album that moves passes over the table once.
@@ -354,3 +348,73 @@ def proposal_overview(store: JsonStore) -> dict:
         "rounds": ceil(moved_count / settings.table_records),
         "room_percent": settings.shelf_room_percent,
     }
+
+
+def _moves_per_shelf(store: JsonStore) -> dict[int, dict]:
+    """Per shelf the albums that come to it and leave it, and how many stay.
+
+    An album comes from, or goes to, a shelf ("Cabinet › a") or None: it has no place now, or none
+    in the proposal. Those that come stand in the order of the proposal, those that leave in the
+    order they stand in now.
+    """
+    cabinet_names = {cabinet.id: cabinet.name for cabinet in store.load(Cabinet)}
+    names = {shelf.id: f"{cabinet_names[shelf.cabinet_id]} › {shelf.name}" for shelf in store.load(Shelf)}
+    artist_names = {artist.id: artist.name for artist in store.load(Artist)}
+    albums = {album.id: album for album in store.load(Album)}
+    now = sorted(store.load(Placement), key=lambda p: p.position)
+    new = sorted(store.load(ProposedPlacement), key=lambda p: p.position)
+    now_on = {p.album_id: p.shelf_id for p in now}
+    new_on = {p.album_id: p.shelf_id for p in new}
+
+    def row(album_id: int, other_shelf_id: int | None) -> dict:
+        album = albums[album_id]
+        return {
+            "album_id": album_id,
+            "artist": artist_names[album.artist_id],
+            "title": album.title,
+            "shelf": names.get(other_shelf_id),
+        }
+
+    moves: dict[int, dict] = {shelf_id: {"comes": [], "leaves": [], "stays": 0} for shelf_id in names}
+    for p in new:
+        if now_on.get(p.album_id) == p.shelf_id:
+            moves[p.shelf_id]["stays"] += 1
+        else:
+            moves[p.shelf_id]["comes"].append(row(p.album_id, now_on.get(p.album_id)))
+    for p in now:
+        if new_on.get(p.album_id) != p.shelf_id:
+            moves[p.shelf_id]["leaves"].append(row(p.album_id, new_on.get(p.album_id)))
+    return moves
+
+
+def _left_out(store: JsonStore, albums: list[Album], placed_ids: set[int]) -> list[dict]:
+    """The albums that do not fit, in groups: those no shelf has room for, then per cabinet those bound to it.
+
+    More shelves elsewhere would help the first group and not the others, whose location rule allows
+    no other cabinet. Each group says how wide its albums are together, and whether an estimate is
+    in that.
+    """
+    if not albums:
+        return []
+    cabinet_of = mandatory_cabinets(store, sort_collection(store)) if store.load(LocationRule) else {}
+    artist_names = {artist.id: artist.name for artist in store.load(Artist)}
+    one_disc = load_settings(store.data_dir).width_constants.base_per_disc
+    groups = []
+    for cabinet_id, name in [(None, None), *((c.id, c.name) for c in in_order(store.load(Cabinet)))]:
+        group = [album for album in albums if cabinet_of.get(album.id) == cabinet_id]
+        if not group:
+            continue
+        rows = (
+            {"album_id": album.id, "artist": artist_names[album.artist_id], "title": album.title,
+             "was_placed": album.id in placed_ids}
+            for album in group
+        )
+        groups.append(
+            {
+                "cabinet": name,
+                "albums": sorted(rows, key=lambda row: (row["artist"].casefold(), row["title"].casefold())),
+                "width_cm": sum(album.width_cm or one_disc for album in group),
+                "estimated": any(album.manual_width_cm is None for album in group),
+            }
+        )
+    return groups

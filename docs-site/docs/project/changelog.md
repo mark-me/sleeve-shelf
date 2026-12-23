@@ -8,6 +8,10 @@ What changed for the user, per release, the newest first. What is on the main br
 
 ## 🚧 Unreleased
 
+### ✨ Added
+
+- **Proposal**: each shelf says how many albums stay, come and leave, and opens to which ones, from where and to where. For the albums that do not fit it says how wide they are together, and it lists those a location rule binds to a full cabinet apart ([#141](https://github.com/mark-me/sleeve-shelf/issues/141))
+
 ### 🔄 Changed
 
 - **The image**: `latest` is the newest release, no longer the newest code on the main branch, and the tag `main` is no longer updated. Each release also gets the tag of its version without the patch number, such as `0.12`, which then follows the fixes of that version
