@@ -8,10 +8,12 @@ Run from the repository, after installing the browser once:
 The data directory is copied first, so nothing in it changes; while the app changes it during the
 copy, as a sync does, the copy is made again. The pictures land in
 docs-site/docs/images/screens/, in English, each in the light and the dark theme (name.png and name-dark.png); only when every one of them
-was taken, so a run that fails leaves the pictures there as they were. With --phone only the pictures of a phone are taken anew.
+was taken, so a run that fails leaves the pictures there as they were. Covers and pictures of artists are blurred, as Discogs licenses its images for personal use only
+and the guide is public. With --phone only the pictures of a phone are taken anew.
 """
 
 import argparse
+import io
 import logging
 import shutil
 import sys
@@ -19,7 +21,8 @@ import tempfile
 import threading
 from pathlib import Path
 
-from playwright.sync_api import Browser, Page, sync_playwright
+from PIL import Image
+from playwright.sync_api import Browser, Page, Route, sync_playwright
 from werkzeug.serving import make_server
 
 from sleeve_shelf.access import remove_password
@@ -39,10 +42,26 @@ THEMES = {"light": "", "dark": "-dark"}
 # The album and artist the pages show: ones every collection of jazz has, or the first there is.
 ALBUM_TITLE = "Kind Of Blue"
 ARTIST_NAME = "Miles Davis"
+# A blurred image keeps this many patches of colour a side: enough to see that it is a cover.
+PATCHES = 6
 
 
 def _first(items: list, wanted, fallback):
     return next((item for item in items if wanted(item)), fallback)
+
+
+def _blurred(route: Route) -> None:
+    """Every image that is not the app's own, blurred before the page gets it, the network's included."""
+    request = route.request
+    if request.resource_type != "image" or "/static/" in request.url or not request.url.startswith("http"):
+        route.continue_()
+        return
+    with Image.open(io.BytesIO(route.fetch().body())) as image:
+        size = image.size
+        patches = image.convert("RGB").resize((PATCHES, PATCHES), Image.Resampling.BOX)
+    out = io.BytesIO()
+    patches.resize(size, Image.Resampling.BICUBIC).save(out, "PNG")
+    route.fulfill(body=out.getvalue(), content_type="image/png")
 
 
 def _open_both(browser: Browser, port: int, **device) -> dict[str, Page]:
@@ -52,6 +71,7 @@ def _open_both(browser: Browser, port: int, **device) -> dict[str, Page]:
         context = browser.new_context(
             base_url=f"http://127.0.0.1:{port}", locale="en-GB", color_scheme=scheme, **device
         )
+        context.route("**/*", _blurred)
         # Layout's notice about saving put away, and Browse as the wall of covers.
         context.add_init_script(
             "try { localStorage.setItem('sleeve-shelf-layout-saved-notice', '1');"
@@ -74,7 +94,7 @@ def _shoot(
         if ready:
             page.wait_for_selector(ready, state="attached", timeout=60_000)
         # What is left to settle: covers and pictures coming in.
-        page.wait_for_timeout(600)
+        page.wait_for_timeout(1500)
         path = into / f"{name}{ending}.png"
         if only:
             page.locator(only).screenshot(path=path)

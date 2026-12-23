@@ -92,3 +92,12 @@ A decision that a test checks names the test. The others are checked when a chan
 
 **Checked by:** `.github/workflows/docker.yml`.
 
+### D10 · Discogs' data is kept; its images are the owner's {#d10}
+
+**Decided:** What was fetched from Discogs, data and images, is kept in the data directory for good. The stored images are shown to the owner only: a visitor's browser gets them from Discogs itself.
+
+**Why:** Fetching again takes hours at Discogs' rate limit, and the app has to work without a connection ([D6](#d6)). Discogs' API terms allow content to be kept for six hours only; for one owner's own use that is a small risk, taken knowingly. They also license images for personal use, so the app does not pass its copies on, and the guide's screenshots, which are public, show them blurred.
+
+**Rules out:** throwing the Discogs cache away on a timer; serving a stored Discogs image to a visitor; a screenshot in the documentation with covers that can be recognised.
+
+**Checked by:** `tests/test_covers.py`, `test_a_visitor_gets_images_from_discogs_and_no_stored_copy`.

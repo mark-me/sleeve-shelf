@@ -19,6 +19,7 @@ Known issues to settle in this release:
 - ✅ Texts in the app that say something else than it does · [#153](https://github.com/mark-me/sleeve-shelf/issues/153)
 - ✅ A field for an album's original year on its Manage tab, to fill it in or correct it · [#154](https://github.com/mark-me/sleeve-shelf/issues/154)
 - ✅ Artists shown without Discogs' number behind their name · [#155](https://github.com/mark-me/sleeve-shelf/issues/155)
+- ✅ What visitors see of Discogs' images, and the covers in the guide's screenshots · [#101](https://github.com/mark-me/sleeve-shelf/issues/101)
 
 ## Ruled out
 
