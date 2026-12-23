@@ -27,7 +27,7 @@ from sleeve_shelf.persistence import JsonStore
 from sleeve_shelf.shelving.at_a_glance import cluster_of_each_artist
 from sleeve_shelf.shelving.placing import ShelvesChanged, contents_before, proposal_edit, rearrange_shelves
 from sleeve_shelf.sorting.order import cluster_order_from_layout
-from sleeve_shelf.sorting.placement import place
+from sleeve_shelf.sorting.placement import place, place_in_own_cabinet
 
 
 class Level(StrEnum):
@@ -278,7 +278,8 @@ def _fill(store: JsonStore, order: list[int], standing: dict[int, int], usable: 
     """Fill the shelves with the row as a proposal does, keeping the cabinets rules bind to.
 
     An album bound to a cabinet by a rule stays bound while it stands in it; one the owner dragged
-    out of it moves on with the rest, until the next proposal puts it back.
+    out of it moves on with the rest, until the next proposal puts it back. In a calm proposal every
+    album stays in the cabinet it stands in, while there is room.
     """
     settings = load_settings(store.data_dir)
     base = settings.width_constants.base_per_disc
@@ -286,17 +287,14 @@ def _fill(store: JsonStore, order: list[int], standing: dict[int, int], usable: 
     cabinet_of = {shelf.id: shelf.cabinet_id for shelf in store.load(Shelf)}
     bound = _bound_cabinets(store)
 
-    def cabinet(album_id: int) -> int | None:
-        here = cabinet_of.get(shelf_id) if album_id in moving else cabinet_of[standing[album_id]]
-        return here if bound.get(album_id) == here else None
+    here = {a: cabinet_of.get(shelf_id) if a in moving else cabinet_of[standing[a]] for a in order}
+    row = [(a, widths[a], here[a] if bound.get(a) == here[a] else None) for a in order]
 
     share = (100 - settings.shelf_room_percent) / 100
-    spots, _left_out = place(
-        [(album_id, widths[album_id], cabinet(album_id)) for album_id in order],
-        [(shelf.id, shelf.cabinet_id, shelf.width_cm * share) for shelf in usable],
-        standing,
-    )
-    return spots
+    shelves = [(shelf.id, shelf.cabinet_id, shelf.width_cm * share) for shelf in usable]
+    if settings.calm_proposal:
+        return place_in_own_cabinet(row, shelves, here, standing)[0]
+    return place(row, shelves, standing)[0]
 
 
 def _bound_cabinets(store: JsonStore) -> dict[int, int]:

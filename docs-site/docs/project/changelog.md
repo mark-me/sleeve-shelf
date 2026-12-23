@@ -10,12 +10,12 @@ What changed for the user, per release, the newest first. What is on the main br
 
 ### ✨ Added
 
+- **Proposal**: choose between a strict and a calm one. Strict sorts the whole collection over all cabinets, as before; calm leaves each album in its own cabinet and sorts within it, so far fewer records move. Your last choice is ticked the next time ([#86](https://github.com/mark-me/sleeve-shelf/issues/86))
 - **Proposal**: each shelf says how many albums stay, come and leave, and opens to which ones, from where and to where. For the albums that do not fit it says how wide they are together, and it lists those a location rule binds to a full cabinet apart ([#141](https://github.com/mark-me/sleeve-shelf/issues/141))
 
 ### 🔄 Changed
 
-- **The image**: `latest` is the newest release, no longer the newest code on the main branch, and the tag `main` is no longer updated. Each release also gets the tag of its version without the patch number, such as `0.12`, which then follows the fixes of that version
-- **The image**: `latest` and the tag such as `0.12` are built again every Monday from the newest release, so they get the security fixes of Debian, the image's base, between releases. A tag such as `0.12.0` stays the image it was released as
+- **The image**: `latest` is the newest release, no longer the newest code on the main branch, and the tag `main` is no longer updated. Each release also gets the tag of its version without the patch number, such as `0.12`, which follows the fixes of that version. Both are built again every Monday, so they get the security fixes of Debian, the image's base, between releases; a tag such as `0.12.0` stays the image it was released as
 - **Help**: the help in the app is the user guide alone, and the foot of each page says which version of the app it belongs to. The developer guide and the project pages are on [the documentation site](https://mark-me.github.io/sleeve-shelf/)
 - **App icon**: the record has a red label, so it stands out from the orange sleeve, also in a browser tab. A phone with the app on its home screen can show the old icon for a while
 - **Colours**: the app has the colours of its banner. The menu is orange in the light theme and black with an orange edge in the dark one; links and counts are red. Links and small text are easier to read in the light theme

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 10:52+0100\n"
+"POT-Creation-Date: 2026-12-23 11:01+0100\n"
 "PO-Revision-Date: 2026-10-08 23:54+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -3147,6 +3147,26 @@ msgid "does not fit"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "How closely does it keep to your shelves?"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "Strict"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "The whole collection in sorting order, over all cabinets. Clusters, families and artists come together; more records move."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "Calm"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "Each album stays in its own cabinet, and is sorted within it. Fewer records move; what is spread over cabinets stays spread. Only what a location rule binds elsewhere, or what no longer fits, goes to another cabinet."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
 msgid "The app sorts your LPs by cluster, era band, artist family, year and title, and fills the shelves in the order set under Cabinets & shelves. Nothing changes on your shelves until you carry it out."
 msgstr ""
 
@@ -3183,6 +3203,14 @@ msgstr ""
 
 #: src/sleeve_shelf/web/templates/proposal/index.html
 msgid "Look at it"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "This is a calm proposal: each album stays in its own cabinet where it can, sorted within it."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/proposal/index.html
+msgid "This is a strict proposal: the whole collection in sorting order, over all cabinets."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/proposal/index.html

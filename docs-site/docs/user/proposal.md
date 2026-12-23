@@ -8,7 +8,14 @@ From a sorted layout on the screen to your records standing that way. How the ap
 
 ## 🎛️ The sorting proposal
 
-On the **Proposal** screen you generate a sorted layout. It stands next to your real layout, and nothing on your shelves changes until you carry it out. The screen takes you through three steps:
+On the **Proposal** screen you generate a sorted layout. First you choose how closely it keeps to your shelves:
+
+- **Strict** sorts the whole collection over all cabinets: clusters, families and artists come together, and more records move.
+- **Calm** leaves each album in its own cabinet and sorts within it. Fewer records move, and what you keep apart in a cabinet of its own stays there. Only what a [location rule](sorting.md#location-rules) binds elsewhere, or what no longer fits, goes to another cabinet.
+
+Your last choice is ticked the next time; check it and press the button.
+
+It stands next to your real layout, and nothing on your shelves changes until you carry it out. The screen takes you through three steps:
 
 1. **Look at it**: how many albums move, stay or do not fit, and about how many rounds carrying it out takes. **Browse the proposal** walks it shelf by shelf like your real shelves; below the steps you see what changes per shelf and which albums do not fit. Open the line under a shelf, such as *12 stay · 30 come · 28 leave*, to see which albums come to it and from where, and which leave it and where to. For the albums that do not fit it says how wide they are together; those a location rule binds to a full cabinet are listed apart, as more room elsewhere would not help them.
 2. **Adjust it, if you like**: drag albums, artists, families or clusters in Layout, switched to the proposal (see [Dragging in the proposal](#dragging-in-the-proposal)), or **move a whole cluster, family or artist** at once on the Move screen, switched to the proposal — only the proposal changes. What should stay so in every proposal belongs in the order of the clusters or a location rule instead. Or change families, clusters, rules or widths and **Generate again**; that starts from your shelves as they are, so changes made by hand to the proposal are lost. **Discard** leaves everything as it was.
@@ -18,7 +25,7 @@ On the **Proposal** screen you generate a sorted layout. It stands next to your 
 
 In **Layout**, switched to **The proposal**, **Drag:** offers four levels: **Albums**, **Artists**, **Families** and **Clusters**. At the family or cluster level a block, drawn with a double edge, stands for the whole family or cluster; its number is how many albums that is. A cluster often runs on over several shelves: drag any part of it, and all of it goes along.
 
-A drag in the proposal works the same at every level. The block goes where you drop it, and **what stands behind moves on** along the shelves of all cabinets, by width, the way a proposal fills them: as many albums as possible stay on their shelf. What runs off the last shelf is left without a place, under *Not on a shelf*, and the bar at the bottom says how many albums that is. On a showcase, or in a cabinet kept outside the sorting, the block stays just where you drop it and nothing moves on. The page then loads anew, with the overview of all cabinets showing the proposal as it is now.
+A drag in the proposal works the same at every level. The block goes where you drop it, and **what stands behind moves on** along the shelves of all cabinets, by width, the way a proposal fills them: as many albums as possible stay on their shelf. In a calm proposal it moves on within the cabinet while there is room. What runs off the last shelf is left without a place, under *Not on a shelf*, and the bar at the bottom says how many albums that is. On a showcase, or in a cabinet kept outside the sorting, the block stays just where you drop it and nothing moves on. The page then loads anew, with the overview of all cabinets showing the proposal as it is now.
 
 **Undo** in the bar puts everything back: the block, what moved on behind it, and a location rule that moved along. After dragging a cluster, the bar also offers **Keep this order of the clusters**: the order the clusters now stand in becomes their order for good, so the next proposal keeps it too. Without that, the next proposal goes back to the order of the clusters.
 

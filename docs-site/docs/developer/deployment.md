@@ -131,6 +131,7 @@ The settings in `config.yaml`, read and written with PyYAML rather than through 
   - `showcase_fill_percent` (default `60`) — the part of a showcase shelf's width albums may take, leaving room to flip through them
   - `labels_left_out` (a first list of eighteen, changed under Settings) — the record labels that tie no artists on the Connections screen, one per line: those that reissue others' records, or are a large company's name on them. Statistics still counts them
   - `sideman_bands` (default `4`) — the most bands of the collection a person can be in before counting as a sideman, whose bands are not suggested as their family and connect to them only loosely 
+  - `calm_proposal` (bool, default `false`) — whether the last proposal made was a calm one; set by making a proposal, not on the Settings screen, and the choice offered for the next
   - `count_bonus_discs_as_vinyl` (bool, default `true`) — whether a "bonus disc" bundle such as `"CD + LP"` is treated as vinyl during import; defaults to the current any-segment-matches behavior, but is a setting rather than a hardcoded rule, since it's genuinely a judgment call
 - Editable from the **Settings** screen in the web app. The token can also be set on the Discogs screen, where it is first needed
 

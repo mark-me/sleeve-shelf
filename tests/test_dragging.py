@@ -78,13 +78,13 @@ def test_the_level_switch_offers_families_and_clusters_in_the_proposal_only(clie
     assert 'data-albums="1,2"' in client.get("/layout/?level=cluster").text
     assert 'data-albums="1"' in client.get("/layout/?level=album").text
 
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     proposal = client.get("/layout/?layout=proposal").text
     assert "level=family" in proposal and "level=cluster" in proposal
 
 
 def test_a_cluster_block_holds_the_whole_cluster(client):
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     jazz = next(c.id for c in _store(client).load(Cluster) if c.name == "Jazz")
 
     page = client.get("/layout/?layout=proposal&level=cluster").text
@@ -94,7 +94,7 @@ def test_a_cluster_block_holds_the_whole_cluster(client):
 
 
 def test_a_drag_in_the_proposal_moves_what_stands_behind_on(client):
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     assert _proposed(client) == {1: [1, 2, 3], 2: [4]}
     before = _store(client).load(Placement)
 
@@ -119,7 +119,7 @@ def test_what_runs_off_the_last_shelf_is_left_without_a_place(client):
         if album.id == 5:
             album.manual_width_cm = 0.5
     store.save(Album, albums)
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     assert _proposed(client) == {1: [1, 2, 3], 2: [4]}
 
     done = _drag(client, albums=[5], shelf=1, following=[1, 2, 3]).get_json()
@@ -133,7 +133,7 @@ def test_what_runs_off_the_last_shelf_is_left_without_a_place(client):
 
 
 def test_a_cluster_dragged_moves_whole_and_its_order_can_be_kept(client):
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     store = _store(client)
     rock = next(c.id for c in store.load(Cluster) if c.name == "Rock")
 
@@ -149,7 +149,7 @@ def test_dragging_a_cluster_out_of_its_cabinet_asks_whether_the_rule_moves_along
     client.post("/storage/cabinets/new", data={"name": "Extern"})
     client.post("/storage/cabinets/2/shelves/new", data={"name": "x", "width_cm": "5", "type": "", "layer": ""})
     client.post("/rules/new", data={"target_type": "cluster", "target": "rock", "cabinet_id": "2"})
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     store = _store(client)
     rock = next(c.id for c in store.load(Cluster) if c.name == "Rock")
     assert _proposed(client)[4] == [4, 5]
@@ -183,7 +183,7 @@ def test_a_drag_on_a_showcase_stays_where_it_was_dropped(client):
         if shelf.id == 3:
             shelf.type, shelf.is_showcase = ShelfType.TOP_LOADER, True
     store.save(Shelf, shelves)
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     assert _proposed(client) == {1: [1, 2, 3], 2: [4]}
 
     _drag(client, albums=[1], shelf=3, following=[])
@@ -194,7 +194,7 @@ def test_a_drag_on_a_showcase_stays_where_it_was_dropped(client):
 
 def test_a_drag_meant_for_the_proposal_is_refused_without_one(client):
     assert _drag(client, albums=[4], shelf=1, following=[]).status_code == 409
-    client.post("/proposal/generate")
+    client.post("/proposal/generate", data={"order": "strict"})
     assert _drag(client, albums=[4, 4], shelf=1, following=[]).status_code == 409
     assert _drag(client, albums=[99], shelf=1, following=[]).status_code == 409
     assert _drag(client, albums=["x"], shelf=1).status_code == 400

@@ -54,6 +54,8 @@ class Settings:
             table full.
         sideman_bands: A person in more bands of the collection than this is a sideman: their bands
             are not suggested as their family, and connect to them only loosely.
+        calm_proposal: Whether the last proposal made was a calm one, each album staying in its own
+            cabinet. The next one is offered the same way; the waiting one was made with it.
         labels_left_out: Labels that tie no artists on the Connections screen.
         owner_password_hash: The owner's password, hashed; without one the app is open and everyone
             is the owner.
@@ -71,6 +73,7 @@ class Settings:
     shelf_room_percent: int = 10
     table_records: int = 50
     sideman_bands: int = 4
+    calm_proposal: bool = False
     labels_left_out: list[str] = field(default_factory=lambda: list(REISSUE_LABELS))
     owner_password_hash: str | None = None
     owner_login_key: str | None = None
