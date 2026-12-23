@@ -91,5 +91,5 @@ Whichever proposal is chosen:
 - [ ] Every screen uses the chosen colours, in the light and the dark theme, on a computer and on a phone
 - [ ] A test checks the contrast of each pair of text and background colour in both themes
 - [ ] The installed app and the browser's bar have the colour of the menu
-- [ ] The screenshots of the user guide and the README are taken again
+- [ ] The screenshots of the user guide are taken again
 - [ ] The changelog names the change
