@@ -21,6 +21,7 @@ from sleeve_shelf.domain import (
     credits_by_release,
     plain_name,
     sort_name,
+    shown_names,
 )
 
 
@@ -238,7 +239,7 @@ def credited_on_albums(artists: list[Artist], albums: list[Album], releases: lis
             parts = on_the_record(credit.role)
             if parts:
                 roles.setdefault(person.id, {}).update(dict.fromkeys(parts))
-        names = {a.id: a.name for a in artists if a.id in roles}
+        names = shown_names(artists) if roles else {}
         found += [
             OnRecord(album.id, album.title, album.artist_id, person, names[person], tuple(parts))
             for person, parts in sorted(roles.items())

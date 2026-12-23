@@ -2,7 +2,7 @@
 
 from math import ceil
 
-from sleeve_shelf.domain import Album, Artist, ArtistEnrichment, MatchProposal, MusicianEnrichment, ReleaseEnrichment
+from sleeve_shelf.domain import Album, Artist, ArtistEnrichment, MatchProposal, MusicianEnrichment, ReleaseEnrichment, shown_names
 from sleeve_shelf.fetching.covers import image_paths, missing_images, picture_records, stored_names
 from sleeve_shelf.fetching.enrichment import releases_to_fetch
 from sleeve_shelf.ingestion.discogs_api import SECONDS_BETWEEN_IMAGES, SECONDS_BETWEEN_REQUESTS
@@ -21,7 +21,7 @@ def fetch_overview(store: JsonStore, musicians: frozenset[int] | set[int] = froz
     """
     albums = store.load(Album)
     artist_list = store.load(Artist)
-    artists = {artist.id: artist.name for artist in artist_list}
+    artists = shown_names(artist_list)
     linked = {album.release_id for album in albums if album.release_id is not None}
     # A release fetched before tracklists were kept is asked for again, for its tracklist.
     new_ids, tracklist_ids = releases_to_fetch(

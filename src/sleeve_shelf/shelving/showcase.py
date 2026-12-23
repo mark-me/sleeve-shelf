@@ -8,7 +8,7 @@ way round.
 
 from dataclasses import dataclass, field
 
-from sleeve_shelf.domain import AliasGroup, Artist, Placement, Shelf, sort_name
+from sleeve_shelf.domain import AliasGroup, Artist, Placement, Shelf, sort_name, shown_names
 from sleeve_shelf.persistence import AlbumRow, BrowseQueries, JsonStore
 from sleeve_shelf.library.versions import keep_restore_point
 
@@ -57,11 +57,13 @@ def _unit_of(store: JsonStore) -> tuple[dict[int, object], dict[object, str]]:
     labels = {group.id: group.label for group in store.load(AliasGroup)}
     unit_of: dict[int, object] = {}
     names: dict[object, str] = {}
-    for artist in store.load(Artist):
+    artists = store.load(Artist)
+    shown = shown_names(artists)
+    for artist in artists:
         in_family = artist.alias_group_id in labels
         unit = ("family", artist.alias_group_id) if in_family else ("artist", artist.id)
         unit_of[artist.id] = unit
-        names[unit] = labels[artist.alias_group_id] if in_family else artist.name
+        names[unit] = labels[artist.alias_group_id] if in_family else shown[artist.id]
     return unit_of, names
 
 

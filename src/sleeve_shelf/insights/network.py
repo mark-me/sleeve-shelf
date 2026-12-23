@@ -10,6 +10,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, replace
 
 from sleeve_shelf.domain import (
+    shown_names,
     Album,
     Artist,
     ArtistClusterAssignment,
@@ -420,8 +421,9 @@ def build(
 
     counts = Counter(album.artist_id for album in albums)
     cluster_of = {a.artist_id: a.cluster_id for a in assignments}
+    shown = shown_names(artists)
     points = tuple(
-        Point(artist.id, artist.name, counts[artist.id], cluster_of.get(artist.id))
+        Point(artist.id, shown[artist.id], counts[artist.id], cluster_of.get(artist.id))
         for artist in sorted(artists, key=lambda a: a.id)
     )
     return Network(points + musicians, found.links(title_of), tuple((c.id, c.name) for c in in_order(clusters)))

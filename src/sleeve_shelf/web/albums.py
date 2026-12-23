@@ -19,6 +19,7 @@ from sleeve_shelf.domain import (
     Album,
     Artist,
     find_by_id,
+    shown_names,
 )
 from sleeve_shelf.ingestion.deezer import DeezerClient
 from sleeve_shelf.ingestion.discogs_api import DiscogsClient
@@ -272,7 +273,7 @@ def carry_out_making_room(album_id: int):
 def widths():
     """The Album widths screen: what is to measure, and what was measured."""
     store = get_store()
-    artists = {artist.id: artist.name for artist in store.load(Artist)}
+    artists = shown_names(store.load(Artist))
     rows = sorted(
         (
             {"album": album, "artist": artists.get(album.artist_id, "")}

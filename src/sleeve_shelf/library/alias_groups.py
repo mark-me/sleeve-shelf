@@ -10,6 +10,7 @@ from sleeve_shelf.domain import (
     ArtistEnrichment,
     FamilyDismissal,
     UnrelatedArtists,
+    shown_names,
 )
 from sleeve_shelf.persistence import JsonStore
 from sleeve_shelf.sorting.connections import ClusterHint, clusters_by_connection
@@ -129,8 +130,7 @@ def accept_suggestion(
                 artist.alias_group_id = suggestion.group_id
         store.save(Artist, artists)
         return
-    anchor = next(artist for artist in store.load(Artist) if artist.id == anchor_id)
-    create_family(store, anchor.name, [anchor_id, *chosen])
+    create_family(store, shown_names(store.load(Artist))[anchor_id], [anchor_id, *chosen])
 
 
 def dismiss_suggestion(store: JsonStore, anchor_id: int, source: str | None = None) -> None:
@@ -169,7 +169,7 @@ def join(store: JsonStore, artist_id: int, with_id: int) -> None:
     if artist is None or other is None or artist_id == with_id:
         return
     if other.alias_group_id is None:
-        create_family(store, other.name, [with_id, artist_id])
+        create_family(store, shown_names(artists)[with_id], [with_id, artist_id])
         return
     artist.alias_group_id = other.alias_group_id
     store.save(Artist, artists)
@@ -231,6 +231,7 @@ def families_overview(store: JsonStore) -> dict:
     """
     artists = store.load(Artist)
     by_id = {artist.id: artist for artist in artists}
+    names = shown_names(artists)
     album_counts = albums_per_artist(store)
     cluster_names = {cluster.id: cluster.name for cluster in store.load(Cluster)}
     cluster_of = {
@@ -248,7 +249,7 @@ def families_overview(store: JsonStore) -> dict:
         family = by_id[artist_id].alias_group_id
         return {
             "id": artist_id,
-            "name": by_id[artist_id].name,
+            "name": names[artist_id],
             "albums": album_counts[artist_id],
             "cluster": cluster_of.get(artist_id),
             # A member already in a family is suggested to move out of it.
@@ -258,7 +259,7 @@ def families_overview(store: JsonStore) -> dict:
             "others": [
                 {
                     "id": other_id,
-                    "name": labels.get(by_id[other_id].alias_group_id) or by_id[other_id].name,
+                    "name": labels.get(by_id[other_id].alias_group_id) or names[other_id],
                     "albums": family_albums.get(by_id[other_id].alias_group_id, album_counts[other_id]),
                 }
                 for other_id in others
@@ -292,5 +293,5 @@ def families_overview(store: JsonStore) -> dict:
     return {
         "suggestions": suggestions,
         "families": families,
-        "free_artists": sorted((a.name for a in artists if a.alias_group_id is None), key=str.casefold),
+        "free_artists": sorted((names[a.id] for a in artists if a.alias_group_id is None), key=str.casefold),
     }

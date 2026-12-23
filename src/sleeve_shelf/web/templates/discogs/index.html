@@ -155,7 +155,7 @@
     <div class="ss-row">
       <div class="ss-row-text">
         <span class="ss-row-artist">{{ entry.album_artist }} — <a href="{{ url_for('albums.detail', album_id=entry.proposal.album_id) }}">{{ entry.album_title }}</a></span>
-        <span class="ss-row-title">{{ _('Discogs: %(artist)s — %(title)s', artist=entry.proposal.artist, title=entry.proposal.title) }} &middot; {{ _('%(score)d%% alike', score=(entry.proposal.score * 100) | round | int) }}</span>
+        <span class="ss-row-title">{{ _('Discogs: %(artist)s — %(title)s', artist=entry.proposal.artist | artist_name, title=entry.proposal.title) }} &middot; {{ _('%(score)d%% alike', score=(entry.proposal.score * 100) | round | int) }}</span>
       </div>
       <div class="d-flex gap-2 flex-shrink-0">
         <form method="post" action="{{ url_for('discogs.accept_match', album_id=entry.proposal.album_id) }}">

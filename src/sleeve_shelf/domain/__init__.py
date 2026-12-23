@@ -34,7 +34,7 @@ from sleeve_shelf.domain.enrichment import (
     credits_by_release,
 )
 from sleeve_shelf.domain.lookup import find_by_id
-from sleeve_shelf.domain.names import plain_name, sort_name
+from sleeve_shelf.domain.names import find_by_name, plain_name, shown_names, sort_name
 from sleeve_shelf.domain.placement import (
     Placement,
     PlacementSource,
@@ -98,7 +98,9 @@ __all__ = [
     "OWN_COVER",
     "in_order",
     "move",
+    "find_by_name",
     "plain_name",
+    "shown_names",
     "sort_name",
     "settle_order",
 ]

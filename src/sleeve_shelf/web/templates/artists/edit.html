@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ artist.name }}{% endblock %}
+{% block title %}{{ artist.name | artist_name }}{% endblock %}
 
 {% from "_cluster.html" import cluster_label %}
 {% from "_cover.html" import cover, zoomable, zoom_dialog %}
@@ -12,7 +12,7 @@
     {{ zoomable(picture.thumb_url, picture.image_url, _('Show the picture larger')) }}
     {% endif %}
     <div>
-      <h1>{{ artist.name }}</h1>
+      <h1>{{ artist.name | artist_name }}</h1>
       <p class="ss-muted mt-1 mb-0">
         {% if cluster_name %}{{ cluster_label(assignment.cluster_id, cluster_name) }} &middot; {% endif %}{{ _('Era band: %(band)s', band=band) }}
         {% if family %} &middot; {{ _('Family:') }} {% if is_owner %}<a href="{{ url_for('families.index') }}#family-{{ family.id }}">{{ family.label }}</a>{% else %}{{ family.label }}{% endif %}{% endif %}
@@ -185,5 +185,5 @@
   </div>
   {% endif %}
 </div>
-{% if picture %}{{ zoom_dialog(picture.thumb_url, picture.image_url, _('Picture of %(name)s', name=artist.name)) }}{% endif %}
+{% if picture %}{{ zoom_dialog(picture.thumb_url, picture.image_url, _('Picture of %(name)s', name=artist.name | artist_name)) }}{% endif %}
 {% endblock %}
