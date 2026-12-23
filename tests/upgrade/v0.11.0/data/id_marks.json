@@ -1,0 +1,11 @@
+[
+	{"name":"albums.json","last_id":13},
+	{"name":"alias_groups.json","last_id":1},
+	{"name":"artists.json","last_id":6},
+	{"name":"cabinets.json","last_id":3},
+	{"name":"clusters.json","last_id":3},
+	{"name":"era_bands.json","last_id":6},
+	{"name":"location_rules.json","last_id":1},
+	{"name":"shelves.json","last_id":5},
+	{"name":"styles.json","last_id":0}
+]

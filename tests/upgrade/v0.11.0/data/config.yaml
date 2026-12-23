@@ -1,0 +1,29 @@
+discogs_token: null
+base_width_cm: 0.6
+surcharge_180_gram_cm: 0.1
+surcharge_gatefold_cm: 0.25
+count_bonus_discs_as_vinyl: false
+showcase_fill_percent: 70
+shelf_room_percent: 0
+table_records: 3
+sideman_bands: 4
+labels_left_out:
+- BMG
+- Craft Recordings
+- DOL
+- Jazz Images
+- Legacy
+- Light In The Attic
+- Music On Vinyl
+- Not Now Music
+- Original Jazz Classics
+- Sam Records
+- Sony Music
+- UMC
+- UMe
+- Universal Music Group
+- Universal Music Group International
+- Vinyl Passion
+- WaxTime
+- WaxTime In Color
+owner_password_hash: scrypt:32768:8:1$jRPIiFwIqhtDb8nq$f2637b19fea3ff44667f3ed2c27f0f91424a1d12aeb7c583341089ca94ddd99f3b981bbe62e6d31e4c9209d8e8aa56254039493f66a0a0b53caaaf95e41c15e0

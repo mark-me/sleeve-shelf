@@ -10,7 +10,7 @@ What comes next, per release. Each line links to its design and its issue; ✅ m
 
 A release to rely on: updating keeps everything, the guides say what the app does, and no known issue is left other than those kept on purpose.
 
-- A test that opens the data of every release from v0.11.0 on with the current code · [Design](features/upgrade-test.md) · [#96](https://github.com/mark-me/sleeve-shelf/issues/96)
+- ✅ A test that opens the data of every release from v0.11.0 on with the current code · [Design](features/upgrade-test.md) · [#96](https://github.com/mark-me/sleeve-shelf/issues/96)
 - The user guide checked against the app · [Design](features/guides-checked.md) · [#97](https://github.com/mark-me/sleeve-shelf/issues/97)
 
 ## Ruled out

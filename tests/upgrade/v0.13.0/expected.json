@@ -1,0 +1,419 @@
+{
+  "albums": {
+    "Ada Vale - Blue Lantern": {
+      "year": 1957,
+      "width": 0.6,
+      "measured": null,
+      "release": 900001,
+      "discs": 1,
+      "new": false,
+      "own_cover": null
+    },
+    "Ada Vale - Late Tram": {
+      "year": 1955,
+      "width": 0.6,
+      "measured": null,
+      "release": null,
+      "discs": 1,
+      "new": false,
+      "own_cover": "a2c7e89999e1de17e98699aa3ccfcd897edbb2af9f7d6f3d837cb9e244606bf4"
+    },
+    "Ada Vale Trio - Three Corners": {
+      "year": 1959,
+      "width": 0.85,
+      "measured": null,
+      "release": null,
+      "discs": 1,
+      "new": false,
+      "own_cover": null
+    },
+    "Björn Ek - Größe & Café": {
+      "year": 1964,
+      "width": 0.7,
+      "measured": null,
+      "release": null,
+      "discs": 1,
+      "new": false,
+      "own_cover": null
+    },
+    "The Paper Kites Club - Second Post": {
+      "year": 1974,
+      "width": 1.2,
+      "measured": null,
+      "release": null,
+      "discs": 2,
+      "new": false,
+      "own_cover": null
+    },
+    "The Paper Kites Club - First Post": {
+      "year": 1972,
+      "width": 0.6,
+      "measured": null,
+      "release": null,
+      "discs": 1,
+      "new": false,
+      "own_cover": null
+    },
+    "Marble Arcade - Glass Stairs": {
+      "year": 1967,
+      "width": 0.6,
+      "measured": null,
+      "release": null,
+      "discs": 1,
+      "new": false,
+      "own_cover": null
+    },
+    "Björn Ek - North Window": {
+      "year": 1962,
+      "width": 0.6,
+      "measured": null,
+      "release": null,
+      "discs": 1,
+      "new": false,
+      "own_cover": null
+    },
+    "The Paper Kites Club - The Whole Box": {
+      "year": 1999,
+      "width": 3.4,
+      "measured": 3.4,
+      "release": null,
+      "discs": 5,
+      "new": false,
+      "own_cover": null
+    },
+    "Dora Finch - Warm Side": {
+      "year": 1975,
+      "width": 0.6,
+      "measured": null,
+      "release": null,
+      "discs": 1,
+      "new": false,
+      "own_cover": null
+    },
+    "Marble Arcade - Marble Arcade": {
+      "year": 1966,
+      "width": 0.6,
+      "measured": null,
+      "release": null,
+      "discs": 1,
+      "new": false,
+      "own_cover": null
+    },
+    "Dora Finch - Cold Side": {
+      "year": null,
+      "width": null,
+      "measured": null,
+      "release": null,
+      "discs": null,
+      "new": false,
+      "own_cover": null
+    },
+    "Björn Ek - Evening Ferry": {
+      "year": null,
+      "width": 0.6,
+      "measured": null,
+      "release": 900003,
+      "discs": 1,
+      "new": true,
+      "own_cover": null
+    }
+  },
+  "artists": {
+    "Ada Vale": {
+      "start_year": 1954,
+      "family": null,
+      "own_picture": "1f05b832e0944ed9bb368ed2febcfe9d04d61723bd78bb1cfd6c5ee7eab23746"
+    },
+    "Ada Vale Trio": {
+      "start_year": 1956,
+      "family": null,
+      "own_picture": null
+    },
+    "Björn Ek": {
+      "start_year": 1961,
+      "family": null,
+      "own_picture": null
+    },
+    "The Paper Kites Club": {
+      "start_year": 1971,
+      "family": "Arcade and Kites",
+      "own_picture": null
+    },
+    "Marble Arcade": {
+      "start_year": 1966,
+      "family": "Arcade and Kites",
+      "own_picture": null
+    },
+    "Dora Finch": {
+      "start_year": 1973,
+      "family": null,
+      "own_picture": null
+    }
+  },
+  "clusters": [
+    "Jazz",
+    "Rock",
+    "Soul"
+  ],
+  "artist_clusters": {
+    "Ada Vale": [
+      "Jazz",
+      true
+    ],
+    "Ada Vale Trio": [
+      "Jazz",
+      true
+    ],
+    "Björn Ek": [
+      "Jazz",
+      true
+    ],
+    "The Paper Kites Club": [
+      "Rock",
+      true
+    ],
+    "Marble Arcade": [
+      "Rock",
+      true
+    ],
+    "Dora Finch": [
+      "Soul",
+      true
+    ]
+  },
+  "era_bands": [
+    [
+      "Ada Vale",
+      "before 1960"
+    ],
+    [
+      "Ada Vale Trio",
+      "before 1960"
+    ],
+    [
+      "Björn Ek",
+      "1960s"
+    ],
+    [
+      "Dora Finch",
+      "1970s"
+    ],
+    [
+      "Marble Arcade",
+      "1960s"
+    ],
+    [
+      "The Paper Kites Club",
+      "1960s"
+    ]
+  ],
+  "turned_down_families": [
+    "Ada Vale"
+  ],
+  "rules": [
+    [
+      "artist",
+      "Björn Ek",
+      "Kast",
+      "Near the window"
+    ]
+  ],
+  "cabinets": [
+    [
+      "Kast",
+      null,
+      false
+    ],
+    [
+      "Koffer",
+      "Attic",
+      true
+    ],
+    [
+      "Toplader",
+      null,
+      false
+    ]
+  ],
+  "shelves": [
+    [
+      "Kast",
+      "a",
+      4.2,
+      true,
+      null,
+      false
+    ],
+    [
+      "Kast",
+      "b",
+      3.0,
+      false,
+      null,
+      false
+    ],
+    [
+      "Kast",
+      "c",
+      4.0,
+      false,
+      null,
+      false
+    ],
+    [
+      "Koffer",
+      "x",
+      5.0,
+      false,
+      null,
+      false
+    ],
+    [
+      "Toplader",
+      "front",
+      4.0,
+      false,
+      "top_loader",
+      true
+    ]
+  ],
+  "layout": {
+    "Kast > a": [
+      "Ada Vale - Blue Lantern",
+      "Ada Vale - Late Tram",
+      "Ada Vale Trio - Three Corners",
+      "Björn Ek - Größe & Café"
+    ],
+    "Kast > b": [
+      "The Paper Kites Club - Second Post",
+      "The Paper Kites Club - First Post",
+      "Marble Arcade - Glass Stairs"
+    ],
+    "Kast > c": [
+      "Björn Ek - North Window",
+      "The Paper Kites Club - The Whole Box"
+    ],
+    "Koffer > x": [
+      "Dora Finch - Warm Side"
+    ],
+    "Toplader > front": [
+      "Marble Arcade - Marble Arcade"
+    ]
+  },
+  "proposal": {
+    "Kast > a": [
+      "Ada Vale - Blue Lantern",
+      "Ada Vale - Late Tram",
+      "Ada Vale Trio - Three Corners",
+      "Björn Ek - Größe & Café",
+      "Björn Ek - North Window",
+      "Björn Ek - Evening Ferry"
+    ],
+    "Kast > b": [
+      "The Paper Kites Club - Second Post",
+      "The Paper Kites Club - First Post",
+      "Marble Arcade - Glass Stairs"
+    ],
+    "Kast > c": [
+      "The Paper Kites Club - The Whole Box",
+      "Dora Finch - Cold Side"
+    ],
+    "Koffer > x": [
+      "Dora Finch - Warm Side"
+    ],
+    "Toplader > front": [
+      "Marble Arcade - Marble Arcade"
+    ]
+  },
+  "versions": {
+    "20261223-114549--loaded": {
+      "Kast > a": [
+        "Ada Vale - Blue Lantern",
+        "Ada Vale - Late Tram",
+        "Ada Vale Trio - Three Corners",
+        "Björn Ek - Größe & Café"
+      ],
+      "Kast > b": [
+        "The Paper Kites Club - Second Post",
+        "The Paper Kites Club - First Post",
+        "Marble Arcade - Glass Stairs"
+      ],
+      "Kast > c": [
+        "Björn Ek - North Window",
+        "The Paper Kites Club - The Whole Box"
+      ],
+      "Koffer > x": [
+        "Dora Finch - Warm Side"
+      ],
+      "Toplader > front": [
+        "Marble Arcade - Marble Arcade"
+      ]
+    },
+    "20261223-114549--as-loaded": {
+      "Kast > a": [
+        "Ada Vale - Blue Lantern",
+        "Ada Vale - Late Tram",
+        "Ada Vale Trio - Three Corners",
+        "Björn Ek - Größe & Café"
+      ],
+      "Kast > b": [
+        "The Paper Kites Club - Second Post",
+        "The Paper Kites Club - First Post",
+        "Marble Arcade - Glass Stairs"
+      ],
+      "Kast > c": [
+        "Björn Ek - North Window",
+        "The Paper Kites Club - The Whole Box"
+      ],
+      "Koffer > x": [
+        "Dora Finch - Warm Side"
+      ],
+      "Toplader > front": [
+        "Marble Arcade - Marble Arcade"
+      ]
+    }
+  },
+  "reorganisation": [
+    {
+      "table": 3,
+      "to_move": 3,
+      "moved": 0,
+      "on_table": [
+        "Björn Ek - Evening Ferry"
+      ],
+      "target": {
+        "Kast > a": [
+          "Ada Vale - Blue Lantern",
+          "Ada Vale - Late Tram",
+          "Ada Vale Trio - Three Corners",
+          "Björn Ek - Größe & Café",
+          "Björn Ek - North Window",
+          "Björn Ek - Evening Ferry"
+        ],
+        "Kast > b": [
+          "The Paper Kites Club - Second Post",
+          "The Paper Kites Club - First Post",
+          "Marble Arcade - Glass Stairs"
+        ],
+        "Kast > c": [
+          "The Paper Kites Club - The Whole Box",
+          "Dora Finch - Cold Side"
+        ]
+      }
+    }
+  ],
+  "matches_to_confirm": [
+    [
+      "Marble Arcade - Glass Stairs",
+      900002
+    ]
+  ],
+  "settings": {
+    "base_width_cm": 0.6,
+    "surcharge_180_gram_cm": 0.1,
+    "surcharge_gatefold_cm": 0.25,
+    "showcase_fill_percent": 70,
+    "shelf_room_percent": 0,
+    "table_records": 3
+  }
+}

@@ -1,0 +1,7 @@
+[
+	{"id":1,"cabinet_id":1,"name":"a","width_cm":4.2,"type":null,"layer":null,"reachability_score":1,"is_showcase":false,"position":null,"width_measured":true},
+	{"id":2,"cabinet_id":1,"name":"b","width_cm":3.0,"type":null,"layer":null,"reachability_score":2,"is_showcase":false,"position":null,"width_measured":false},
+	{"id":3,"cabinet_id":1,"name":"c","width_cm":4.0,"type":null,"layer":null,"reachability_score":3,"is_showcase":false,"position":null,"width_measured":false},
+	{"id":4,"cabinet_id":2,"name":"x","width_cm":5.0,"type":null,"layer":null,"reachability_score":4,"is_showcase":false,"position":null,"width_measured":false},
+	{"id":5,"cabinet_id":3,"name":"front","width_cm":4.0,"type":"top_loader","layer":null,"reachability_score":null,"is_showcase":true,"position":null,"width_measured":false}
+]

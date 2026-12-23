@@ -1,0 +1,8 @@
+[
+	{"id":1,"artist_id":1,"label":"before 1960","position":0,"source":"algorithm"},
+	{"id":2,"artist_id":2,"label":"before 1960","position":0,"source":"algorithm"},
+	{"id":3,"artist_id":3,"label":"1960s","position":0,"source":"algorithm"},
+	{"id":4,"artist_id":4,"label":"1960s","position":0,"source":"algorithm"},
+	{"id":5,"artist_id":5,"label":"1960s","position":0,"source":"algorithm"},
+	{"id":6,"artist_id":6,"label":"1970s","position":0,"source":"algorithm"}
+]

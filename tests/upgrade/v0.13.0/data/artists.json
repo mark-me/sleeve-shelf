@@ -1,0 +1,8 @@
+[
+	{"id":1,"name":"Ada Vale","alias_group_id":null,"start_year":1954,"discogs_artist_id":null,"picture_file":"1-c5db2bbd6e.png"},
+	{"id":2,"name":"Ada Vale Trio","alias_group_id":null,"start_year":1956,"discogs_artist_id":null,"picture_file":null},
+	{"id":3,"name":"Björn Ek","alias_group_id":null,"start_year":1961,"discogs_artist_id":null,"picture_file":null},
+	{"id":4,"name":"The Paper Kites Club","alias_group_id":1,"start_year":1971,"discogs_artist_id":null,"picture_file":null},
+	{"id":5,"name":"Marble Arcade","alias_group_id":1,"start_year":1966,"discogs_artist_id":null,"picture_file":null},
+	{"id":6,"name":"Dora Finch","alias_group_id":null,"start_year":1973,"discogs_artist_id":null,"picture_file":null}
+]
