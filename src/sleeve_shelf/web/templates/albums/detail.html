@@ -113,6 +113,23 @@
     </div>
   </form>
 
+  <h2 class="mt-5">{{ _('Original year') }}</h2>
+  <form class="ss-card mt-3" method="post" action="{{ url_for('albums.set_year', album_id=album.id) }}">
+    <div class="ss-card-body">
+      <label for="original_year" class="form-label fw-semibold">{{ _('Year the album first came out') }}</label>
+      <div class="d-flex flex-wrap gap-2">
+        <input id="original_year" class="form-control" style="width: 120px;" name="original_year" inputmode="numeric" maxlength="4"
+               value="{{ album.original_release_year or '' }}">
+        <button class="ss-button" type="submit">{{ _('Save') }}</button>
+      </div>
+      <div class="form-text">
+        {% if discogs_year %}{{ _('From Discogs: %(year)s.', year=discogs_year) }}{% endif %}
+        {% if album.original_year_confirmed %}{{ _('Confirmed by hand: a sync leaves it alone.') }}{% else %}{{ _('Saving a year confirms it: a sync then leaves it alone.') }}{% endif %}
+        {{ _('Leave empty to use the year from Discogs.') }}
+      </div>
+    </div>
+  </form>
+
   <h2 class="mt-5" id="cover">{{ _('Cover') }}</h2>
   <div class="ss-card mt-3">
     <div class="ss-card-body">

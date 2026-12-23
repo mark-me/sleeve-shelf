@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 12:24+0100\n"
+"POT-Creation-Date: 2026-12-23 12:35+0100\n"
 "PO-Revision-Date: 2026-10-18 19:20+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -17,6 +17,10 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
+
+#: src/sleeve_shelf/web/albums.py
+msgid "The original year has to be a year, like 1969."
+msgstr "Het oorspronkelijke jaar moet een jaartal zijn, zoals 1969."
 
 #: src/sleeve_shelf/web/albums.py src/sleeve_shelf/web/artists.py
 msgid "Choose an image to upload."
@@ -804,6 +808,31 @@ msgid "Leave empty to use the estimate."
 msgstr "Laat leeg om de schatting te gebruiken."
 
 #: src/sleeve_shelf/web/templates/albums/detail.html
+msgid "Original year"
+msgstr "Oorspronkelijk jaar"
+
+#: src/sleeve_shelf/web/templates/albums/detail.html
+msgid "Year the album first came out"
+msgstr "Jaar waarin het album voor het eerst uitkwam"
+
+#: src/sleeve_shelf/web/templates/albums/detail.html
+#, python-format
+msgid "From Discogs: %(year)s."
+msgstr "Van Discogs: %(year)s."
+
+#: src/sleeve_shelf/web/templates/albums/detail.html
+msgid "Confirmed by hand: a sync leaves it alone."
+msgstr "Met de hand bevestigd: een sync laat het met rust."
+
+#: src/sleeve_shelf/web/templates/albums/detail.html
+msgid "Saving a year confirms it: a sync then leaves it alone."
+msgstr "Een jaar dat je opslaat is bevestigd: een sync laat het dan met rust."
+
+#: src/sleeve_shelf/web/templates/albums/detail.html
+msgid "Leave empty to use the year from Discogs."
+msgstr "Laat leeg om het jaar van Discogs te gebruiken."
+
+#: src/sleeve_shelf/web/templates/albums/detail.html
 msgid "Cover"
 msgstr "Hoes"
 
@@ -851,10 +880,6 @@ msgstr "Een single of EP: die blijft buiten de indeling en krijgt geen plek in e
 #: src/sleeve_shelf/web/templates/albums/detail.html
 msgid "Sorted under"
 msgstr "Gesorteerd onder"
-
-#: src/sleeve_shelf/web/templates/albums/detail.html
-msgid "Original year"
-msgstr "Oorspronkelijk jaar"
 
 #: src/sleeve_shelf/web/templates/albums/detail.html
 msgid "confirmed by hand"

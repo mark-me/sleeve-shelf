@@ -33,7 +33,7 @@ from sleeve_shelf.domain import (
 from sleeve_shelf.persistence import BrowseQueries
 from sleeve_shelf.shelving.curation import artist_details, artist_rows
 from sleeve_shelf.shelving.shifts import cluster_shifts, keep_cluster
-from sleeve_shelf.web.context import get_store
+from sleeve_shelf.web.context import get_store, parse_year
 from sleeve_shelf.web.login import is_owner, redirect_within
 
 blueprint = Blueprint("artists", __name__, url_prefix="/artists")
@@ -121,8 +121,8 @@ def edit(artist_id: int):
     errors: list[str] = []
     if request.method == "POST":
         year_text = request.form.get("start_year", "").strip()
-        year = int(year_text) if year_text.isdigit() else None
-        if year_text and (year is None or not 1000 <= year <= 2100):
+        year = parse_year(year_text)
+        if year_text and year is None:
             errors.append(_("The start year has to be a year, like 1969."))
         new_cluster = request.form.get("new_cluster", "").strip()
         cluster_id = request.form.get("cluster_id", type=int)
