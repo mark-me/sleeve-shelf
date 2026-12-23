@@ -16,10 +16,10 @@ from flask import abort, g, request
 _APP_SOURCES = {
     "default-src": "'self'",
     "script-src": "'self' 'nonce-{nonce}'",
-    "style-src": "'self' https://fonts.googleapis.com",
+    "style-src": "'self'",
     # Bootstrap's own and the templates' style="…" attributes; they cannot run anything.
     "style-src-attr": "'unsafe-inline'",
-    "font-src": "'self' https://fonts.gstatic.com",
+    "font-src": "'self'",
     # Covers and pictures from Discogs and Deezer; Bootstrap draws some icons as data: images.
     "img-src": "'self' data: https://i.discogs.com https://*.discogs.com https://*.dzcdn.net",
     # Deezer's 30-second previews.

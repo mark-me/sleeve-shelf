@@ -17,6 +17,10 @@ What changed for the user, per release, the newest first. What is on the main br
 - **Colours**: the app has the colours of its banner. The menu is orange in the light theme and black with an orange edge in the dark one; links and counts are red. Links and small text are easier to read in the light theme
 - **Clusters**: a cluster has its colour from Connections and Layout in Browse too, and wherever its name stands on the pages of artists, albums and clusters. Its name in the overview on Layout is black on a light colour
 
+### 🐛 Fixed
+
+- **Letters**: the app carries its own letters instead of loading them from Google. It looks the same without an internet connection, and the browser no longer contacts Google
+
 ## 📦 v0.12.0 {#v0120}
 
 <span class="md-tag">Release</span>

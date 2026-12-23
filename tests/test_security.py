@@ -1,6 +1,7 @@
 """Tests for what the browser is told to allow, and for refusing changes from other sites."""
 
 import re
+from pathlib import Path
 
 import pytest
 
@@ -31,6 +32,22 @@ def test_every_page_says_what_it_may_load_and_that_it_may_not_be_framed(client):
     assert response.headers["X-Content-Type-Options"] == "nosniff"
     assert response.headers["X-Frame-Options"] == "DENY"
     assert response.headers["Referrer-Policy"] == "same-origin"
+
+
+def test_the_app_carries_its_own_styles_and_letters(client):
+    response = client.get("/setup/")
+    policy = _directives(response)
+    assert policy["style-src"] == ["'self'"] and policy["font-src"] == ["'self'"]
+    # Nor does any page ask for a stylesheet or script from elsewhere.
+    for template in Path(client.application.root_path, "templates").rglob("*.html"):
+        assert not re.search(r"<(?:link|script)[^>]*(?:href|src)=\"(?:https?:)?//", template.read_text()), template
+
+    sheet = client.get("/static/vendor/fonts/fonts.css")
+    assert "vendor/fonts/fonts.css" in response.text and sheet.status_code == 200
+    files = re.findall(r'url\("([^"]+)"\)', sheet.text)
+    assert files
+    for name in files:
+        assert client.get(f"/static/vendor/fonts/{name}").data[:4] == b"wOF2", name
 
 
 def test_an_inline_script_carries_this_request_s_nonce_and_no_handler_is_inline(client):
