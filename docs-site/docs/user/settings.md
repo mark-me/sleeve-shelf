@@ -45,7 +45,7 @@ After a few wrong passwords each next try has to wait a little longer, so nobody
 
 ## 🌗 Light or dark
 
-The app follows your device's light or dark setting. Settings has a switch to choose for this device only; it is remembered in the browser, not in your data. The version of the app is shown below it.
+The app follows your device's light or dark setting. Settings has a switch to choose for this device only; it is remembered in the browser, not in your data. The help follows it too, unless the app has no help of its own and opens this guide on the internet. The version of the app is shown below it.
 
 ## 🗣️ Language
 

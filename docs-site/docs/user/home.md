@@ -6,7 +6,8 @@ icon: lucide/house
 
 ## 🏠 Home
 
-![Home: a search field, an album from the shelf today, and what came out fifty years ago](../images/screens/home.png)
+![Home: a search field, an album from the shelf today, and what came out fifty years ago](../images/screens/home.png#only-light)
+![Home: a search field, an album from the shelf today, and what came out fifty years ago](../images/screens/home-dark.png#only-dark)
 
 The app opens on **Home**: a search field for an artist, album or song, and something to play. Typing shows the results in its place; emptying the field brings Home back.
 

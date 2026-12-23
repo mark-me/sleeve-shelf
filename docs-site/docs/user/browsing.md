@@ -6,7 +6,8 @@ icon: lucide/search
 
 ## 🔎 Browse and search
 
-![A shelf in Browse / Search, as a grid of covers](../images/screens/browse.png)
+![A shelf in Browse / Search, as a grid of covers](../images/screens/browse.png#only-light)
+![A shelf in Browse / Search, as a grid of covers](../images/screens/browse-dark.png#only-dark)
 
 **Browse** shows one shelf at a time, in the order the albums actually stand — crate digging on a screen. Step through the shelves with *Previous shelf* and *Next shelf*, or jump to one with the list of shelves. The albums are grouped by cluster and era band, so you see where one section ends and the next begins. Each cluster has its own colour, the same as in Layout and Connections.
 

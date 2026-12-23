@@ -103,9 +103,20 @@ def test_every_picture_the_guide_shows_is_there():
         f"{page.relative_to(docs)}: {target}"
         for page in docs.rglob("*.md")
         for target in re.findall(r"!\[[^\]]*\]\(([^)\s]+)", page.read_text(encoding="utf-8"))
-        if not (page.parent / target).resolve().is_file()
+        if not (page.parent / target.partition("#")[0]).resolve().is_file()
     ]
     assert not missing, missing
+
+
+def test_every_screenshot_is_shown_in_the_theme_the_guide_is_read_in():
+    shown = 0
+    for page in DOCS.rglob("*.md"):
+        found = re.findall(r"!\[([^\]]*)\]\((\S*images/screens/\S+)\)(\{[^}]*\})?", page.read_text(encoding="utf-8"))
+        light = [picture for picture in found if picture[1].endswith(".png#only-light")]
+        dark = [(alt, path.replace(".png#only-light", "-dark.png#only-dark"), size) for alt, path, size in light]
+        assert sorted(found) == sorted(light + dark), page.name
+        shown += len(light)
+    assert shown
 
 
 def test_the_home_page_opens_with_the_banner_of_the_readme():

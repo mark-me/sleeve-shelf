@@ -1,0 +1,4 @@
+/* The help follows the theme of the app, so it has no switch of its own. */
+[data-md-component="palette"] {
+  display: none;
+}

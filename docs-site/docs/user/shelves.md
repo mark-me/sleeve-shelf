@@ -6,7 +6,8 @@ icon: lucide/library
 
 ## 🧱 Layout
 
-![Layout: the shelves of one room, as blocks to drag](../images/screens/layout.png)
+![Layout: the shelves of one room, as blocks to drag](../images/screens/layout.png#only-light)
+![Layout: the shelves of one room, as blocks to drag](../images/screens/layout-dark.png#only-dark)
 
 **Layout** shows all your cabinets with their shelves and what stands on them. Neighbouring albums of one artist form a **block**; the number on a block is how many albums it holds — click it to split the block into single albums. A bar on each shelf shows how full it is.
 
