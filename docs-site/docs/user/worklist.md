@@ -8,7 +8,8 @@ icon: lucide/list-todo
 
 ## 🚥 The Dashboard
 
-![The Dashboard: the collection at a glance, and the albums waiting for a place](../images/screens/dashboard.png)
+![The Dashboard: the collection at a glance, and the albums waiting for a place](../images/screens/dashboard.png#only-light)
+![The Dashboard: the collection at a glance, and the albums waiting for a place](../images/screens/dashboard-dark.png#only-dark)
 
 **Dashboard** (under Worklist) is where you see how your collection stands and what is left for you to do. From top to bottom:
 
@@ -21,7 +22,8 @@ icon: lucide/list-todo
 
 ## 📦 Albums without a place
 
-![Placing all at once: each album at its suggested spot](../images/screens/place-all.png)
+![Placing all at once: each album at its suggested spot](../images/screens/place-all.png#only-light)
+![Placing all at once: each album at its suggested spot](../images/screens/place-all-dark.png#only-dark)
 
 **Unplaced** (under Worklist) lists the LPs that stand on no shelf yet — new purchases, and albums a proposal had no room for. For each one whose artist has a cluster, or styles that point to one, the app suggests a spot in your shelves as they stand now: the shelf, the two albums it would go between, and whether it fits. *Put it there* places it; nothing else moves.
 

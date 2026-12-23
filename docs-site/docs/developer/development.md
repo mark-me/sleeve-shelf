@@ -29,7 +29,7 @@ uv run python -m sleeve_shelf set-cover <album id> <image>
 ```
 
 !!! note "Screenshots of the user guide"
-    The pictures in the user guide are taken from the running app by `docs-site/take_screenshots.py`, on a copy of a data directory, in English and in the light theme. Take them again after a screen changed:
+    The pictures in the user guide are taken from the running app by `docs-site/take_screenshots.py`, on a copy of a data directory, in English, each in the light and the dark theme. A page shows both, `name.png#only-light` and `name-dark.png#only-dark`, and the site shows the one of its theme. Take them again after a screen changed:
 
     ```sh
     uv run --with playwright python -m playwright install chromium   # once

@@ -8,7 +8,8 @@ Every album and every artist has a page of its own, with what it is, what your c
 
 ## 💿 An album's page
 
-![An album's page: where it stands, and what it is](../images/screens/album.png)
+![An album's page: where it stands, and what it is](../images/screens/album.png#only-light)
+![An album's page: where it stands, and what it is](../images/screens/album-dark.png#only-dark)
 
 Open an album by its title, wherever one is listed: a search result, a shelf, its artist's page, Layout, Connections, Statistics and the lists under Discogs and in a sorting proposal. The page has three tabs: **Album**, **Statistics** and — for you as owner — **Manage**.
 

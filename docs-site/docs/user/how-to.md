@@ -23,7 +23,8 @@ Without a camera: type the artist or title in the search field on Home. The plac
 
 ## 🪡 Measure my shelves
 
-![Measure shelves on a phone: a width for each shelf, in walking order](../images/screens/phone-measure.png){ width="300" }
+![Measure shelves on a phone: a width for each shelf, in walking order](../images/screens/phone-measure.png#only-light){ width="300" }
+![Measure shelves on a phone: a width for each shelf, in walking order](../images/screens/phone-measure-dark.png#only-dark){ width="300" }
 
 1. Stand at your cabinets with your phone and a tape measure, and open **Shelves → Cabinets → Measure shelves**.
 2. Type each shelf's **inside width** in cm and press Enter; the next shelf is ready. You can stop at any time.
@@ -33,7 +34,8 @@ Without a camera: type the artist or title in the search field on Home. The plac
 
 ## 🎻 Move an artist or a whole cluster
 
-![Move on a phone: what goes, and where to](../images/screens/phone-move.png){ width="300" }
+![Move on a phone: what goes, and where to](../images/screens/phone-move.png#only-light){ width="300" }
+![Move on a phone: what goes, and where to](../images/screens/phone-move-dark.png#only-dark){ width="300" }
 
 1. Press **Move…** on the page of an album, artist or cluster, or open **Shelves → Move** and search for it.
 2. Choose where to: where it belongs, the front or the end of a shelf, or right before or after an album.
@@ -43,8 +45,10 @@ Without a camera: type the artist or title in the search field on Home. The plac
 
 ## 🚧 Carry out a new layout
 
-![The proposal on a phone: look at it, adjust it, carry it out](../images/screens/phone-proposal.png){ width="300" }
-![Reorganise on a phone: one step, with the albums to take out](../images/screens/phone-reorganise.png){ width="300" }
+![The proposal on a phone: look at it, adjust it, carry it out](../images/screens/phone-proposal.png#only-light){ width="300" }
+![The proposal on a phone: look at it, adjust it, carry it out](../images/screens/phone-proposal-dark.png#only-dark){ width="300" }
+![Reorganise on a phone: one step, with the albums to take out](../images/screens/phone-reorganise.png#only-light){ width="300" }
+![Reorganise on a phone: one step, with the albums to take out](../images/screens/phone-reorganise-dark.png#only-dark){ width="300" }
 
 1. Open **Shelves → Proposal**, choose **Strict** or **Calm**, and press **Generate a proposal**. Nothing on your shelves changes.
 2. **Browse the proposal** and, if you like, adjust it or generate it again.

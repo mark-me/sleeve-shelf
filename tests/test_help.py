@@ -1,6 +1,7 @@
 """Tests for the help: the documentation site within the app, and its link from every screen."""
 
 import re
+import tomllib
 import unicodedata
 from pathlib import Path
 
@@ -39,6 +40,29 @@ def test_the_built_site_is_served_under_help(tmp_path, monkeypatch, site):
     assert client.get("/help/user/shelves").headers["Location"] == "/help/user/shelves/"
     assert client.get("/help/user/nothing/").status_code == 404
     assert client.get("/help/../pyproject.toml").status_code == 404
+
+
+def test_the_help_follows_the_theme_of_the_app(tmp_path, monkeypatch, site):
+    (site / "user" / "index.html").write_text("<head><title>Größe</title></head><body>guide</body>", encoding="utf-8")
+    client = _client(tmp_path, monkeypatch, site)
+
+    answer = client.get("/help/user/")
+
+    # In the head, so the theme is there before anything is shown.
+    head = answer.text.split("</head>")[0]
+    assert "Größe" in head and "/static/help-theme.js" in head and "/static/help-theme.css" in head
+    assert client.get("/help/user/", headers={"If-None-Match": answer.headers["ETag"]}).status_code == 304
+    assert client.get("/help/user/nothing.html").status_code == 404
+    assert client.get("/help/user/../../secret.html").status_code == 404
+
+
+def test_the_help_and_the_app_agree_on_where_the_theme_is_kept():
+    static = DOCS.parent.parent / "src" / "sleeve_shelf" / "web" / "static"
+    key = re.search(r'STORAGE_KEY = "([^"]+)"', (static / "theme.js").read_text(encoding="utf-8")).group(1)
+    assert f'APP_KEY = "{key}"' in (static / "help-theme.js").read_text(encoding="utf-8")
+    # The script names the site's themes by their place in the configuration.
+    config = tomllib.loads((DOCS.parent / "zensical.toml").read_text(encoding="utf-8"))
+    assert [option.get("scheme") for option in config["project"]["theme"]["palette"]] == [None, "default", "slate"]
 
 
 def test_without_a_built_site_the_help_comes_from_github_pages(tmp_path, monkeypatch):

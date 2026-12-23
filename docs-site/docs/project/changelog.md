@@ -8,6 +8,10 @@ What changed for the user, per release, the newest first. What is on the main br
 
 ## 🚧 Unreleased
 
+### ✨ Added
+
+- **The user guide in the dark**: its screenshots show the app in the theme you read the guide in, and the help opened from the app has the theme of the app
+
 ### 🩹 Fixed
 
 - **The user guide says what the app does**, checked page by page. Put right, among others: a location rule does not keep other albums out of its cabinet, what **Different** does with a match, and when a version is saved. New in it: merging clusters

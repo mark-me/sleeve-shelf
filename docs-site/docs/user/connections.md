@@ -8,7 +8,8 @@ How the artists in your collection hang together. Visitors can look at the conne
 
 ## 🕸️ Connections
 
-![The connections of one artist, with its picture in the middle](../images/screens/connections.png)
+![The connections of one artist, with its picture in the middle](../images/screens/connections.png#only-light)
+![The connections of one artist, with its picture in the middle](../images/screens/connections-dark.png#only-dark)
 
 **Connections** shows how the artists in your collection are tied together, as a network you can move around in. Every point is an artist: bigger with more albums, coloured by its cluster (grey means no cluster yet). Every line is a tie.
 
