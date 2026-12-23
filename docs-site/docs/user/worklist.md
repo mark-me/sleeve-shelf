@@ -33,3 +33,9 @@ New purchases carry a **New** label and come first. The Dashboard shows the firs
 
 !!! info "Singles and EPs"
     Only LPs are sorted. 7", 10" and 12" singles and EPs are imported and listed, but never given a spot — unless they already stand on a shelf.
+
+### Making room on a full shelf
+
+When the shelf of the suggested spot is full, **Make room…** shows how to fit the album in without a new layout: which few albums go to the shelf next to it, step by step, and how full each shelf gets. Only albums at the start or the end of a shelf move, so the order of your albums stays the same. Nothing moves until you press **Make room and put it there**, and a version from before is kept.
+
+You find it with the spot, on the album's page under **Manage**. In the lists it stands only with a shelf you measured, as an estimated width says little. When no shelf nearby has room, or more albums would have to move than fit on your table, the app points you to a [proposal](proposal.md) instead.

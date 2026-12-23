@@ -77,7 +77,7 @@ SECTIONS = (
             Tab(
                 "browse.unplaced",
                 _("Unplaced"),
-                ("browse.unplaced", "browse.place_all"),
+                ("browse.unplaced", "browse.place_all", "albums.make_room"),
                 "unplaced",
                 "user/worklist/#albums-without-a-place",
             ),
@@ -163,6 +163,7 @@ def section_count(section: Section, counts: dict[str, int]) -> int:
 # Pages that share a tab with others but have their own part of the user guide.
 PAGE_HELP = {
     "artists.edit": "user/albums-and-artists/#an-artists-page",
+    "albums.make_room": "user/worklist/#making-room-on-a-full-shelf",
     "albums.widths": "user/widths/#album-widths",
     "storage.measure": "user/widths/#measure-your-shelves",
     "setup.welcome": "user/getting-started/#first-start",

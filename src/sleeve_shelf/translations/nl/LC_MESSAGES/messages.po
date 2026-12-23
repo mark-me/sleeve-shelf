@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 11:01+0100\n"
+"POT-Creation-Date: 2026-12-23 11:13+0100\n"
 "PO-Revision-Date: 2026-10-18 19:20+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -536,6 +536,10 @@ msgstr "Cluster voorgesteld op grond van de stijlen."
 msgid "Other spots"
 msgstr "Andere plekken"
 
+#: src/sleeve_shelf/web/templates/_spot.html
+msgid "Make room…"
+msgstr "Ruimte maken…"
+
 #: src/sleeve_shelf/web/templates/albums/_figures.html
 msgid "Nothing to tell about this album yet: most of it comes with a fetch from Discogs."
 msgstr "Nog niets te vertellen over dit album: het meeste komt met een ophaalronde van Discogs."
@@ -919,6 +923,77 @@ msgstr "Hoes van %(title)s"
 #: src/sleeve_shelf/web/templates/albums/detail.html
 msgid "No previews at Deezer; there may be videos under Listen."
 msgstr "Geen fragmenten bij Deezer; onder Luisteren staan misschien video’s."
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+msgid "Make room"
+msgstr "Ruimte maken"
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#, python-format
+msgid "For %(artist)s – %(title)s, at its suggested spot:"
+msgstr "Voor %(artist)s – %(title)s, op de voorgestelde plek:"
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+msgid "The shelves changed since you looked, so nothing was moved. This is how it can be done now."
+msgstr "De vakken zijn veranderd sinds je keek, dus er is niets verplaatst. Zo kan het nu."
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#, python-format
+msgid "%(num)d album goes to the shelf next to it. The order of your albums stays the same."
+msgid_plural "%(num)d albums go to the shelf next to them. The order of your albums stays the same."
+msgstr[0] "%(num)d album gaat naar het vak ernaast. De volgorde van je albums blijft gelijk."
+msgstr[1] "%(num)d albums gaan naar het vak ernaast. De volgorde van je albums blijft gelijk."
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+msgid "Some of these widths are estimates: the shelf may have room after all."
+msgstr "Een deel van deze breedtes is geschat: misschien heeft het vak toch ruimte."
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#, python-format
+msgid "From %(shelf)s to the start of %(next)s"
+msgstr "Van %(shelf)s naar het begin van %(next)s"
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#, python-format
+msgid "From %(shelf)s to the end of %(next)s"
+msgstr "Van %(shelf)s naar het eind van %(next)s"
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#: src/sleeve_shelf/web/templates/browse/place_all.html
+msgid "What that does to the shelves"
+msgstr "Wat dat met de vakken doet"
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#: src/sleeve_shelf/web/templates/browse/place_all.html
+#, python-format
+msgid "%(before)d to %(after)d albums"
+msgstr "van %(before)d naar %(after)d albums"
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+msgid "A shelf that held more than its width before gets no fuller than it was."
+msgstr "Een vak dat al meer bevatte dan zijn breedte, wordt niet voller dan het was."
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+msgid "Make room and put it there"
+msgstr "Ruimte maken en daar zetten"
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#: src/sleeve_shelf/web/templates/moving/index.html
+msgid "The layout as it is now is kept as a version first."
+msgstr "De indeling zoals die nu is, wordt eerst als versie bewaard."
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#, python-format
+msgid "Making room would move %(num)d albums, more than the %(table)d that fit on your table. A sorting proposal suits that better."
+msgstr "Ruimte maken zou %(num)d albums verplaatsen, meer dan de %(table)d die op je tafel passen. Een sorteervoorstel past daar beter bij."
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+msgid "No shelf that can be reached from here has room. A sorting proposal looks at all your shelves."
+msgstr "Geen vak dat vanaf hier te bereiken is, heeft ruimte. Een sorteervoorstel kijkt naar al je vakken."
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+msgid "To the sorting proposal"
+msgstr "Naar het sorteervoorstel"
 
 #: src/sleeve_shelf/web/templates/albums/widths.html
 #: src/sleeve_shelf/web/templates/storage/index.html
@@ -1390,17 +1465,8 @@ msgid "Each album at its suggested spot. Nothing moves until you confirm, and a 
 msgstr "Elk album op zijn voorgestelde plek. Er verplaatst niets voordat je bevestigt, en er wordt een versie van daarvoor bewaard. Haal het vinkje weg bij wat je liever zelf plaatst."
 
 #: src/sleeve_shelf/web/templates/browse/place_all.html
-msgid "What that does to the shelves"
-msgstr "Wat dat met de vakken doet"
-
-#: src/sleeve_shelf/web/templates/browse/place_all.html
 msgid "With every album above ticked."
 msgstr "Met alle albums hierboven aangevinkt."
-
-#: src/sleeve_shelf/web/templates/browse/place_all.html
-#, python-format
-msgid "%(before)d to %(after)d albums"
-msgstr "van %(before)d naar %(after)d albums"
 
 #: src/sleeve_shelf/web/templates/browse/place_all.html
 msgid "over its width"
@@ -3119,10 +3185,6 @@ msgstr "Het cluster is nu alleen voorgesteld op grond van de stijlen; zonder het
 #: src/sleeve_shelf/web/templates/moving/index.html
 msgid "Only the proposal changes; your shelves stay as they are."
 msgstr "Alleen het voorstel verandert; je kasten blijven zoals ze zijn."
-
-#: src/sleeve_shelf/web/templates/moving/index.html
-msgid "The layout as it is now is kept as a version first."
-msgstr "De indeling zoals die nu is, wordt eerst als versie bewaard."
 
 #: src/sleeve_shelf/web/templates/moving/index.html
 msgid "Nothing would change: it stands there already."

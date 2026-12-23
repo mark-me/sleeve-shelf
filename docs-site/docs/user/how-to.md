@@ -12,7 +12,7 @@ The shortest way through the app for what you do most. Each step links to the pa
 2. Open **Worklist → Unplaced**. The new record carries a **New** label, with the shelf the app suggests and the two albums it goes between.
 3. Stand it there on your real shelf, and press **Put it there**.
 
-Is the artist new to your collection? Then the spot follows its Discogs styles and may be off: **Other spots** and **Somewhere else…** offer [other places](worklist.md#albums-without-a-place). With several records, **Place all at once…** shows them together.
+Is the artist new to your collection? Then the spot follows its Discogs styles and may be off: **Other spots** and **Somewhere else…** offer [other places](worklist.md#albums-without-a-place). Is the shelf full? [**Make room…**](worklist.md#making-room-on-a-full-shelf) shows which few albums to pass on to the next shelf. With several records, **Place all at once…** shows them together.
 
 ## 🔙 Put a record back
 
