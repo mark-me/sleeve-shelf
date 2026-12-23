@@ -152,7 +152,7 @@ def _pictures(store) -> dict[int, tuple[str, bool]]:
 
     As (address, borrowed): the owner's own, else the one a sync stored. One still at Discogs is
     left out: the network draws on a canvas, which takes images from the app itself only, and it
-    works offline too. A joint billing has no page on Discogs, so no picture of its own: it borrows
+    works offline too. A visitor, who gets no stored image, sees only the owner's own. A joint billing has no page on Discogs, so no picture of its own: it borrows
     that of the first artist it names who has one.
     """
     if not store.exists(Artist):

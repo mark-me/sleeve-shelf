@@ -10,6 +10,7 @@ from sleeve_shelf.fetching.covers import (
     cover_name,
     stored_names,
 )
+from sleeve_shelf.web.login import is_owner
 
 blueprint = Blueprint("covers", __name__, url_prefix="/covers")
 
@@ -19,7 +20,7 @@ CACHE_SECONDS = 365 * 24 * 60 * 60
 
 @blueprint.get("/<folder>/<name>")
 def file(folder: str, name: str):
-    """A stored cover or picture.
+    """A stored cover or picture, for the owner only: Discogs licenses its images for personal use.
 
     Args:
         folder: The folder of covers or of pictures.
@@ -27,13 +28,19 @@ def file(folder: str, name: str):
     """
     if folder not in (ALBUM_DIR, ARTIST_DIR) or not name.endswith(".jpg"):
         abort(404)
-    return send_from_directory(
+    response = send_from_directory(
         current_app.config["DATA_DIR"] / COVER_DIR / folder, name, max_age=CACHE_SECONDS
     )
+    # A proxy in between must not keep the owner's copy and hand it to a visitor.
+    response.cache_control.public = None
+    response.cache_control.private = True
+    return response
 
 
 def local_cover(url: str | None) -> str | None:
     """The address a page shows an image from: the stored copy when there is one, else Discogs.
+
+    A visitor gets every image straight from Discogs, but for the ones the owner added.
 
     Args:
         url: The address at Discogs.
@@ -45,6 +52,8 @@ def local_cover(url: str | None) -> str | None:
         return url
     if url.startswith(OWN_COVER):
         return url_for("albums.own_cover", name=url.removeprefix(OWN_COVER))
+    if not is_owner():
+        return url
     if "cover_names" not in g:
         g.cover_names = stored_names(current_app.config["DATA_DIR"])
     name = cover_name(url)

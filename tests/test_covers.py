@@ -4,6 +4,8 @@ from datetime import datetime
 
 import pytest
 
+from sleeve_shelf.access import set_password
+from sleeve_shelf.library.albums import set_own_cover
 from sleeve_shelf.web.app import create_app
 from sleeve_shelf.fetching.covers import (
     COVER_DIR,
@@ -130,6 +132,32 @@ def test_pages_show_the_stored_copy_and_discogs_for_the_rest(app, client):
     assert f'src="/covers/artists/{cover_name(PICTURE)}"' in client.get("/artists/").text
 
 
+def test_a_visitor_gets_images_from_discogs_and_no_stored_copy(app, client, monkeypatch):
+    monkeypatch.setenv("SLEEVE_SHELF_HTTP_LOGIN", "1")
+    store = _store(app)
+    download_images(store, _Images(), [THUMB, LARGE, PICTURE])
+    stored = f"/covers/albums/{cover_name(THUMB)}"
+    set_password(store.data_dir, "a long and strong one")
+
+    assert f'src="{THUMB}"' in client.get("/browse").text
+    album = client.get("/albums/1").text
+    assert f'data-src="{LARGE}"' in album and "/covers/albums/" not in album
+    assert f'src="{PICTURE}"' in client.get("/artists/1").text
+    # The network draws only what the app may give it.
+    assert client.get("/connections/network.json").get_json()["artists"][0][4] is None
+    # Nor by its address, which leads to the login.
+    assert client.get(stored).status_code == 302
+
+    # A cover the owner added is the owner's to show.
+    assert set_own_cover(store, 1, JPEG)
+    own = store.load(Album)[0].own_cover_file
+    assert f"/albums/covers/{own}" in client.get("/albums/1").text
+    assert client.get(f"/albums/covers/{own}").status_code == 200
+
+    client.post("/login", data={"password": "a long and strong one"})
+    assert client.get(stored).status_code == 200
+
+
 def test_stored_images_are_served_from_the_data_directory(app, client):
     download_images(_store(app), _Images(), [THUMB])
 
@@ -138,6 +166,8 @@ def test_stored_images_are_served_from_the_data_directory(app, client):
     assert response.data == b"jpeg " + THUMB.encode()
     assert response.mimetype == "image/jpeg"
     assert "max-age=31536000" in response.headers["Cache-Control"]
+    # The owner's only, so no proxy keeps it for others.
+    assert "private" in response.headers["Cache-Control"] and "public" not in response.headers["Cache-Control"]
     assert client.get("/covers/albums/unknown.jpg").status_code == 404
     assert client.get(f"/covers/artists/{cover_name(THUMB)}").status_code == 404
     assert client.get(f"/covers/elsewhere/{cover_name(THUMB)}").status_code == 404

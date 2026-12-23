@@ -13,6 +13,11 @@ What changed for the user, per release, the newest first. What is on the main br
 - **The user guide in the dark**: its screenshots show the app in the theme you read the guide in, and the help opened from the app has the theme of the app
 - **An album's original year** can be filled in or corrected on its **Manage** tab. A year you save is confirmed: a sync leaves it alone. Emptied, it goes back to the year from Discogs
 
+### 🔄 Changed
+
+- **Visitors get covers and artist pictures straight from Discogs**, no longer the copies stored with your data, as Discogs licenses its images for personal use only. Pictures and covers you added yourself they see as before. In the network of Connections they see dots in place of Discogs' pictures
+- **The covers and pictures in the user guide's screenshots are blurred**, for the same reason
+
 ### 🩹 Fixed
 
 - **The user guide says what the app does**, checked page by page. Put right, among others: a location rule does not keep other albums out of its cabinet, what **Different** does with a match, and when a version is saved. New in it: merging clusters
