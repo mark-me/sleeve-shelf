@@ -1,19 +1,15 @@
 name: Publish documentation
 
 # The documentation site (docs-site/) is built with Zensical and published to GitHub Pages
-# from main. Every pull request builds it and the help the image carries, strictly, and runs
-# tests/test_docs.py, so a broken page or link shows before it is merged; every one, as the
-# build is a required check and would otherwise be missing on a pull request that does not
-# touch the docs. It can also be published by hand from the Actions tab.
+# on every push to main, so with every merge. Every pull request builds it and the help the
+# image carries, strictly, and runs tests/test_docs.py, so a broken page or link shows before it
+# is merged; every one, as the build is a required check and would otherwise be missing on a
+# pull request that does not touch the docs. It can also be published by hand from the Actions
+# tab.
 on:
   pull_request:
   push:
     branches: [ main ]
-    paths:
-      - "docs-site/**"
-      - "src/sleeve_shelf/**/*.py"
-      - "tests/test_docs.py"
-      - ".github/workflows/docs.yml"
   workflow_dispatch:
 
 # One publication at a time; a newer push replaces one that is still waiting.
