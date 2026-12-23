@@ -6,7 +6,7 @@ icon: lucide/palette
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.13.0](../roadmap.md#v0130) | Done | [#131](https://github.com/mark-me/sleeve-shelf/issues/131) | [The menu, help and notices](navigation.md), [Browse and search](browse-search.md), [Connections](connections.md) |
+| [v0.13.0](../changelog.md#v0130) | Released | [#131](https://github.com/mark-me/sleeve-shelf/issues/131) | [The menu, help and notices](navigation.md), [Browse and search](browse-search.md), [Connections](connections.md) |
 
 ## Why
 
@@ -48,15 +48,3 @@ The app has the colours of its banner. In the pictures the covers are left out; 
 - Other letters: those of the banner are heavy and narrow, and read less easily in headings, above all on a phone.
 - Red main buttons: they can look like a warning or like *Delete*.
 - The colours of the documentation site.
-
-## Open questions
-
-None left: out of the proposals, Mark chose the menu as the sleeve together with the clusters in their colour, and the letters as they are, on 2026-12-23.
-
-## Done when
-
-- [x] Every screen uses the chosen colours, in the light and the dark theme, on a computer and on a phone
-- [x] A test checks the contrast of each pair of text and background colour in both themes
-- [x] The installed app and the browser's bar have the colour of the menu
-- [x] The screenshots of the user guide are taken again
-- [x] The changelog names the change

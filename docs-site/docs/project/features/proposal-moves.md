@@ -6,7 +6,7 @@ icon: lucide/list-tree
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.13.0](../roadmap.md#v0130) | Done | [#141](https://github.com/mark-me/sleeve-shelf/issues/141) | [The sorting proposal](proposal.md), [A strict or a calm proposal](strict-or-calm.md) |
+| [v0.13.0](../changelog.md#v0130) | Released | [#141](https://github.com/mark-me/sleeve-shelf/issues/141) | [The sorting proposal](proposal.md), [A strict or a calm proposal](strict-or-calm.md) |
 
 ## Why
 
@@ -30,14 +30,3 @@ Under *What changes per shelf*, each shelf opens to a list of the albums that co
 
 - Marking the moves on Layout or in Browse.
 - Saying why an album stands where the proposal puts it.
-
-## Open questions
-
-None left: counting the albums a location rule keeps out apart was decided by Mark on 2026-12-23.
-
-## Done when
-
-- [x] Each shelf of a proposal lists the albums that come, with where from, and that leave, with where to
-- [x] The screen says how many centimetres the albums that do not fit take
-- [x] Tests cover albums without a place, albums that do not fit, and a proposal adjusted by hand
-- [x] The user guide and the changelog describe it

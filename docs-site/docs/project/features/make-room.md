@@ -6,7 +6,7 @@ icon: lucide/between-horizontal-start
 
 | Release | Status | Issue | Related |
 | ------- | ------ | ----- | ------- |
-| [v0.13.0](../roadmap.md#v0130) | Done | [#142](https://github.com/mark-me/sleeve-shelf/issues/142) | [The sorting](sorting.md#confirmation), [Move](move.md) |
+| [v0.13.0](../changelog.md#v0130) | Released | [#142](https://github.com/mark-me/sleeve-shelf/issues/142) | [The sorting](sorting.md#confirmation), [Move](move.md) |
 
 ## Why
 
@@ -36,14 +36,3 @@ With a suggested spot on a full shelf, the app offers to make room: it names the
 - Making room for several albums at once.
 - Making room at one of the other spots, in a cluster the styles point to as well: give the artist that cluster first.
 - Sorting anything better along the way: that is what a proposal is for.
-
-## Open questions
-
-None left. Decided by Mark on 2026-12-23: the limit of a table full, and using the room a proposal leaves free. The feature turns an earlier choice around: [the sorting](sorting.md#confirmation) says that the app does not offer to make room, as moving albums is what a proposal is for. One record should not take a proposal for the whole collection. That page says so now.
-
-## Done when
-
-- [x] A suggested spot on a full shelf offers the fewest albums to move, and where to
-- [x] Carrying it out keeps the order of the albums and saves a version first
-- [x] Tests cover a full neighbour, a location rule, a showcase, a shelf without a width, and no room anywhere
-- [x] The user guide and the changelog describe it

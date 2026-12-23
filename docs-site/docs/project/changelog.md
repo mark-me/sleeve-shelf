@@ -8,6 +8,18 @@ What changed for the user, per release, the newest first. What is on the main br
 
 ## 🚧 Unreleased
 
+Nothing yet.
+
+## 📦 v0.13.0 {#v0130}
+
+<span class="md-tag">Release</span>
+
+**🗓️** 2026-12-23
+
+### ⚠️ Update notes
+
+- **The image**: the tag `main` stays at the code from before this release. If you run it, change the tag to `latest` in your Compose file, or to `0.13` to follow the fixes of this version only
+
 ### ✨ Added
 
 - **Album widths**: tick the measured shelves that are really full, and the app works out the figures it estimates album widths with, to accept or not. All three change by the same factor ([#139](https://github.com/mark-me/sleeve-shelf/issues/139))
