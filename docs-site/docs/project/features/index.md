@@ -27,7 +27,7 @@ Planned features first, then those released, in the order a user meets them.
 | ------- | ------- | ------ | ----- |
 | [v0.13.0](../roadmap.md#v0130) | [A strict or a calm proposal](strict-or-calm.md) | Done | [#86](https://github.com/mark-me/sleeve-shelf/issues/86) |
 | [v0.13.0](../roadmap.md#v0130) | [What moves in a proposal](proposal-moves.md) | Done | [#141](https://github.com/mark-me/sleeve-shelf/issues/141) |
-| [v0.13.0](../roadmap.md#v0130) | [Making room on a full shelf](make-room.md) | Planned | [#142](https://github.com/mark-me/sleeve-shelf/issues/142) |
+| [v0.13.0](../roadmap.md#v0130) | [Making room on a full shelf](make-room.md) | Done | [#142](https://github.com/mark-me/sleeve-shelf/issues/142) |
 | [v0.13.0](../roadmap.md#v0130) | [Widths from a full shelf](widths-full-shelf.md) | Planned | [#139](https://github.com/mark-me/sleeve-shelf/issues/139) |
 | [v0.13.0](../roadmap.md#v0130) | [Colour in the app](app-colours.md) | Done | [#131](https://github.com/mark-me/sleeve-shelf/issues/131) |
 | [v1.0.0](../roadmap.md#v100) | [Upgrading without losing anything](upgrade-test.md) | Planned | [#96](https://github.com/mark-me/sleeve-shelf/issues/96) |

@@ -25,6 +25,8 @@ from sleeve_shelf.ingestion.discogs_api import DiscogsClient
 from sleeve_shelf.fetching.listening import listening, turn_down
 from sleeve_shelf.insights.connections import album_songs_elsewhere
 from sleeve_shelf.persistence import BrowseQueries
+from sleeve_shelf.shelving.making_room import carry_out_room, described_room
+from sleeve_shelf.shelving.placing import ShelvesChanged
 from sleeve_shelf.shelving.spots import place_at_spot, place_in_cluster
 from sleeve_shelf.library.albums import OWN_COVER_DIR, album_details, remove_own_cover, set_own_cover
 from sleeve_shelf.library.taking_part import albums_taking_part
@@ -206,6 +208,38 @@ def place(album_id: int):
     if back == "dashboard":
         return redirect(url_for("dashboard.index", placed=album_id if spot else None))
     return redirect(url_for("albums.detail", album_id=album_id, placed=1 if spot else None))
+
+
+@blueprint.get("/<int:album_id>/make-room")
+def make_room(album_id: int):
+    """What to pass on to the next shelves so that an album fits at its suggested spot.
+
+    Args:
+        album_id: The album.
+    """
+    store = get_store()
+    settings = load_settings(store.data_dir)
+    room = described_room(store, album_id, settings.width_constants, settings.table_records)
+    if room is None:
+        # It fits by now, stands somewhere, or has no spot: its own page says which.
+        return redirect(url_for("albums.detail", album_id=album_id, tab="manage"))
+    return render_template("albums/make_room.html", album_id=album_id, changed=request.args.get("changed"), **room)
+
+
+@blueprint.post("/<int:album_id>/make-room")
+def carry_out_making_room(album_id: int):
+    """Pass the albums on as shown and stand the new one at its spot.
+
+    Args:
+        album_id: The album.
+    """
+    store = get_store()
+    settings = load_settings(store.data_dir)
+    try:
+        carry_out_room(store, album_id, settings.width_constants, settings.table_records, request.form.get("shown", ""))
+    except ShelvesChanged:
+        return redirect(url_for("albums.make_room", album_id=album_id, changed=1))
+    return redirect(url_for("albums.detail", album_id=album_id, placed=1))
 
 
 @blueprint.get("/widths")

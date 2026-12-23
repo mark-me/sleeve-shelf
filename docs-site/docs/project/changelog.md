@@ -10,6 +10,7 @@ What changed for the user, per release, the newest first. What is on the main br
 
 ### ✨ Added
 
+- **Suggested spot**: on a full shelf, **Make room…** names the few albums to pass on to the shelves next to it, so a new album fits without a new layout. The order of the albums stays the same, and nothing moves until you say so ([#142](https://github.com/mark-me/sleeve-shelf/issues/142))
 - **Proposal**: choose between a strict and a calm one. Strict sorts the whole collection over all cabinets, as before; calm leaves each album in its own cabinet and sorts within it, so far fewer records move. Your last choice is ticked the next time ([#86](https://github.com/mark-me/sleeve-shelf/issues/86))
 - **Proposal**: each shelf says how many albums stay, come and leave, and opens to which ones, from where and to where. For the albums that do not fit it says how wide they are together, and it lists those a location rule binds to a full cabinet apart ([#141](https://github.com/mark-me/sleeve-shelf/issues/141))
 

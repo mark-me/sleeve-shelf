@@ -13,7 +13,7 @@ flowchart TB
     shelving["<b>shelving/</b><br/>storage, placing, moving, proposal,<br/>reorganising, spots, rules, showcase"]
     fetching["<b>fetching/</b><br/>Discogs sync and fetch,<br/>covers, recognition, listening"]
     library["<b>library/</b><br/>collection, artists, clusters,<br/>families, widths, versions"]
-    sorting["<b>sorting/</b><br/>pure functions: eras, families,<br/>order, placement, spots, reorganising"]
+    sorting["<b>sorting/</b><br/>pure functions: eras, families,<br/>order, placement, spots, making room, reorganising"]
     ingestion["<b>ingestion/</b><br/>workbook, Discogs, Deezer,<br/>sleeves on a photo"]
     persistence["<b>persistence/</b><br/>JsonStore, Browse queries (DuckDB)"]
     domain["<b>domain/</b><br/>plain dataclasses"]
@@ -39,7 +39,7 @@ flowchart TB
 | `src/sleeve_shelf/sorting/` | The sorting engine: pure functions on domain objects, and the steps that carry a new layout out (`reorganising`). See [Sorting engine](sorting-engine.md). |
 | `src/sleeve_shelf/persistence/` | `JsonStore` (one JSON file per entity) and the read queries for Browse. |
 | `src/sleeve_shelf/library/` | The collection itself: `collection` (loading a layout, or starting empty), `artists`, `albums`, `clusters`, `alias_groups` (families), `widths`, `images` (pictures the user adds), `versions`, and `taking_part` (which albums are sorted). |
-| `src/sleeve_shelf/shelving/` | Where albums stand: `storage` (cabinets and shelves), `placing` (moving by hand, location rules), `dragging` (the levels to drag at on Layout, and a drag in the proposal that moves the rest on), `moving` (the Move screen), `proposal`, `reorganising` (carrying a proposal out step by step), `at_a_glance` (all cabinets on Layout), `spots`, `rule_suggestions`, `shifts`, `showcase`; and what screens show: `curation` (artists), `overview` (the Dashboard), `waiting` (what waits for the owner), `places` (shelves, rules and spots described). |
+| `src/sleeve_shelf/shelving/` | Where albums stand: `storage` (cabinets and shelves), `placing` (moving by hand, location rules), `dragging` (the levels to drag at on Layout, and a drag in the proposal that moves the rest on), `moving` (the Move screen), `proposal`, `reorganising` (carrying a proposal out step by step), `at_a_glance` (all cabinets on Layout), `spots`, `making_room` (a full shelf passing albums on for a new one), `rule_suggestions`, `shifts`, `showcase`; and what screens show: `curation` (artists), `overview` (the Dashboard), `waiting` (what waits for the owner), `places` (shelves, rules and spots described). |
 | `src/sleeve_shelf/fetching/` | What comes from outside: `discogs_import`, `enrichment`, `covers`, `recognition` (which album a photo shows), `listening`, and `overview` (the Discogs screen). |
 | `src/sleeve_shelf/insights/` | What the collection tells: `ties` and `network` (no storage), `connections` (both from the collection as it stands), `collection_stats`. |
 | `src/sleeve_shelf/*.py` | `config`, `access` and `cli` (the command line). |

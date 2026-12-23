@@ -59,4 +59,4 @@ The **Rules** screen also suggests rules from your layout as it stands: when eve
 
 ## 🆕 New purchases
 
-You don't need a new proposal for every record you buy. A new album gets a **suggested spot** in your shelves as they stand: next to the artist's other albums, or among the artists of the same era in its cluster. Find it under **Unplaced**, or on the Dashboard.
+You don't need a new proposal for every record you buy. A new album gets a **suggested spot** in your shelves as they stand: next to the artist's other albums, or among the artists of the same era in its cluster. Find it under **Unplaced**, or on the Dashboard. When the shelf is full, the app can [make room](worklist.md#making-room-on-a-full-shelf) by passing a few albums on to the shelves next to it.

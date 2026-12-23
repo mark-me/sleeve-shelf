@@ -59,6 +59,11 @@
 {% if spot.cluster_proposed %}<span class="ss-row-title">{{ _('Cluster proposed from the styles.') }} <a href="{{ url_for('albums.detail', album_id=album_id, tab='manage', _anchor='spot') }}">{{ _('Other spots') }}</a></span>{% endif %}
 {% endmacro %}
 
+{# On a full shelf: a way to make room. In a list only on a measured one, as with what room says. #}
+{% macro make_room_link(spot, album_id, listed=false) %}
+{% if spot.room_cm is not none and spot.room_cm < 0 and (spot.width_measured or not listed) %}<a {% if not listed %}class="ss-button ss-button-small" {% endif %}href="{{ url_for('albums.make_room', album_id=album_id) }}">{{ _('Make room…') }}</a>{% endif %}
+{% endmacro %}
+
 {% macro place_button(album_id, back) %}
 <form class="d-inline" method="post" action="{{ url_for('albums.place', album_id=album_id) }}">
   <input type="hidden" name="back" value="{{ back }}">

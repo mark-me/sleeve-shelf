@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sleeve & Shelf VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 11:01+0100\n"
+"POT-Creation-Date: 2026-12-23 11:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -535,6 +535,10 @@ msgstr ""
 msgid "Other spots"
 msgstr ""
 
+#: src/sleeve_shelf/web/templates/_spot.html
+msgid "Make room…"
+msgstr ""
+
 #: src/sleeve_shelf/web/templates/albums/_figures.html
 msgid "Nothing to tell about this album yet: most of it comes with a fetch from Discogs."
 msgstr ""
@@ -917,6 +921,77 @@ msgstr ""
 
 #: src/sleeve_shelf/web/templates/albums/detail.html
 msgid "No previews at Deezer; there may be videos under Listen."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+msgid "Make room"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#, python-format
+msgid "For %(artist)s – %(title)s, at its suggested spot:"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+msgid "The shelves changed since you looked, so nothing was moved. This is how it can be done now."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#, python-format
+msgid "%(num)d album goes to the shelf next to it. The order of your albums stays the same."
+msgid_plural "%(num)d albums go to the shelf next to them. The order of your albums stays the same."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+msgid "Some of these widths are estimates: the shelf may have room after all."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#, python-format
+msgid "From %(shelf)s to the start of %(next)s"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#, python-format
+msgid "From %(shelf)s to the end of %(next)s"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#: src/sleeve_shelf/web/templates/browse/place_all.html
+msgid "What that does to the shelves"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#: src/sleeve_shelf/web/templates/browse/place_all.html
+#, python-format
+msgid "%(before)d to %(after)d albums"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+msgid "A shelf that held more than its width before gets no fuller than it was."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+msgid "Make room and put it there"
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#: src/sleeve_shelf/web/templates/moving/index.html
+msgid "The layout as it is now is kept as a version first."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+#, python-format
+msgid "Making room would move %(num)d albums, more than the %(table)d that fit on your table. A sorting proposal suits that better."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+msgid "No shelf that can be reached from here has room. A sorting proposal looks at all your shelves."
+msgstr ""
+
+#: src/sleeve_shelf/web/templates/albums/make_room.html
+msgid "To the sorting proposal"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/albums/widths.html
@@ -1389,16 +1464,7 @@ msgid "Each album at its suggested spot. Nothing moves until you confirm, and a 
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/browse/place_all.html
-msgid "What that does to the shelves"
-msgstr ""
-
-#: src/sleeve_shelf/web/templates/browse/place_all.html
 msgid "With every album above ticked."
-msgstr ""
-
-#: src/sleeve_shelf/web/templates/browse/place_all.html
-#, python-format
-msgid "%(before)d to %(after)d albums"
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/browse/place_all.html
@@ -3117,10 +3183,6 @@ msgstr ""
 
 #: src/sleeve_shelf/web/templates/moving/index.html
 msgid "Only the proposal changes; your shelves stay as they are."
-msgstr ""
-
-#: src/sleeve_shelf/web/templates/moving/index.html
-msgid "The layout as it is now is kept as a version first."
 msgstr ""
 
 #: src/sleeve_shelf/web/templates/moving/index.html

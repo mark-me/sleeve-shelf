@@ -41,6 +41,8 @@ A style is mapped to the cluster most of the artists carrying it were curated in
 
 **`sorting/spots.py`** finds a spot for an album that stands on no shelf, in the layout *as it stands* rather than in a fresh sorting: next to the artist's other albums, else among the artists of the same era band in its cluster, else in its cluster, else where its cluster comes in the order. Only the cabinet holding most of those albums counts, so a few albums kept elsewhere are no place to add to. Room on the shelf is reported, not enforced.
 
+**`sorting/making_room.py`** finds the fewest albums to pass on when that shelf is full. `make_room` tries every number of albums to send to the shelf before it, with the fewest to the shelf after it that then suffice, and follows each side until a shelf has room. It returns `Push`es, the furthest first, so that every shelf has room when its turn comes. `shelving/making_room.py` works out the row of shelves and carries the plan out.
+
 ## 🪑 From proposal to steps
 
 **`sorting/reorganising.py`** works out how to get from the shelves as they stand to a new layout, without more records out of the cabinets than fit on the table. `plan` takes a `Situation` (the shelves, the target, what lies on the table and what is set aside) and returns rounds of `Step`s, each round ending with an empty table. Albums that already stand on their shelf in the right order stay. `carry_out` does one step. Nothing of the plan is kept: `shelving/reorganising.py` works it out anew for every page, so a change by hand meanwhile is simply part of the situation.
