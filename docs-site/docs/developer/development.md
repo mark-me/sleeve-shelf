@@ -71,7 +71,7 @@ Every pull request runs these workflows; their checks are required to merge:
 | `security.yml` | `packages`, `workflows` (zizmor) and `secrets` (gitleaks); see [the vulnerability scan](deployment.md#vulnerability-scan) |
 | `codeql.yml` | `analyze`: CodeQL for the Python code, the JavaScript in the templates and the workflows |
 
-A pull request that changes only documentation (`docs-site/docs/`, `docs-site/zensical.toml`, the Markdown files at the top) skips `tests` and `image-scan`: the action `changed-paths`, shared with the other projects in [mark-me/.github](https://github.com/mark-me/.github/tree/main/actions), says so, and a skipped check counts as passed. `lint`, `docs` and the rest always run. [CONTRIBUTING.md](https://github.com/mark-me/sleeve-shelf/blob/main/CONTRIBUTING.md) says how a change is proposed.
+A pull request that changes only documentation (`docs-site/docs/`, `docs-site/zensical.toml`, the Markdown files at the top) skips `tests` and `image-scan`: the action `changed-paths`, shared with the other projects in [mark-me/.github](https://github.com/mark-me/.github/tree/main/actions), says so, and a skipped check counts as passed. The checks that ask it, `changes-tests` and `changes-image`, are required too, so nothing is skipped because one of them failed. `lint`, `docs` and the rest always run. [CONTRIBUTING.md](https://github.com/mark-me/sleeve-shelf/blob/main/CONTRIBUTING.md) says how a change is proposed.
 
 ## 🌐 Translations
 
