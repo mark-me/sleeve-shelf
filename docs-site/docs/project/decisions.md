@@ -90,7 +90,7 @@ A decision that a test checks names the test. The others are checked when a chan
 
 **Rules out:** `latest` pointing to anything but the newest release; publishing an image of `main`.
 
-**Checked by:** `.github/workflows/docker.yml`.
+**Checked by:** `.github/workflows/docker-image.yml`.
 
 ### D10 · Discogs' data is kept; its images are the owner's {#d10}
 

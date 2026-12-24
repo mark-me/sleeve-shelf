@@ -29,7 +29,7 @@ The image sets two variables of its own: `SLEEVE_SHELF_VERSION`, the version sho
 
 ## 🏷️ Versions and tags
 
-A GitHub Actions workflow (`.github/workflows/docker.yml`) runs the tests, then builds and publishes the image to the GitHub Container Registry. A merge to `main` makes no image ([D9](../project/decisions.md#d9)):
+A GitHub Actions workflow (`.github/workflows/docker-image.yml`) runs the tests, then builds and publishes the image to the GitHub Container Registry. A merge to `main` makes no image ([D9](../project/decisions.md#d9)):
 
 | Push | Tags | Platforms |
 | --- | --- | --- |
