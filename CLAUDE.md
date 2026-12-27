@@ -4,7 +4,7 @@ A self-hosted, single-user Flask app that organizes a vinyl collection across ca
 
 The owner, Mark, writes in Dutch; reply in Dutch. Code, comments, UI copy and the documentation are in English.
 
-Follows the playbook, version 2.7 ([PLAYBOOK.md](https://github.com/mark-me/.github/blob/main/PLAYBOOK.md)). Read it before you change anything: it holds the docs, the roadmap and functional design, the known issues and decisions, the issues and the project board, and how to work here. What follows is particular to this repository.
+Follows the playbook, version 2.8 ([PLAYBOOK.md](https://github.com/mark-me/.github/blob/main/PLAYBOOK.md)). Read it before you change anything: it holds the docs, the roadmap and functional design, the known issues and decisions, the issues and the project board, and how to work here. What follows is particular to this repository.
 
 ## Where things stand
 
@@ -99,6 +99,7 @@ When trying something out on real data, work on a copy of `data/` (point `SLEEVE
 - **Decisions are Mark's.** When a feature page leaves something open, say what the options are and recommend one, and record his decision on the page (and on `decisions.md` when it lasts). A choice made without asking is reported as such and goes on `known-issues.md` as a **Decision**, with its issue, until Mark has looked at it.
 - **Sorting follows the owner's layout, whoever that is** ([D2](docs-site/docs/project/decisions.md#d2)): a rule has to make sense for any collection. When one is unclear, try it on `docs/import_example.xlsx` and the loaded collection; they are a test case, not the norm, and nothing waits for Mark to measure or arrange his own shelves. **Nothing is moved or lost silently** ([D4](docs-site/docs/project/decisions.md#d4)): keep new features in that spirit.
 - **A release comes with its data** for the upgrade test (`tests/upgrade/`): the pull request that prepares it adds the folder `uv run python tests/upgrade/make_data.py vX.Y.Z HEAD` makes. When that test fails, fix the reading of old data; never make a release's data again to get it to pass. See [developer/development.md](docs-site/docs/developer/development.md).
+- **The review before a release** looks at `src/sleeve_shelf`. The layers above and `tests/test_architecture.py` say what each part may use, so the review looks for what the test does not see: a rule that is in more than one place, and a rule in a view or a template. A mistake costs the most in `persistence/`, and where pictures and covers the owner added are kept: run all tests after a change there, with the upgrade test.
 - **Tests accompany every feature.** They live in `tests/`, use real files in `tmp_path`, and drive the web layer through Flask's test client.
 - **Say what was and wasn't verified.** Report which screens were actually looked at and which are covered by tests only. Screenshots can be taken with headless Chrome against a server on a spare port; interactions such as dragging have not been exercised in a real browser.
 - **Mark commits himself**, on a feature branch. Commit messages are always in **English**, even though the conversation is in Dutch: a short subject line, and a body when the change needs explaining. Don't commit or push unless asked.
