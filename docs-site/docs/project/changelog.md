@@ -8,7 +8,9 @@ What changed for the user, per release, the newest first. What is on the main br
 
 ## 🚧 Unreleased
 
-Nothing yet.
+### 🩹 Fixed
+
+- **The help loads nothing from outside**: on each page it still asked GitHub how many stars the project has. The number is gone from its header
 
 ## 📦 v1.0.0 {#v100}
 
